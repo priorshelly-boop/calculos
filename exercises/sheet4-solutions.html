@@ -208,7 +208,20 @@ $$\nabla f(t\mathbf{x})\cdot\mathbf{x}=m\,t^{m-1}f(\mathbf{x})$$
 
 <h3>סעיף ג׳ — יעקוביאן של קואורדינטות כדוריות</h3>
 $$f(\rho,\varphi,\theta)=(\rho\sin\varphi\cos\theta,\ \rho\sin\varphi\sin\theta,\ \rho\cos\varphi)$$
-<p>שורה לכל רכיב, ועמודה לכל משתנה ($\rho,\varphi,\theta$):</p>
+<p><span class="step">איך בונים את המטריצה.</span> $f$ היא פונקציה מ־$\mathbb{R}^3$ ל־$\mathbb{R}^3$, ולכן יש לה שלושה רכיבים:</p>
+$$f_1=\rho\sin\varphi\cos\theta,\qquad f_2=\rho\sin\varphi\sin\theta,\qquad f_3=\rho\cos\varphi$$
+<p>מטריצת יעקובי היא $3\times3$, והכלל לבנייתה הוא: <b>שורה $i$ שייכת לרכיב $f_i$, ועמודה $j$ שייכת למשתנה ה־$j$</b>, לפי הסדר $\rho,\varphi,\theta$. האיבר במקום $(i,j)$ הוא הנגזרת החלקית של $f_i$ לפי המשתנה ה־$j$:</p>
+$$Df=\begin{pmatrix}\dfrac{\partial f_1}{\partial\rho}&\dfrac{\partial f_1}{\partial\varphi}&\dfrac{\partial f_1}{\partial\theta}\\[8pt]\dfrac{\partial f_2}{\partial\rho}&\dfrac{\partial f_2}{\partial\varphi}&\dfrac{\partial f_2}{\partial\theta}\\[8pt]\dfrac{\partial f_3}{\partial\rho}&\dfrac{\partial f_3}{\partial\varphi}&\dfrac{\partial f_3}{\partial\theta}\end{pmatrix}$$
+<p>במילים אחרות, כל שורה היא הגרדיאנט של רכיב אחד. בכל נגזרת חלקית גוזרים לפי משתנה אחד, ושני האחרים מתנהגים כמו קבועים.</p>
+<p><b>שורה 1</b>, $f_1=\rho\sin\varphi\cos\theta$:</p>
+$$\frac{\partial f_1}{\partial\rho}=\sin\varphi\cos\theta,\qquad\frac{\partial f_1}{\partial\varphi}=\rho\cos\varphi\cos\theta,\qquad\frac{\partial f_1}{\partial\theta}=-\rho\sin\varphi\sin\theta$$
+<p>למשל, בגזירה לפי $\theta$ הגורם $\rho\sin\varphi$ הוא קבוע, ונשאר לגזור רק את $\cos\theta$:</p>
+$$\frac{\partial}{\partial\theta}\big(\rho\sin\varphi\cdot\cos\theta\big)=\rho\sin\varphi\cdot(-\sin\theta)$$
+<p><b>שורה 2</b>, $f_2=\rho\sin\varphi\sin\theta$:</p>
+$$\frac{\partial f_2}{\partial\rho}=\sin\varphi\sin\theta,\qquad\frac{\partial f_2}{\partial\varphi}=\rho\cos\varphi\sin\theta,\qquad\frac{\partial f_2}{\partial\theta}=\rho\sin\varphi\cos\theta$$
+<p><b>שורה 3</b>, $f_3=\rho\cos\varphi$ (לא תלוי ב־$\theta$):</p>
+$$\frac{\partial f_3}{\partial\rho}=\cos\varphi,\qquad\frac{\partial f_3}{\partial\varphi}=-\rho\sin\varphi,\qquad\frac{\partial f_3}{\partial\theta}=0$$
+<p>מציבים את תשע הנגזרות במקומן:</p>
 $$Df=\begin{pmatrix}\sin\varphi\cos\theta & \rho\cos\varphi\cos\theta & -\rho\sin\varphi\sin\theta\\ \sin\varphi\sin\theta & \rho\cos\varphi\sin\theta & \rho\sin\varphi\cos\theta\\ \cos\varphi & -\rho\sin\varphi & 0\end{pmatrix}$$
 <p><span class="step">הדטרמיננטה</span> — פיתוח לפי השורה השלישית (סימנים $+,-,+$):</p>
 $$\det Df=\cos\varphi\begin{vmatrix}\rho\cos\varphi\cos\theta & -\rho\sin\varphi\sin\theta\\ \rho\cos\varphi\sin\theta & \rho\sin\varphi\cos\theta\end{vmatrix}-(-\rho\sin\varphi)\begin{vmatrix}\sin\varphi\cos\theta & -\rho\sin\varphi\sin\theta\\ \sin\varphi\sin\theta & \rho\sin\varphi\cos\theta\end{vmatrix}+0$$
