@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>דף תרגילים 4 — פתרונות</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+@font-face{font-family:Heebo;font-weight:400;src:url(https://cdn.jsdelivr.net/npm/@fontsource/heebo@5.0.8/files/heebo-hebrew-400-normal.woff2)}
+@font-face{font-family:Heebo;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/@fontsource/heebo@5.0.8/files/heebo-hebrew-700-normal.woff2)}
+@font-face{font-family:Heebo;font-weight:400;src:url(https://cdn.jsdelivr.net/npm/@fontsource/heebo@5.0.8/files/heebo-latin-400-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:Heebo;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/@fontsource/heebo@5.0.8/files/heebo-latin-700-normal.woff2);unicode-range:U+0000-00FF}
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+body{font-family:Heebo,sans-serif;font-size:10.6pt;line-height:1.62;color:#1d2430;background:#fff;margin:0}
+h1{font-size:21pt;margin:0 0 4px;color:#14213d}
+.sub{color:#5b6475;font-size:9.6pt;margin-bottom:12px}
+h2{font-size:14pt;color:#1f4e9c;border-bottom:2px solid #1f4e9c;padding-bottom:3px;margin:24px 0 10px;break-after:avoid}
+h3{font-size:11.4pt;margin:16px 0 6px;color:#14213d;break-after:avoid}
+p{margin:5px 0}
+.note{background:#f2f5fb;border:1px solid #d6deee;border-radius:6px;padding:9px 13px;margin:10px 0;font-size:9.8pt}
+.where{background:#f3f9f1;border-right:4px solid #4a9b3f;padding:7px 13px;margin:8px 0 12px;font-size:9.4pt;break-inside:avoid}
+.where b{display:block;margin-bottom:2px}
+.where ul{margin:0;padding-right:18px}
+.katex-display{direction:ltr;margin:7px 0;overflow:visible}
+.katex{font-size:1.06em;direction:ltr;unicode-bidi:isolate}
+.ans{background:#fff6bf;border:1.5px solid #e2c200;border-radius:6px;padding:4px 12px;margin:8px auto;width:fit-content;max-width:95%;break-inside:avoid}
+.ans .katex-display{margin:3px 0}
+.concl{background:#fff19a;border-radius:3px;padding:0 4px;font-weight:700}
+table{break-inside:avoid;border-collapse:collapse;margin:8px auto;font-size:10pt}
+td,th{border:1px solid #c7cfdd;padding:4px 10px;text-align:center}
+th{background:#eef2f9}
+.qed{text-align:left;font-size:12pt}
+.step{font-weight:700;color:#1f4e9c}
+.warn{background:#fdf1ec;border:1px solid #efc6b4;border-radius:6px;padding:7px 12px;margin:8px 0;font-size:9.6pt}
+</style>
+</head>
+<body>
+
+<h1>דף תרגילים 4 — פתרונות מלאים</h1>
+<div class="sub">חדו״א וקטורי להנדסת חשמל · סמסטר א׳ תשפ״ז · שאלות 1–5 · לפי השיטות של תרגולים 4–6 ובסגנון הפתרון של דף 4 משנה שעברה</div>
+
+<div class="note"><b>איך לקרוא את הקובץ.</b> כל סעיף בנוי כמו בפתרון של שנה שעברה: קודם מראים שהפונקציה דיפרנציאבילית (נגזרות חלקיות רציפות, או בדיקה לפי ההגדרה בנקודה בעייתית), ורק אז מפעילים כלל שרשרת או גרדיאנט. התשובות הסופיות מסומנות במסגרת צהובה. כל החישובים נבדקו גם בבדיקה ממוחשבת (sympy).</div>
+
+<div class="note"><b>תבנית קבועה לבדיקת דיפרנציאביליות בראשית</b> (תרגול 5, תרגיל 1):
+<br>1. מחשבים $f_x(0,0)$ ו־$f_y(0,0)$ לפי הגדרת הנגזרת החלקית.
+<br>2. בודקים אם השארית שואפת לאפס:
+$$\lim_{(h,k)\to(0,0)}\frac{f(h,k)-f(0,0)-f_x(0,0)\,h-f_y(0,0)\,k}{\sqrt{h^2+k^2}}=0\ ?$$
+3. להוכחת הגבול: חסם בסביבה (סנדוויץ׳) או קואורדינטות פולריות $h=r\cos\theta,\ k=r\sin\theta$ (תרגול 4). להפרכה: מסלול אחד שבו הביטוי לא שואף ל־0.</div>
+
+<!-- ===================== Q1 ===================== -->
+<h2>שאלה 1 — נגזרות חלקיות ודיפרנציאביליות</h2>
+<div class="where"><b>איפה זה בחומר</b><ul>
+<li>תרגול 5: תרגיל 1 (נגזרות חלקיות ודיפרנציאביליות בראשית) ותרגיל 2 (בדיקת דיפרנציאביליות)</li>
+<li>תרגול 4: הוכחת גבול בעזרת סנדוויץ׳ וקואורדינטות פולריות</li>
+<li>משפט: אם הנגזרות החלקיות קיימות ורציפות בסביבה של נקודה, הפונקציה דיפרנציאבילית בה</li>
+<li>דף 4 של שנה שעברה, שאלה 1 (אותן שתי פונקציות בדיוק)</li></ul></div>
+
+<h3>סעיף א׳ — הפונקציה f₁</h3>
+$$f_1(x,y)=\begin{cases}\dfrac{x(\sin y-y)}{x^2+y^2}, & (x,y)\neq(0,0)\\[4pt] 0, & (x,y)=(0,0)\end{cases}$$
+
+<p><span class="step">נקודות שאינן הראשית.</span> הנגזרות החלקיות בנקודה $(x,y)\neq(0,0)$ הן:</p>
+$$\frac{\partial f_1}{\partial x}=\frac{(\sin y-y)(x^2+y^2)-2x^2(\sin y-y)}{(x^2+y^2)^2}=\frac{(\sin y-y)(y^2-x^2)}{(x^2+y^2)^2}$$
+$$\frac{\partial f_1}{\partial y}=\frac{x(\cos y-1)(x^2+y^2)-2xy(\sin y-y)}{(x^2+y^2)^2}$$
+<p>הנגזרות מורכבות מפולינומים, $\sin$ ו־$\cos$, והמכנה לא מתאפס, ולכן הן רציפות בכל נקודה שאינה הראשית. לכן $f_1$ דיפרנציאבילית ב־$\mathbb{R}^2\setminus\{(0,0)\}$.</p>
+
+<p><span class="step">בראשית — נגזרות חלקיות.</span> על הצירים הפונקציה מתאפסת: $f_1(h,0)=0$ ו־$f_1(0,k)=\dfrac{0}{k^2}=0$. לכן</p>
+$$f_{1x}(0,0)=\lim_{h\to0}\frac{f_1(h,0)-f_1(0,0)}{h}=\lim_{h\to0}\frac{0}{h}=0,\qquad f_{1y}(0,0)=\lim_{k\to0}\frac{f_1(0,k)-f_1(0,0)}{k}=0$$
+
+<p><span class="step">בראשית — בדיקת דיפרנציאביליות.</span> צריך לבדוק:</p>
+$$\lim_{(h,k)\to(0,0)}\frac{f_1(h,k)-0-0\cdot h-0\cdot k}{\sqrt{h^2+k^2}}=\lim_{(h,k)\to(0,0)}\frac{h(\sin k-k)}{(h^2+k^2)^{3/2}}$$
+<p>מפיתוח טיילור עם שארית לגראנז׳ (חדו״א 1) יש $\xi$ בין $0$ ל־$k$ כך ש־</p>
+$$\sin k=k-\frac{\cos\xi}{6}k^3\quad\Longrightarrow\quad|\sin k-k|\le\frac{|k|^3}{6}$$
+<p>נעבור לקואורדינטות פולריות $h=r\cos\theta,\ k=r\sin\theta$:</p>
+$$0\le\left|\frac{h(\sin k-k)}{(h^2+k^2)^{3/2}}\right|\le\frac{|h|\,|k|^3}{6\,(h^2+k^2)^{3/2}}=\frac{r^4|\cos\theta||\sin\theta|^3}{6r^3}\le\frac{r}{6}\xrightarrow[r\to0]{}0$$
+<p>לפי כלל הסנדוויץ׳ הגבול הוא $0$, ולכן $f_1$ דיפרנציאבילית בראשית.</p>
+<div class="ans">$$f_1\ \text{ is differentiable on all of }\ \mathbb{R}^2$$</div>
+
+<h3>סעיף א׳ — הפונקציה f₂</h3>
+$$f_2(x,y)=\begin{cases}\dfrac{x^4+y^4}{x^2+y^2}, & (x,y)\neq(0,0)\\[4pt] 0, & (x,y)=(0,0)\end{cases}$$
+<p><span class="step">נקודות שאינן הראשית.</span></p>
+$$\frac{\partial f_2}{\partial x}=\frac{4x^3(x^2+y^2)-2x(x^4+y^4)}{(x^2+y^2)^2},\qquad \frac{\partial f_2}{\partial y}=\frac{4y^3(x^2+y^2)-2y(x^4+y^4)}{(x^2+y^2)^2}$$
+<p>מנה של פולינומים עם מכנה שאינו מתאפס, ולכן רציפות. לכן $f_2$ דיפרנציאבילית ב־$\mathbb{R}^2\setminus\{(0,0)\}$.</p>
+<p><span class="step">בראשית — נגזרות חלקיות.</span></p>
+$$f_{2x}(0,0)=\lim_{h\to0}\frac{h^4/h^2-0}{h}=\lim_{h\to0}h=0,\qquad f_{2y}(0,0)=\lim_{k\to0}\frac{k^4/k^2-0}{k}=0$$
+<p><span class="step">בראשית — בדיקת דיפרנציאביליות</span> (פולריות):</p>
+$$\lim_{(h,k)\to(0,0)}\frac{h^4+k^4}{(h^2+k^2)^{3/2}}=\lim_{r\to0}\frac{r^4(\cos^4\theta+\sin^4\theta)}{r^3}=\lim_{r\to0}r(\cos^4\theta+\sin^4\theta)=0$$
+<p>הגבול אחיד ב־$\theta$, כי $0\le\cos^4\theta+\sin^4\theta\le 2$, ולכן $0\le r(\cos^4\theta+\sin^4\theta)\le 2r\to0$.</p>
+<div class="ans">$$f_2\ \text{ is differentiable on all of }\ \mathbb{R}^2$$</div>
+
+<h3>סעיף ב׳ — סיווג חמש הפונקציות בראשית</h3>
+<p>בכל הפונקציות הערך בראשית הוא $0$. בכל אחת בודקים שלושה דברים לפי הסדר: רציפות, נגזרות חלקיות, ואם שניהם קיימים, גם דיפרנציאביליות.</p>
+
+<p><span class="step">(1)</span> $\ f=\dfrac{xy}{x^2+y^2}$</p>
+<p>רציפות: לאורך המסלול $y=x$:</p>
+$$\lim_{x\to0}\frac{x\cdot x}{x^2+x^2}=\frac12\neq0=f(0,0)$$
+<p>לכן הפונקציה <b>אינה רציפה</b>. נגזרות חלקיות: $f(h,0)=0$ ו־$f(0,k)=0$, ולכן</p>
+$$f_x(0,0)=\lim_{h\to0}\frac{0-0}{h}=0,\qquad f_y(0,0)=0$$
+<p>שתי הנגזרות החלקיות קיימות. <span class="concl">היגד (II).</span></p>
+
+<p><span class="step">(2)</span> $\ f=\dfrac{x^2}{\sqrt{x^2+y^2}}$</p>
+<p>רציפות:</p>
+$$0\le\frac{x^2}{\sqrt{x^2+y^2}}\le\frac{x^2+y^2}{\sqrt{x^2+y^2}}=\sqrt{x^2+y^2}\to0$$
+<p>לכן רציפה. נגזרת לפי $x$:</p>
+$$\frac{f(h,0)-f(0,0)}{h}=\frac{h^2/|h|}{h}=\frac{|h|}{h}=\begin{cases}1,&h>0\\-1,&h<0\end{cases}$$
+<p>הגבולות החד־צדדיים שונים, ולכן $f_x(0,0)$ <b>אינה קיימת</b> (לעומת זאת $f(0,k)=0$ ולכן $f_y(0,0)=0$ קיימת). כלומר אין לפונקציה את (שתי) הנגזרות החלקיות. <span class="concl">היגד (III).</span></p>
+
+<p><span class="step">(3)</span> $\ f=x\sin\!\left(\dfrac{y}{\sqrt{|x|}}\right)$, ו־$f=0$ כאשר $x=0$</p>
+<p>רציפות: $|f|\le|x|\to0$, ולכן רציפה. נגזרות חלקיות: $f(h,0)=h\sin0=0$ ו־$f(0,k)=0$, כי לפי ההגדרה הפונקציה מתאפסת על הציר $x=0$. לכן</p>
+$$f_x(0,0)=0,\qquad f_y(0,0)=0$$
+<p>דיפרנציאביליות: צריך להראות $\dfrac{f(h,k)}{\sqrt{h^2+k^2}}\to0$. בעזרת $|\sin t|\le|t|$, לכל $h\neq0$:</p>
+$$|f(h,k)|=|h|\left|\sin\frac{k}{\sqrt{|h|}}\right|\le|h|\cdot\frac{|k|}{\sqrt{|h|}}=\sqrt{|h|}\,|k|$$
+<p>(וכאשר $h=0$ זה $0$). עם $r=\sqrt{h^2+k^2}$ מתקיים $|h|\le r$ ו־$|k|\le r$, ולכן</p>
+$$0\le\frac{|f(h,k)|}{\sqrt{h^2+k^2}}\le\frac{\sqrt{r}\cdot r}{r}=\sqrt r\xrightarrow[r\to0]{}0$$
+<p>לכן הפונקציה <b>דיפרנציאבילית</b> בראשית. <span class="concl">היגד (V).</span></p>
+
+<p><span class="step">(4)</span> $\ f=\dfrac{y^2}{x^2+y^2}$</p>
+<p>רציפות: על הציר $x=0$ הערך הוא $1$, ועל הציר $y=0$ הערך הוא $0$, ולכן אין גבול והפונקציה <b>אינה רציפה</b>. נגזרת לפי $y$:</p>
+$$\frac{f(0,k)-f(0,0)}{k}=\frac{1-0}{k}=\frac1k\quad\text{(no limit as }k\to0)$$
+<p>לכן $f_y(0,0)$ אינה קיימת (רק $f_x(0,0)=0$ קיימת). <span class="concl">היגד (I).</span></p>
+
+<p><span class="step">(5)</span> $\ f=\dfrac{xy}{\sqrt{x^2+y^2}}$</p>
+<p>רציפות: כי $|xy|\le\frac12(x^2+y^2)$,</p>
+$$0\le\frac{|xy|}{\sqrt{x^2+y^2}}\le\frac12\sqrt{x^2+y^2}\to0$$
+<p>לכן רציפה. נגזרות חלקיות: על הצירים $f=0$, ולכן $f_x(0,0)=f_y(0,0)=0$. דיפרנציאביליות: הביטוי שצריך לשאוף ל־0 הוא</p>
+$$\frac{f(h,k)}{\sqrt{h^2+k^2}}=\frac{hk}{h^2+k^2}\ \xrightarrow{\ k=h\ }\ \frac12\neq0$$
+<p>לכן <b>אינה דיפרנציאבילית</b>. <span class="concl">היגד (IV)</span> (בדף ההיגד מסומן בטעות VI).</p>
+
+<table>
+<tr><th>הפונקציה</th><th>רציפה?</th><th>נגזרות חלקיות?</th><th>דיפרנציאבילית?</th><th>היגד</th></tr>
+<tr><td>$\frac{xy}{x^2+y^2}$</td><td>לא</td><td>כן</td><td>לא</td><td><b>II</b></td></tr>
+<tr><td>$\frac{x^2}{\sqrt{x^2+y^2}}$</td><td>כן</td><td>לא ($f_x$)</td><td>לא</td><td><b>III</b></td></tr>
+<tr><td>$x\sin\frac{y}{\sqrt{|x|}}$</td><td>כן</td><td>כן</td><td>כן</td><td><b>V</b></td></tr>
+<tr><td>$\frac{y^2}{x^2+y^2}$</td><td>לא</td><td>לא ($f_y$)</td><td>לא</td><td><b>I</b></td></tr>
+<tr><td>$\frac{xy}{\sqrt{x^2+y^2}}$</td><td>כן</td><td>כן</td><td>לא</td><td><b>IV</b></td></tr>
+</table>
+<p style="font-size:9.6pt;color:#5b6475">בדיקת שפיות: כל אחד מחמשת ההיגדים מתאים לפונקציה אחת בדיוק.</p>
+
+<!-- ===================== Q2 ===================== -->
+<h2>שאלה 2 — כלל השרשרת ומטריצת יעקובי</h2>
+<div class="where"><b>איפה זה בחומר</b><ul>
+<li>תרגול 6: כלל השרשרת לפונקציה סקלרית, ״חישוב נגזרת של פונקציה מורכבת״, ״הרכבה של שתי העתקות״</li>
+<li>תרגול 5, תרגיל 3: דיפרנציאל של פונקציה וקטורית (מטריצת יעקובי)</li>
+<li>דף 4 של שנה שעברה, שאלה 5 (סעיפים א–ג)</li></ul></div>
+
+<p>כלל השרשרת בצורה שבה נשתמש: אם $g_1,g_2$ גזירות ב־$t$ ו־$f$ דיפרנציאבילית ב־$(g_1(t),g_2(t))$, אז</p>
+$$F'(t)=\frac{\partial f}{\partial x}\big(g_1(t),g_2(t)\big)\,g_1'(t)+\frac{\partial f}{\partial y}\big(g_1(t),g_2(t)\big)\,g_2'(t)$$
+
+<h3>סעיף א׳ 1</h3>
+$$f(x,y)=x^y,\qquad g_1(t)=t^2,\qquad g_2(t)=t^{-1}$$
+<p><span class="step">גזירות.</span> $g_1,g_2$ גזירות ב־$(0,\infty)$, ושם $g_1(t)=t^2>0$. הפונקציה $f$ מוגדרת עבור $x>0$ ושם $f(x,y)=e^{y\ln x}$. הנגזרות החלקיות שלה הן</p>
+$$\frac{\partial f}{\partial x}=y\,x^{y-1},\qquad \frac{\partial f}{\partial y}=x^y\ln x$$
+<p>הן רציפות בחצי המישור $x>0$, ולכן $f$ דיפרנציאבילית שם. לכן $F=f(g_1,g_2)$ גזירה ב־$(0,\infty)$.</p>
+<p><span class="step">הנגזרת</span> (מציבים $x=g_1(t)=t^2,\ y=g_2(t)=1/t$):</p>
+$$F'(t)=\frac1t\,(t^2)^{\frac1t-1}\cdot 2t\;+\;(t^2)^{\frac1t}\ln(t^2)\cdot\left(-\frac1{t^2}\right)$$
+$$=2\,t^{\frac2t-2}-2\,t^{\frac2t-2}\ln t$$
+<div class="ans">$$F'(t)=2\,t^{\frac2t-2}\,(1-\ln t)$$</div>
+<p style="font-size:9.6pt;color:#5b6475">בדיקה: $F(t)=t^{2/t}=e^{\frac{2\ln t}{t}}$, ולכן $F'(t)=t^{2/t}\cdot\frac{2-2\ln t}{t^2}$, וזו אותה תוצאה.</p>
+
+<h3>סעיף א׳ 2</h3>
+$$f(x,y)=x^2y^3+y\cos x,\qquad g_1(t)=\ln(t^2),\qquad g_2(t)=\sin(4t)$$
+<p><span class="step">גזירות.</span> $g_1,g_2$ גזירות ב־$(0,\infty)$. ל־$f$ יש נגזרות חלקיות רציפות בכל $\mathbb{R}^2$:</p>
+$$\frac{\partial f}{\partial x}=2xy^3-y\sin x,\qquad \frac{\partial f}{\partial y}=3x^2y^2+\cos x$$
+<p>לכן $f$ דיפרנציאבילית ב־$\mathbb{R}^2$ ו־$F$ גזירה ב־$(0,\infty)$. לנוחות נשתמש ב־$\ln(t^2)=2\ln t$ עבור $t>0$, ובנגזרות</p>
+$$g_1'(t)=\frac2t,\qquad g_2'(t)=4\cos(4t)$$
+<p><span class="step">הנגזרות החלקיות לאורך המסילה:</span></p>
+$$\frac{\partial f}{\partial x}\Big|_{(g_1,g_2)}=4\ln t\,\sin^3(4t)-\sin(4t)\sin(2\ln t)$$
+$$\frac{\partial f}{\partial y}\Big|_{(g_1,g_2)}=12\ln^2 t\,\sin^2(4t)+\cos(2\ln t)$$
+<p><span class="step">לפי כלל השרשרת:</span></p>
+<div class="ans">$$F'(t)=\frac2t\Big(4\ln t\,\sin^3(4t)-\sin(4t)\sin(2\ln t)\Big)+4\cos(4t)\Big(12\ln^2t\,\sin^2(4t)+\cos(2\ln t)\Big)$$</div>
+
+<h3>סעיף ב׳ — פונקציה הומוגנית (משפט אוילר)</h3>
+<p>נקבע $\mathbf{x}\in\mathbb{R}^n$ ונגדיר, כפי שמציע הרמז,</p>
+$$g:(0,\infty)\to\mathbb{R},\qquad g(t)=f(t\mathbf{x})$$
+<p><span class="step">דרך 1 — כלל השרשרת.</span> $g$ היא הרכבה של המסילה $\gamma(t)=t\mathbf{x}$, שהנגזרת שלה היא $\gamma'(t)=\mathbf{x}$, עם $f$ הדיפרנציאבילית. לכן</p>
+$$g'(t)=\nabla f(\gamma(t))\cdot\gamma'(t)=\nabla f(t\mathbf{x})\cdot\mathbf{x}$$
+<p><span class="step">דרך 2 — הומוגניות.</span> לפי ההנחה $g(t)=t^m f(\mathbf{x})$ לכל $t>0$, כאשר $f(\mathbf{x})$ קבוע ביחס ל־$t$. לכן</p>
+$$g'(t)=m\,t^{m-1}f(\mathbf{x})$$
+<p>שני הביטויים מתארים את אותה נגזרת, ולכן לכל $t>0$:</p>
+$$\nabla f(t\mathbf{x})\cdot\mathbf{x}=m\,t^{m-1}f(\mathbf{x})$$
+<p>נציב $t=1$ (שנמצא בתחום $t>0$):</p>
+<div class="ans">$$\nabla f(\mathbf{x})\cdot\mathbf{x}=m\,f(\mathbf{x})$$</div>
+<p>מכיוון ש־$\mathbf{x}$ היה שרירותי, הזהות מתקיימת לכל $\mathbf{x}\in\mathbb{R}^n$. <span class="qed">∎</span></p>
+
+<h3>סעיף ג׳ — יעקוביאן של קואורדינטות כדוריות</h3>
+$$f(\rho,\varphi,\theta)=(\rho\sin\varphi\cos\theta,\ \rho\sin\varphi\sin\theta,\ \rho\cos\varphi)$$
+<p>שורה לכל רכיב, ועמודה לכל משתנה ($\rho,\varphi,\theta$):</p>
+$$Df=\begin{pmatrix}\sin\varphi\cos\theta & \rho\cos\varphi\cos\theta & -\rho\sin\varphi\sin\theta\\ \sin\varphi\sin\theta & \rho\cos\varphi\sin\theta & \rho\sin\varphi\cos\theta\\ \cos\varphi & -\rho\sin\varphi & 0\end{pmatrix}$$
+<p><span class="step">הדטרמיננטה</span> — פיתוח לפי השורה השלישית (סימנים $+,-,+$):</p>
+$$\det Df=\cos\varphi\begin{vmatrix}\rho\cos\varphi\cos\theta & -\rho\sin\varphi\sin\theta\\ \rho\cos\varphi\sin\theta & \rho\sin\varphi\cos\theta\end{vmatrix}-(-\rho\sin\varphi)\begin{vmatrix}\sin\varphi\cos\theta & -\rho\sin\varphi\sin\theta\\ \sin\varphi\sin\theta & \rho\sin\varphi\cos\theta\end{vmatrix}+0$$
+<p>שני המינורים (בעזרת $\cos^2\theta+\sin^2\theta=1$):</p>
+$$\begin{vmatrix}\cdot\end{vmatrix}_1=\rho^2\cos\varphi\sin\varphi(\cos^2\theta+\sin^2\theta)=\rho^2\cos\varphi\sin\varphi$$
+$$\begin{vmatrix}\cdot\end{vmatrix}_2=\rho\sin^2\varphi(\cos^2\theta+\sin^2\theta)=\rho\sin^2\varphi$$
+$$\det Df=\rho^2\sin\varphi\cos^2\varphi+\rho^2\sin^3\varphi=\rho^2\sin\varphi(\cos^2\varphi+\sin^2\varphi)$$
+<div class="ans">$$\det Df=\rho^2\sin\varphi$$</div>
+<p>אם $\rho>0$ ו־$0<\varphi<\pi$, אז $\sin\varphi>0$ ולכן $\det Df=\rho^2\sin\varphi>0$. מטריצה ריבועית עם דטרמיננטה שונה מאפס היא הפיכה. <span class="qed">∎</span></p>
+
+<h3>סעיף ד׳ — הרכבה חוזרת $g^{\circ n}$</h3>
+$$g(x,y)=(x^2-y^2,\ 2xy),\qquad Dg(x,y)=\begin{pmatrix}2x&-2y\\2y&2x\end{pmatrix}$$
+<p>רכיבי $g$ הם פולינומים, ולכן $g$ דיפרנציאבילית ב־$\mathbb{R}^2$, וכך גם כל הרכבה שלה. לפי כלל השרשרת, אם $p_0=p$ ו־$p_{j+1}=g(p_j)$, אז</p>
+$$Df(p)=Dg(p_{n-1})\cdot Dg(p_{n-2})\cdots Dg(p_1)\cdot Dg(p_0)$$
+<p>כלומר צריך לעקוב אחרי ״המסלול״ של הנקודה תחת $g$.</p>
+
+<p><span class="step">בנקודה $a=(1,0)$:</span> $g(1,0)=(1-0,\,0)=(1,0)$, כלומר $a$ נקודת שבת, וכל הנקודות במסלול הן $a$. לכן</p>
+$$Dg(1,0)=\begin{pmatrix}2&0\\0&2\end{pmatrix}=2I\quad\Longrightarrow\quad Df(a)=\big(Dg(a)\big)^n=(2I)^n$$
+<div class="ans">$$Df(1,0)=\begin{pmatrix}2^n&0\\0&2^n\end{pmatrix}$$</div>
+
+<p><span class="step">בנקודה $b=(0,1)$:</span> המסלול הוא</p>
+$$p_0=(0,1)\ \xrightarrow{g}\ p_1=(-1,0)\ \xrightarrow{g}\ p_2=(1,0)\ \xrightarrow{g}\ (1,0)\ \xrightarrow{g}\ \cdots$$
+<p>והדיפרנציאלים לאורכו:</p>
+$$Dg(0,1)=\begin{pmatrix}0&-2\\2&0\end{pmatrix},\qquad Dg(-1,0)=\begin{pmatrix}-2&0\\0&-2\end{pmatrix}=-2I,\qquad Dg(1,0)=2I$$
+<p>עבור $n=1$: $Df(b)=Dg(0,1)$. עבור $n\ge2$:</p>
+$$Df(b)=\underbrace{(2I)\cdots(2I)}_{n-2}\cdot(-2I)\cdot\begin{pmatrix}0&-2\\2&0\end{pmatrix}=-2^{\,n-1}\begin{pmatrix}0&-2\\2&0\end{pmatrix}$$
+<div class="ans">$$Df(0,1)=\begin{pmatrix}0&-2\\2&0\end{pmatrix}\ \ (n=1),\qquad Df(0,1)=\begin{pmatrix}0&2^n\\-2^n&0\end{pmatrix}\ \ (n\ge2)$$</div>
+<p style="font-size:9.6pt;color:#5b6475">בדיקה: עבור $n=2$, $f=g\circ g$, וחישוב ישיר נותן $Df(0,1)=\begin{pmatrix}0&4\\-4&0\end{pmatrix}$, וזה מתאים לנוסחה. (הסבר אינטואיטיבי: $g$ היא $z\mapsto z^2$ במספרים מרוכבים.)</p>
+
+<!-- ===================== Q3 ===================== -->
+<h2>שאלה 3 — הגרדיאנט, משטחי רמה והמישור המשיק</h2>
+<div class="where"><b>איפה זה בחומר</b><ul>
+<li>מישור משיק לגרף: $z=f(x_0,y_0)+f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0)$</li>
+<li>מישור משיק למשטח רמה $F=c$: $\nabla F(p_0)\cdot(\mathbf{x}-p_0)=0$</li>
+<li>תרגול 6: ״הגרדיאנט מאונך לווקטור המשיק״ ו״מסילה שווקטור המשיק שלה מקביל לגרדיאנט״ (הפרדת משתנים)</li></ul></div>
+
+<h3>סעיף א׳ — מישור משיק לגרף בנקודה (1,−1,0)</h3>
+<p><span class="step">$f(x,y)=x^3+y^3$.</span> הנקודה על הגרף: $f(1,-1)=1-1=0$. $f$ פולינום ולכן דיפרנציאבילית. הנגזרות:</p>
+$$f_x=3x^2\Rightarrow f_x(1,-1)=3,\qquad f_y=3y^2\Rightarrow f_y(1,-1)=3$$
+$$z=0+3(x-1)+3(y+1)$$
+<div class="ans">$$z=3x+3y$$</div>
+
+<p><span class="step">$g(x,y)=\ln\!\left(x-y+\dfrac xy\right)$.</span> נסמן $u=x-y+\frac xy$. בנקודה $u(1,-1)=1+1-1=1$, ולכן $g(1,-1)=\ln1=0$ והנקודה על הגרף. ליד הנקודה $u>0$ ו־$y\neq0$, ולכן $g$ דיפרנציאבילית שם. לפי כלל השרשרת:</p>
+$$g_x=\frac{u_x}{u}=\frac{1+\frac1y}{u}\ \Rightarrow\ g_x(1,-1)=\frac{1-1}{1}=0$$
+$$g_y=\frac{u_y}{u}=\frac{-1-\frac{x}{y^2}}{u}\ \Rightarrow\ g_y(1,-1)=\frac{-1-1}{1}=-2$$
+$$z=0+0\cdot(x-1)-2(y+1)$$
+<div class="ans">$$z=-2y-2$$</div>
+
+<h3>סעיף ב׳ — מישור משיק למשטחים בנקודה (0,1,2)</h3>
+<p>כותבים כל משטח בצורה $F(x,y,z)=0$, מוודאים שהנקודה עליו, ומשתמשים בכך ש־$\nabla F(p_0)$ ניצב למשטח (סעיף ג׳).</p>
+
+<p><span class="step">(1)</span> $F=x^3+y^3+z^3-9$. בנקודה: $0+1+8-9=0$. ✓</p>
+$$\nabla F=(3x^2,3y^2,3z^2)\ \Rightarrow\ \nabla F(0,1,2)=(0,3,12)$$
+$$0\cdot(x-0)+3(y-1)+12(z-2)=0$$
+<div class="ans">$$y+4z=9$$</div>
+
+<p><span class="step">(2)</span> $F=\ln(x^2+y^2)-\sin\!\left(\frac{2\pi}{z}\right)$. בנקודה: $\ln1-\sin\pi=0$. ✓</p>
+$$F_x=\frac{2x}{x^2+y^2}=0,\qquad F_y=\frac{2y}{x^2+y^2}=2,\qquad F_z=\frac{2\pi}{z^2}\cos\!\left(\frac{2\pi}{z}\right)=\frac{2\pi}{4}\cos\pi=-\frac\pi2$$
+$$2(y-1)-\frac\pi2(z-2)=0\quad\Big/\cdot2$$
+<div class="ans">$$4y-\pi z=4-2\pi$$</div>
+
+<p><span class="step">(3)</span> $F=\frac1z-\frac1{2y}-x$. בנקודה: $\frac12-\frac12-0=0$. ✓</p>
+$$F_x=-1,\qquad F_y=\frac{1}{2y^2}=\frac12,\qquad F_z=-\frac1{z^2}=-\frac14$$
+$$-(x-0)+\frac12(y-1)-\frac14(z-2)=0\quad\Big/\cdot(-4)$$
+<div class="ans">$$4x-2y+z=0$$</div>
+<p style="font-size:9.6pt;color:#5b6475">בדיקה: הנקודה $(0,1,2)$ מקיימת את כל שלוש המשוואות.</p>
+
+<h3>סעיף ג׳ — הגרדיאנט ניצב למשטח הרמה</h3>
+<p>המסילה $\gamma$ מוכלת במשטח הרמה $S=f^{-1}(\{c\})$, ולכן</p>
+$$f(\gamma(t))=c\qquad\text{for all }t\in\mathbb{R}$$
+<p>$f$ דיפרנציאבילית ו־$\gamma$ דיפרנציאבילית, ולכן ההרכבה $t\mapsto f(\gamma(t))$ גזירה. נגזור את שני האגפים לפי $t$ בעזרת כלל השרשרת, כאשר $\gamma(t)=(x(t),y(t),z(t))$:</p>
+$$\frac{d}{dt}f(\gamma(t))=f_x(\gamma(t))\,x'(t)+f_y(\gamma(t))\,y'(t)+f_z(\gamma(t))\,z'(t)=\frac{d}{dt}c=0$$
+<p>כלומר:</p>
+<div class="ans">$$\nabla f(\gamma(t))\cdot\gamma'(t)=0\qquad\text{for all }t$$</div>
+<p>מכפלה סקלרית אפס פירושה שהווקטורים ניצבים: $\nabla f(\gamma(t))\perp\gamma'(t)$. <span class="qed">∎</span></p>
+
+<h3>סעיף ד׳ — מסלול הנחל</h3>
+$$f(x,y)=\frac{40}{4+x^2+3y^2}$$
+<p><span class="step">הגרדיאנט.</span></p>
+$$\nabla f=\left(\frac{-80x}{(4+x^2+3y^2)^2},\ \frac{-240y}{(4+x^2+3y^2)^2}\right)\quad\Longrightarrow\quad -\nabla f=\frac{80}{(4+x^2+3y^2)^2}\,(x,\ 3y)$$
+<p>כיוון הירידה התלולה ביותר הוא $-\nabla f$, ולכן הוא תמיד כפולה <b>חיובית</b> של $(x,3y)$. הנחל זורם ״החוצה״ מראש הגבעה שבראשית.</p>
+<p><span class="step">משוואת המסלול</span> (כמו בתרגול 6, הפרדת משתנים). מהתנאי $(x',y')\parallel(x,3y)$:</p>
+$$\frac{dy}{dx}=\frac{y'}{x'}=\frac{3y}{x}\quad\Longrightarrow\quad\int\frac{dy}{y}=3\int\frac{dx}{x}\quad\Longrightarrow\quad\ln|y|=3\ln|x|+C\quad\Longrightarrow\quad y=Kx^3$$
+<p>הנחל עובר ב־$(x,y)=(1,1)$, ולכן $K=1$ והמסלול במישור הוא $y=x^3$. (בדיקה: $f(1,1)=\frac{40}{8}=5$, ולכן $(1,1,5)$ אכן על פני הגבעה.)</p>
+<p><span class="step">פרמטריזציה.</span> נבחר $x(t)=t,\ y(t)=t^3$. אז</p>
+$$(x'(t),y'(t))=(1,\,3t^2),\qquad (x,3y)=(t,\,3t^3)=t\,(1,3t^2)$$
+<p>עבור $t>0$ זו כפולה חיובית, כלומר התנועה היא בכיוון הירידה. הנחל מתחיל ב־$t=1$ וזורם ל־$t$ הולך וגדל:</p>
+<div class="ans">$$\big(x(t),y(t)\big)=(t,\ t^3),\quad t\ge1\qquad\text{(in space: }\ \big(t,\ t^3,\ \tfrac{40}{4+t^2+3t^6}\big)\text{)}$$</div>
+<p style="font-size:9.6pt;color:#5b6475">פרמטריזציה שקולה, שבה $(x',y')=-\nabla f$ עד כדי כפולה, היא פתרון המערכת $x'=x,\ y'=3y$: $\ (x,y)=(e^{s},e^{3s}),\ s\ge0$. זו אותה עקומה $y=x^3$.</p>
+
+<!-- ===================== Q4 ===================== -->
+<h2>שאלה 4 — נגזרות כיווניות</h2>
+<div class="where"><b>איפה זה בחומר</b><ul>
+<li>תרגול 6: נגזרות כיווניות. אם $f$ דיפרנציאבילית אז $D_{\mathbf v}f(a)=\nabla f(a)\cdot\mathbf v$</li>
+<li>אי־שוויון קושי–שוורץ: $|\nabla f\cdot\mathbf v|\le\|\nabla f\|\,\|\mathbf v\|$</li>
+<li>דף 4 של שנה שעברה, שאלה 3 (אותה פונקציה בדיוק)</li></ul></div>
+
+<h3>סעיף א׳</h3>
+$$f(x,y)=x^2y^2-xy^3-3y-1,\qquad p_0=(2,1),\qquad u=\left(-\tfrac{2}{\sqrt5},-\tfrac{1}{\sqrt5}\right)$$
+<p>הנגזרות החלקיות:</p>
+$$\frac{\partial f}{\partial x}=2xy^2-y^3,\qquad\frac{\partial f}{\partial y}=2x^2y-3xy^2-3$$
+<p>הן רציפות (פולינומים), ולכן $f$ דיפרנציאבילית ב־$\mathbb{R}^2$. הגרדיאנט בנקודה:</p>
+$$\nabla f(2,1)=(2\cdot2\cdot1-1,\ 2\cdot4\cdot1-3\cdot2\cdot1-3)=(3,\,-1)$$
+<p>$u$ הוא וקטור יחידה ($\frac45+\frac15=1$). לכן</p>
+$$D_uf(2,1)=\nabla f(2,1)\cdot u=3\cdot\left(-\tfrac2{\sqrt5}\right)+(-1)\cdot\left(-\tfrac1{\sqrt5}\right)=-\frac{5}{\sqrt5}$$
+<div class="ans">$$D_uf(2,1)=-\sqrt5$$</div>
+
+<h3>סעיף ב׳</h3>
+$$f(x,y,z)=\frac1x+\frac1y+\frac1z$$
+<p>הנגזרות החלקיות $-\frac1{x^2},-\frac1{y^2},-\frac1{z^2}$ רציפות בסביבת $(1,-1,1)$ (אף קואורדינטה לא מתאפסת), ולכן $f$ דיפרנציאבילית שם:</p>
+$$\nabla f(1,-1,1)=\left(-\frac1{1},-\frac1{1},-\frac1{1}\right)=(-1,-1,-1)$$
+<p>עבור וקטור יחידה $\mathbf v=(v_1,v_2,v_3)$:</p>
+<div class="ans">$$D_{\mathbf v}f(1,-1,1)=\nabla f\cdot\mathbf v=-(v_1+v_2+v_3)$$</div>
+<p><span class="step">הערך המקסימלי של $|D_{\mathbf v}f|$.</span> לפי קושי–שוורץ:</p>
+$$|D_{\mathbf v}f(1,-1,1)|=|\nabla f\cdot\mathbf v|\le\|\nabla f\|\,\|\mathbf v\|=\sqrt{3}\cdot1$$
+<p>יש שוויון כאשר $\mathbf v$ מקביל לגרדיאנט, למשל $\mathbf v=\pm\frac1{\sqrt3}(1,1,1)$, ואז $D_{\mathbf v}f=\mp\sqrt3$.</p>
+<p><span class="step">הערך המינימלי של $|D_{\mathbf v}f|$.</span> תמיד $|D_{\mathbf v}f|\ge0$, ויש שוויון כאשר $\mathbf v\perp\nabla f$, כלומר $v_1+v_2+v_3=0$, למשל $\mathbf v=\frac1{\sqrt2}(1,-1,0)$.</p>
+<div class="ans">$$\max_{\|\mathbf v\|=1}|D_{\mathbf v}f(1,-1,1)|=\sqrt3,\qquad \min_{\|\mathbf v\|=1}|D_{\mathbf v}f(1,-1,1)|=0$$</div>
+
+<h3>סעיף ג׳</h3>
+<p>עבור $\mathbf x\neq\mathbf 0$:</p>
+$$f(\mathbf x)=\|\mathbf x\|=\sqrt{x_1^2+x_2^2+x_3^2},\qquad \frac{\partial f}{\partial x_i}=\frac{2x_i}{2\sqrt{x_1^2+x_2^2+x_3^2}}=\frac{x_i}{\|\mathbf x\|}$$
+<p>הנגזרות החלקיות רציפות ב־$\mathbb{R}^3\setminus\{\mathbf0\}$ (המכנה לא מתאפס), ולכן $f$ דיפרנציאבילית שם, וגם</p>
+$$\nabla f(\mathbf x)=\frac{\mathbf x}{\|\mathbf x\|}$$
+<p>לכן, לפי הנוסחה $\mathbf x\cdot\mathbf v=\|\mathbf x\|\|\mathbf v\|\cos\theta$ ו־$\|\mathbf v\|=1$:</p>
+$$D_{\mathbf v}f(\mathbf x)=\nabla f(\mathbf x)\cdot\mathbf v=\frac{\mathbf x\cdot\mathbf v}{\|\mathbf x\|}=\frac{\|\mathbf x\|\,\|\mathbf v\|\cos\theta}{\|\mathbf x\|}$$
+<div class="ans">$$D_{\mathbf v}f(\mathbf x)=\cos\theta$$</div>
+<p class="qed">∎</p>
+
+<!-- ===================== Q5 ===================== -->
+<h2>שאלה 5 — נגזרות מסדר שני</h2>
+<div class="where"><b>איפה זה בחומר</b><ul>
+<li>תרגול 6: ״נגזרת שנייה לפי כלל השרשרת״ ו״הוכחת זהות בעזרת כלל השרשרת״</li>
+<li>משפט שוורץ (קלרו): אם הנגזרות המעורבות רציפות אז $f_{xy}=f_{yx}$</li>
+<li>דף 4 של שנה שעברה, שאלה 6 (משוואת הגלים, אותה שאלה)</li></ul></div>
+
+<h3>סעיף א׳ — משוואת החום</h3>
+$$f(t,x)=t^{-1/2}e^{-\frac{x^2}{4kt}},\qquad t>0$$
+<p><span class="step">נגזרת לפי $t$</span> (כלל המכפלה, ו־$\frac{\partial}{\partial t}\left(-\frac{x^2}{4kt}\right)=\frac{x^2}{4kt^2}$):</p>
+$$\frac{\partial f}{\partial t}=-\frac12t^{-3/2}e^{-\frac{x^2}{4kt}}+t^{-1/2}e^{-\frac{x^2}{4kt}}\cdot\frac{x^2}{4kt^2}=t^{-3/2}e^{-\frac{x^2}{4kt}}\left(-\frac12+\frac{x^2}{4kt}\right)$$
+<p><span class="step">נגזרת ראשונה לפי $x$:</span></p>
+$$\frac{\partial f}{\partial x}=t^{-1/2}e^{-\frac{x^2}{4kt}}\cdot\left(-\frac{2x}{4kt}\right)=-\frac{x}{2k}\,t^{-3/2}e^{-\frac{x^2}{4kt}}$$
+<p><span class="step">נגזרת שנייה לפי $x$</span> (כלל המכפלה):</p>
+$$\frac{\partial^2 f}{\partial x^2}=-\frac{1}{2k}t^{-3/2}e^{-\frac{x^2}{4kt}}-\frac{x}{2k}t^{-3/2}e^{-\frac{x^2}{4kt}}\cdot\left(-\frac{x}{2kt}\right)=t^{-3/2}e^{-\frac{x^2}{4kt}}\left(-\frac{1}{2k}+\frac{x^2}{4k^2t}\right)$$
+<p>נכפול ב־$k$:</p>
+$$k\frac{\partial^2 f}{\partial x^2}=t^{-3/2}e^{-\frac{x^2}{4kt}}\left(-\frac12+\frac{x^2}{4kt}\right)$$
+<div class="ans">$$\frac{\partial f}{\partial t}=k\frac{\partial^2 f}{\partial x^2}$$</div>
+<p class="qed">∎</p>
+
+<h3>סעיף ב׳ — משוואת הגלים</h3>
+$$u(t,x)=F(x+ct)+G(x-ct)$$
+<p>נסמן $y_1=x+ct$ ו־$y_2=x-ct$. אז $u=F(y_1)+G(y_2)$, וגם</p>
+$$\frac{\partial y_1}{\partial t}=c,\qquad\frac{\partial y_2}{\partial t}=-c,\qquad\frac{\partial y_1}{\partial x}=\frac{\partial y_2}{\partial x}=1$$
+<p>$F,G$ גזירות פעמיים, ולכן אפשר לגזור פעמיים לפי כלל השרשרת.</p>
+<p><span class="step">לפי $t$:</span></p>
+$$\frac{\partial u}{\partial t}=F'(y_1)\cdot c+G'(y_2)\cdot(-c)=c\big[F'(x+ct)-G'(x-ct)\big]$$
+$$\frac{\partial^2 u}{\partial t^2}=c\big[F''(y_1)\cdot c-G''(y_2)\cdot(-c)\big]=c^2\big[F''(x+ct)+G''(x-ct)\big]$$
+<p><span class="step">לפי $x$:</span></p>
+$$\frac{\partial u}{\partial x}=F'(y_1)\cdot1+G'(y_2)\cdot1=F'(x+ct)+G'(x-ct)$$
+$$\frac{\partial^2 u}{\partial x^2}=F''(x+ct)+G''(x-ct)$$
+<p><span class="step">הצבה:</span></p>
+$$\frac{\partial^2u}{\partial t^2}-c^2\frac{\partial^2u}{\partial x^2}=c^2\big[F''+G''\big]-c^2\big[F''+G''\big]$$
+<div class="ans">$$\frac{\partial^2u}{\partial t^2}-c^2\frac{\partial^2u}{\partial x^2}=0\qquad\text{for all }(t,x)\in\mathbb{R}^2$$</div>
+<p class="qed">∎</p>
+
+<h3>סעיף ג׳ — הלפלסיאן בקואורדינטות פולריות</h3>
+$$F(r,\theta)=f(x,y),\qquad x=r\cos\theta,\quad y=r\sin\theta$$
+$$\frac{\partial x}{\partial r}=\cos\theta,\quad\frac{\partial y}{\partial r}=\sin\theta,\quad\frac{\partial x}{\partial\theta}=-r\sin\theta,\quad\frac{\partial y}{\partial\theta}=r\cos\theta$$
+<p>לאורך כל הסעיף $f_x,f_y,f_{xx},\dots$ מחושבות בנקודה $(r\cos\theta,r\sin\theta)$. הנגזרות מסדר שני של $f$ רציפות, ולכן לפי משפט שוורץ $f_{xy}=f_{yx}$. נניח $r>0$ (בראשית הקואורדינטות הפולריות לא מוגדרות, וממילא מופיע שם $\frac1r$).</p>
+
+<p><span class="step">שלב 1 — נגזרות לפי $r$.</span></p>
+$$F_r=f_x\cos\theta+f_y\sin\theta$$
+<p>גוזרים שוב לפי $r$. $\theta$ קבוע, ו־$f_x,f_y$ הן עצמן פונקציות של $(x,y)$, ולכן גוזרים אותן בכלל השרשרת:</p>
+$$F_{rr}=\cos\theta\,(f_{xx}\cos\theta+f_{xy}\sin\theta)+\sin\theta\,(f_{yx}\cos\theta+f_{yy}\sin\theta)$$
+$$F_{rr}=f_{xx}\cos^2\theta+2f_{xy}\sin\theta\cos\theta+f_{yy}\sin^2\theta$$
+
+<p><span class="step">שלב 2 — נגזרות לפי $\theta$.</span></p>
+$$F_\theta=-r\sin\theta\,f_x+r\cos\theta\,f_y$$
+<p>גוזרים שוב לפי $\theta$ (כלל המכפלה: גם המקדמים תלויים ב־$\theta$):</p>
+$$F_{\theta\theta}=-r\cos\theta\,f_x-r\sin\theta\,(f_{xx}(-r\sin\theta)+f_{xy}\,r\cos\theta)-r\sin\theta\,f_y+r\cos\theta\,(f_{yx}(-r\sin\theta)+f_{yy}\,r\cos\theta)$$
+$$F_{\theta\theta}=r^2\big(f_{xx}\sin^2\theta-2f_{xy}\sin\theta\cos\theta+f_{yy}\cos^2\theta\big)-r\,\underbrace{(f_x\cos\theta+f_y\sin\theta)}_{=F_r}$$
+<p>מחלקים ב־$r^2$:</p>
+$$\frac1{r^2}F_{\theta\theta}=f_{xx}\sin^2\theta-2f_{xy}\sin\theta\cos\theta+f_{yy}\cos^2\theta-\frac1rF_r$$
+
+<p><span class="step">שלב 3 — מחברים.</span> האיבר $-\frac1rF_r$ מצטמצם עם $+\frac1rF_r$, האיברים המעורבים מצטמצמים, ובעזרת $\sin^2\theta+\cos^2\theta=1$:</p>
+$$F_{rr}+\frac1rF_r+\frac1{r^2}F_{\theta\theta}=f_{xx}(\cos^2\theta+\sin^2\theta)+f_{yy}(\sin^2\theta+\cos^2\theta)$$
+<div class="ans">$$\left(\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}\right)(r\cos\theta,r\sin\theta)=\frac{\partial^2F}{\partial r^2}+\frac1r\frac{\partial F}{\partial r}+\frac1{r^2}\frac{\partial^2F}{\partial\theta^2}$$</div>
+<p class="qed">∎</p>
+
+<div class="warn"><b>שימו לב — הבדלים מדף 4 של שנה שעברה.</b> בשנה שעברה סעיף 2א.1 היה עם $f=xe^{xy}$, והשנה זה $f=x^y$. שאלה 2ד השנה מבקשת גם את הנקודה $b=(0,1)$, שבה התשובה שונה עבור $n=1$ ועבור $n\ge2$. שאלות 1ב, 2ב, 2ג, 3, 4ב–ג ו־5א,ג חדשות.</div>
+
+</body>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
+</script>
+</html>
