@@ -188,8 +188,16 @@ $$\frac{\partial f}{\partial y}\Big|_{(g_1,g_2)}=12\ln^2 t\,\sin^2(4t)+\cos(2\ln
 <h3>סעיף ב׳ — פונקציה הומוגנית (משפט אוילר)</h3>
 <p>נקבע $\mathbf{x}\in\mathbb{R}^n$ ונגדיר, כפי שמציע הרמז,</p>
 $$g:(0,\infty)\to\mathbb{R},\qquad g(t)=f(t\mathbf{x})$$
-<p><span class="step">דרך 1 — כלל השרשרת.</span> $g$ היא הרכבה של המסילה $\gamma(t)=t\mathbf{x}$, שהנגזרת שלה היא $\gamma'(t)=\mathbf{x}$, עם $f$ הדיפרנציאבילית. לכן</p>
-$$g'(t)=\nabla f(\gamma(t))\cdot\gamma'(t)=\nabla f(t\mathbf{x})\cdot\mathbf{x}$$
+<p><span class="step">דרך 1 — כלל השרשרת.</span> הרעיון: $\mathbf{x}$ <b>קבוע</b> ורק $t$ משתנה. כשהמספר $t$ רץ, הנקודה $t\mathbf{x}$ נעה על קרן ישרה שיוצאת מהראשית ועוברת דרך $\mathbf{x}$. לכן זו מסילה:</p>
+$$\gamma:(0,\infty)\to\mathbb{R}^n,\qquad \gamma(t)=t\mathbf{x}=(t x_1,\ t x_2,\ \dots,\ t x_n)$$
+<p>ו־$g$ היא פשוט $f$ ״לאורך המסילה״, כלומר ההרכבה:</p>
+$$g(t)=f(\gamma(t))$$
+<p><b>הנגזרת של המסילה:</b> גוזרים כל רכיב לפי $t$, ו־$x_i$ הם קבועים:</p>
+$$\gamma'(t)=\big((tx_1)',\ \dots,\ (tx_n)'\big)=(x_1,\ \dots,\ x_n)=\mathbf{x}$$
+<p><b>כלל השרשרת</b> (כמו בשאלה 2א, אבל עם $n$ רכיבים):</p>
+$$g'(t)=\frac{\partial f}{\partial x_1}(\gamma(t))\,x_1+\dots+\frac{\partial f}{\partial x_n}(\gamma(t))\,x_n=\nabla f(\gamma(t))\cdot\gamma'(t)=\nabla f(t\mathbf{x})\cdot\mathbf{x}$$
+<p><b>דוגמה מספרית</b> ב־$\mathbb{R}^2$ עם $\mathbf{x}=(2,3)$: המסילה היא $\gamma(t)=(2t,3t)$, ולכן $g(t)=f(2t,3t)$ ו־$\gamma'(t)=(2,3)$. לפי כלל השרשרת:</p>
+$$g'(t)=f_x(2t,3t)\cdot2+f_y(2t,3t)\cdot3=\nabla f(2t,3t)\cdot(2,3)$$
 <p><span class="step">דרך 2 — הומוגניות.</span> לפי ההנחה $g(t)=t^m f(\mathbf{x})$ לכל $t>0$, כאשר $f(\mathbf{x})$ קבוע ביחס ל־$t$. לכן</p>
 $$g'(t)=m\,t^{m-1}f(\mathbf{x})$$
 <p>שני הביטויים מתארים את אותה נגזרת, ולכן לכל $t>0$:</p>
