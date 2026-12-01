@@ -432,6 +432,20 @@ $$k\frac{\partial^2 f}{\partial x^2}=t^{-3/2}e^{-\frac{x^2}{4kt}}\left(-\frac12+
 <div class="ans">$$\frac{\partial f}{\partial t}=k\frac{\partial^2 f}{\partial x^2}$$</div>
 <p class="qed">∎</p>
 
+<p><span class="step">דרך חלופית — כלל השרשרת עם פונקציה פנימית.</span> במקום לגזור את כל הביטוי בבת אחת, נותנים שם למעריך ומחשבים את הנגזרות שלו פעם אחת:</p>
+$$u(t,x)=-\frac{x^2}{4kt},\qquad f=t^{-1/2}\,e^{u}$$
+<p>הנגזרות של $u$:</p>
+$$u_t=\frac{x^2}{4kt^2},\qquad u_x=-\frac{x}{2kt},\qquad u_{xx}=-\frac{1}{2kt}$$
+<p>לפי כלל השרשרת, הנגזרת של $e^u$ היא $e^u$ כפול הנגזרת של $u$. בנגזרת השנייה לפי $x$ גוזרים את $e^u u_x$ בכלל המכפלה:</p>
+$$(e^u)_t=e^u\,u_t,\qquad (e^u)_x=e^u\,u_x,\qquad (e^u)_{xx}=e^u\,u_x\cdot u_x+e^u\,u_{xx}=e^u\big(u_{xx}+u_x^2\big)$$
+<p><b>לפי $t$</b> צריך גם כלל מכפלה, כי $t$ מופיע גם בגורם $t^{-1/2}$:</p>
+$$f_t=-\tfrac12t^{-3/2}e^u+t^{-1/2}e^u\,u_t=t^{-1/2}e^u\left(-\frac{1}{2t}+\frac{x^2}{4kt^2}\right)$$
+<p><b>לפי $x$</b> הגורם $t^{-1/2}$ הוא קבוע:</p>
+$$f_{xx}=t^{-1/2}e^u\big(u_{xx}+u_x^2\big)=t^{-1/2}e^u\left(-\frac{1}{2kt}+\frac{x^2}{4k^2t^2}\right)$$
+<p><b>משווים:</b> כופלים ב־$k$ ומקבלים בדיוק את הסוגריים של $f_t$:</p>
+$$k\,f_{xx}=t^{-1/2}e^u\left(-\frac{1}{2t}+\frac{x^2}{4kt^2}\right)=f_t\qquad\blacksquare$$
+<p style="font-size:9.6pt;color:#5b6475">היתרון של הדרך הזו: את הנגזרות של $u$ מחשבים פעם אחת, ואחר כך רק מציבים. זו אותה טכניקה של ״גזירת פונקציה מורכבת״ מתרגול 6.</p>
+
 <h3>סעיף ב׳ — משוואת הגלים</h3>
 $$u(t,x)=F(x+ct)+G(x-ct)$$
 <p>נסמן $y_1=x+ct$ ו־$y_2=x-ct$. אז $u=F(y_1)+G(y_2)$, וגם</p>
