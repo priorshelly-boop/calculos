@@ -313,10 +313,22 @@ $$\frac1{R_{eq}}=\frac1{R_1}+\frac1{R_2}+\frac1{R_3}.$$</div>
 <h4>א. המועמד</h4>
 <p>\(P\) ו־\(g=I_1+I_2+I_3\) הם מסוג \(C^1\), ו־\(\nabla g=(1,1,1)\ne0\). מערכת לגרנז':</p>
 $$2R_1I_1=\lambda,\qquad 2R_2I_2=\lambda,\qquad 2R_3I_3=\lambda,\qquad I_1+I_2+I_3=I .$$
-<p>מכאן \(I_i=\dfrac{\lambda}{2R_i}\). הצבה באילוץ, עם \(G=\tfrac1{R_1}+\tfrac1{R_2}+\tfrac1{R_3}\):</p>
-$$\frac{\lambda}{2}\,G=I\ \Rightarrow\ \lambda=\frac{2I}{G}.$$
-<p>יש מועמד יחיד:</p>
-$$I_i^*=\frac{I}{R_i\,G}=I\cdot\frac{1/R_i}{1/R_1+1/R_2+1/R_3},\qquad i=1,2,3 .$$
+<p><b>שלב 1: מבטאים כל זרם בעזרת \(\lambda\).</b> מחלקים כל משוואה ב־\(2R_i\) (מותר, כי \(R_i>0\)):</p>
+$$I_1=\frac{\lambda}{2R_1},\qquad I_2=\frac{\lambda}{2R_2},\qquad I_3=\frac{\lambda}{2R_3}.$$
+<p><b>שלב 2: מציבים באילוץ</b> \(I_1+I_2+I_3=I\):</p>
+$$\frac{\lambda}{2R_1}+\frac{\lambda}{2R_2}+\frac{\lambda}{2R_3}=I .$$
+<p>מוציאים \(\tfrac{\lambda}{2}\) כגורם משותף:</p>
+$$\frac{\lambda}{2}\left(\frac1{R_1}+\frac1{R_2}+\frac1{R_3}\right)=I .$$
+<p><b>שלב 3: מבודדים את \(\lambda\).</b> מחלקים בסוגריים (הם חיוביים, ולכן לא אפס) וכופלים ב־2:</p>
+$$\lambda=\frac{2I}{\dfrac1{R_1}+\dfrac1{R_2}+\dfrac1{R_3}} .$$
+<p><b>שלב 4: מחזירים את \(\lambda\) לשלב 1.</b> למשל עבור \(I_1\):</p>
+$$I_1=\frac{\lambda}{2R_1}=\frac{1}{2R_1}\cdot\frac{2I}{\dfrac1{R_1}+\dfrac1{R_2}+\dfrac1{R_3}}=I\cdot\frac{1/R_1}{\dfrac1{R_1}+\dfrac1{R_2}+\dfrac1{R_3}} .$$
+<p>ה־2 מתבטל, ו־\(\tfrac{1}{R_1}\) נשאר במונה. אותו חישוב בדיוק נותן את \(I_2\) ואת \(I_3\), רק עם \(\tfrac1{R_2}\) או \(\tfrac1{R_3}\) במונה. יש מועמד יחיד:</p>
+$$I_i^*=I\cdot\frac{1/R_i}{\dfrac1{R_1}+\dfrac1{R_2}+\dfrac1{R_3}},\qquad i=1,2,3 .$$
+<p><b>אותו דבר בלי שברים בתוך שברים:</b> כופלים מונה ומכנה ב־\(R_1R_2R_3\):</p>
+$$I_1^*=\frac{I\,R_2R_3}{R_1R_2+R_1R_3+R_2R_3},\qquad I_2^*=\frac{I\,R_1R_3}{R_1R_2+R_1R_3+R_2R_3},\qquad I_3^*=\frac{I\,R_1R_2}{R_1R_2+R_1R_3+R_2R_3}.$$
+<p><b>בדיקה:</b> סכום שלושת המונים שווה למכנה, ולכן \(I_1^*+I_2^*+I_3^*=I\).</p>
+<p>בהמשך נשתמש בקיצור \(G=\tfrac1{R_1}+\tfrac1{R_2}+\tfrac1{R_3}\) (סכום ההופכיים, "המוליכות הכוללת"). איתו \(\lambda=\tfrac{2I}{G}\) ו־\(I_i^*=\tfrac{I}{R_iG}\).</p>
 <p>(זה "מחלק הזרם": ענף עם התנגדות קטנה מקבל זרם גדול יותר.)</p>
 
 <h4>א. הוכחה שזה מינימום גלובלי יחיד</h4>
