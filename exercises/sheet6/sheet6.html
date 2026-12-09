@@ -196,7 +196,14 @@ $$H_F=\begin{pmatrix}F_{xx}&F_{xy}&F_{xz}\\F_{yx}&F_{yy}&F_{yz}\\F_{zx}&F_{zy}&F
 <h4>ב. שפת הכדור</h4>
 <p>האילוץ \(g(x,y,z)=x^2+y^2+z^2=1\). על הספירה</p>
 $$\nabla g=(2x,2y,2z)\ne 0,$$
-<p>כי \((0,0,0)\) לא על הספירה. לכן המשפט חל בכל נקודה. המערכת:</p>
+<p>כי \((0,0,0)\) לא על הספירה. לכן המשפט חל בכל נקודה.</p>
+<p><b>איך מקבלים את המערכת.</b> מחשבים את שני הגרדיאנטים:</p>
+$$\nabla F=(F_x,\,F_y,\,F_z)=(y,\ x,\ 2z),\qquad \nabla g=(g_x,\,g_y,\,g_z)=(2x,\ 2y,\ 2z).$$
+<p>תנאי לגרנז' \(\nabla F=\lambda\nabla g\) הוא שוויון בין שני וקטורים:</p>
+$$(y,\ x,\ 2z)=\lambda\,(2x,\ 2y,\ 2z)=(2\lambda x,\ 2\lambda y,\ 2\lambda z).$$
+<p>שני וקטורים שווים אם ורק אם הם שווים <b>בכל רכיב</b>. משווים רכיב אחרי רכיב:</p>
+$$\text{x-component: } y=2\lambda x,\qquad \text{y-component: } x=2\lambda y,\qquad \text{z-component: } 2z=2\lambda z .$$
+<p>וצריך גם שהנקודה תהיה על הספירה, כלומר האילוץ עצמו. ביחד, 4 משוואות ב־4 נעלמים \(x,y,z,\lambda\):</p>
 $$y=2\lambda x,\qquad x=2\lambda y,\qquad 2z=2\lambda z,\qquad x^2+y^2+z^2=1 .$$
 <p><span class="lbl">מקרה \(z\ne0\):</span> מהמשוואה השלישית \(\lambda=1\). אז \(y=2x\) ו־\(x=2y\), ולכן \(x=4x\), כלומר \(x=0\) וגם \(y=0\). מהאילוץ \(z=\pm1\):</p>
 $$(0,0,\pm1),\qquad F=1 .$$
