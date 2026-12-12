@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>דף 6, שאלה 2ב — משוב על הפתרון שלך</title>
+<link rel="stylesheet" href="node_modules/katex/dist/katex.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="node_modules/katex/dist/katex.min.js"></script>
+<script src="node_modules/katex/dist/contrib/auto-render.min.js"></script>
+<style>
+  @page { size: A4; margin: 16mm 17mm; }
+  body { font-family: 'Heebo', sans-serif; font-size: 11.5pt; line-height: 1.65; color: #1a202c; }
+  h1 { font-size: 20pt; margin: 0 0 4px; color: #2b4c7e; }
+  .sub { color: #4a5568; margin-bottom: 14px; }
+  h2 { font-size: 14pt; color: #2b4c7e; border-bottom: 2px solid #bee3f8; padding-bottom: 3px; margin-top: 22px; page-break-after: avoid; }
+  .katex { direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-size: 1.06em; }
+  .katex-display { direction: ltr; margin: 8px 0; }
+  .ok { border: 1.5px solid #9ae6b4; background: #f0fff4; border-radius: 8px; padding: 8px 16px; margin: 10px 0; page-break-inside: avoid; }
+  .fixbox { border: 1.5px solid #fbb6ce; background: #fff5f7; border-radius: 8px; padding: 8px 16px; margin: 10px 0; page-break-inside: avoid; }
+  .key { border: 1.5px solid #f6e05e; background: #fffff0; border-radius: 8px; padding: 8px 16px; margin: 10px 0; page-break-inside: avoid; }
+  .note { border-right: 4px solid #a0aec0; background: #f7fafc; padding: 6px 14px; margin: 10px 0; font-size: 10.5pt; page-break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; font-size: 10.5pt; margin: 8px 0; }
+  th, td { border: 1px solid #cbd5e0; padding: 4px 8px; }
+  th { background: #edf2f7; }
+</style>
+</head>
+<body>
+<h1>דף 6, שאלה 2ב: משוב על הפתרון שלך</h1>
+<div class="sub">המשוב בקצרה: הדרך שלך טובה, ואין סיבה להתחיל מהתחלה. יש טעות סימן אחת ב־\(g_x\). אחרי שמתקנים אותה החשבון יוצא <b>יותר פשוט</b> ממה שקיבלת.</div>
+
+<h2>1. מה נכון</h2>
+<div class="ok">
+<ul>
+<li>השורה הראשונה של \(g_x\) (כלל המכפלה ונגזרת האקספוננט) נכונה.</li>
+<li>\(g_y\) נכונה לגמרי:
+$$g_y=e^{-(x^2+y^2)}\big(-1-4xy+2y^2\big).$$</li>
+<li>הרעיון להוציא את \(e^{-(x^2+y^2)}\) כגורם משותף, ולהשתמש בזה שהוא אף פעם לא אפס, נכון.</li>
+<li>הפיצול למקרים \(x=0\) ו־\(x\ne0\) נכון: ב־\(x=0\) המשוואה הראשונה נותנת \(1=0\), ולכן אין פתרון.</li>
+<li>האלגברה בהצבה נכונה ביחס למשוואה שכתבת.</li>
+</ul></div>
+
+<h2>2. הטעות: סימן ב־\(g_x\)</h2>
+<div class="fixbox">
+<p>האיבר השני בשורה הראשונה שלך:</p>
+$$e^{-(x^2+y^2)}\cdot(-2x)(2x-y)=e^{-(x^2+y^2)}\big(-4x^2+2xy\big).$$
+<p>מינוס כפול מינוס זה פלוס: \((-2x)\cdot(-y)=+2xy\). אחרי הוצאת \(2e^{-(x^2+y^2)}\):</p>
+$$g_x=2e^{-(x^2+y^2)}\big(1-2x^2+xy\big),$$
+<p>ולא \(1-2x^2-xy\) כמו אצלך.</p>
+</div>
+<div class="note"><b>סימן אזהרה שהיה אפשר לשים לב אליו:</b> עם המשוואה השגויה הגעת ל־\(-13+16x^2+\tfrac{2}{x^2}=0\), כלומר \(16x^4-13x^2+2=0\), שהדיסקרימיננטה שלה \(169-128=41\). כשבתרגיל של דף עבודה יוצאים שורשים "מכוערים" כמו \(\sqrt{41}\), זה סימן טוב לחזור ולבדוק סימנים.</div>
+
+<h2>3. ממשיכים בדרך שלך, עם התיקון</h2>
+<p>המערכת המתוקנת:</p>
+$$1-2x^2+xy=0,\qquad -1-4xy+2y^2=0 .$$
+<p>כמו אצלך, \(x\ne0\). מהמשוואה הראשונה:</p>
+$$xy=2x^2-1,\qquad y=\frac{2x^2-1}{x}.$$
+<p>מציבים בשנייה. את \(-4xy\) מחליפים ישר ב־\(-4(2x^2-1)\), ואת \(y^2\) מחליפים בשבר בריבוע:</p>
+$$-1-4(2x^2-1)+2\cdot\frac{(2x^2-1)^2}{x^2}=0$$
+$$-1-8x^2+4+\frac{2(4x^4-4x^2+1)}{x^2}=0$$
+$$3-8x^2+8x^2-8+\frac{2}{x^2}=0$$
+$$-5+\frac{2}{x^2}=0\ \ \Rightarrow\ \ x^2=\frac25 .$$
+<p>האיברים \(\pm8x^2\) מתבטלים, וזה מה שהופך את הדרך הזו לנוחה. לכן:</p>
+$$x=\pm\sqrt{\tfrac25}=\pm\frac{2}{\sqrt{10}},\qquad y=\frac{2x^2-1}{x}=\frac{-1/5}{x}.$$
+<table>
+<tr><th>\(x\)</th><th>\(y\)</th><th>נקודה</th></tr>
+<tr><td>\(\tfrac{2}{\sqrt{10}}\)</td><td>\(-\tfrac15\cdot\tfrac{\sqrt{10}}{2}=-\tfrac{1}{\sqrt{10}}\)</td><td>\(P_+=\big(\tfrac{2}{\sqrt{10}},-\tfrac{1}{\sqrt{10}}\big)\)</td></tr>
+<tr><td>\(-\tfrac{2}{\sqrt{10}}\)</td><td>\(\tfrac{1}{\sqrt{10}}\)</td><td>\(P_-=\big(-\tfrac{2}{\sqrt{10}},\tfrac{1}{\sqrt{10}}\big)\)</td></tr>
+</table>
+<p><b>בדיקה:</b> ב־\(P_+\) מתקיים \(xy=-\tfrac{2}{10}=-\tfrac15\) ו־\(2x^2-1=\tfrac45-1=-\tfrac15\). מתאים. אלה בדיוק הנקודות מהפתרון ב־PDF של הדף.</p>
+
+<h2>4. ההסיאן, בהמשך לצורה שלך</h2>
+<p>היתרון של הצורה שלך: הנגזרות הראשונות הן "אקספוננט כפול סוגריים". נסמן</p>
+$$E=e^{-(x^2+y^2)},\qquad A=1-2x^2+xy,\qquad B=-1-4xy+2y^2,$$
+<p>כך ש־\(g_x=2EA\) ו־\(g_y=EB\). לפי כלל המכפלה:</p>
+$$g_{xx}=2E_x\,A+2E\,A_x .$$
+<p>בנקודה קריטית \(A=0\), ולכן האיבר עם \(E_x\) נעלם. אותו דבר קורה עם \(B=0\). נשאר רק לגזור את הסוגריים:</p>
+$$g_{xx}=2E\,A_x=2E(-4x+y),\qquad g_{xy}=2E\,A_y=2E\,x,\qquad g_{yy}=E\,B_y=E(-4x+4y).$$
+<p>ב־\(P_+\), עם \(E=e^{-1/2}\) (כי \(x^2+y^2=\tfrac12\)):</p>
+$$g_{xx}=2E\Big(-\tfrac{8}{\sqrt{10}}-\tfrac{1}{\sqrt{10}}\Big)=-\frac{18E}{\sqrt{10}},\qquad g_{xy}=\frac{4E}{\sqrt{10}},\qquad g_{yy}=E\Big(-\tfrac{8}{\sqrt{10}}-\tfrac{4}{\sqrt{10}}\Big)=-\frac{12E}{\sqrt{10}}.$$
+$$|H|=\frac{E^2}{10}\big(18\cdot12-4^2\big)=\frac{200E^2}{10}=20e^{-1}>0,\qquad g_{xx}\lt0 .$$
+<div class="key">\(P_+\) היא <b>מקסימום מקומי</b>. ב־\(P_-\) כל הסימנים מתהפכים (\(g_{xx}>0\), ו־\(|H|\) אותו דבר), ולכן \(P_-\) היא <b>מינימום מקומי</b>. אותה תשובה כמו ב־PDF של הדף.</div>
+
+<h2>5. אז להמשיך או להתחיל מחדש?</h2>
+<p><b>להמשיך.</b> אחרי התיקון הדרך שלך קצרה בערך כמו ההצבה \(u=2x-y\) שברמזים, ואפילו נותנת את ההסיאן בצורה נוחה. ההצבה שבפתרון היא רק דרך אחרת להגיע לאותן נקודות. במבחן, הדרך שלך (לבודד את \(y\) מהמשוואה הלינארית ב־\(y\) ולהציב) היא הדרך הסטנדרטית והבטוחה יותר.</p>
+<div class="note"><b>טיפ לגזירה של מכפלה באקספוננט:</b> קודם רושמים כל איבר עם הסימן שלו בסוגריים, ורק אחר כך פותחים. למשל \((-2x)\cdot(2x-y)\): לכפול את \(-2x\) בכל אחד מהאיברים, \(-2x\cdot2x=-4x^2\) ו־\(-2x\cdot(-y)=+2xy\).</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  renderMathInElement(document.body, {delimiters: [{left: "$$", right: "$$", display: true}, {left: "\\(", right: "\\)", display: false}], throwOnError: false});
+});
+</script>
+</body>
+</html>
