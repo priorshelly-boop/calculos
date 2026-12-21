@@ -3,6 +3,7 @@
 | חומר | מצב |
 |---|---|
 | תרגולים 1–6 (tirgul1–6) | תומלל ל-`ai data/tutorials/`, מסוכם ב-`01-tutorials.md` |
+| תרגול 9 (`תרגול שבוע 9.pdf`, מוקלד, 6 עמ') | תומלל ל-`ai data/tutorials/tirgul9.txt`; מסמך לימוד מפורט (HTML+PDF, עיצוב כהה) ב-`summaries/tutorial-09/`; תקציר ב-`01-tutorials.md` (21.12.2026) |
 | מאגר תרגילי תרגול 1–5 | תומלל, אינדקס נושאים ב-`01-tutorials.md` |
 | דפי תרגיל 2–5 (+ פתרון דף 2) | תומלל ל-`ai data/exercise-sheets/`, מסוכם ב-`02-exercise-sheets.md` |
 | מבחנים (נקיים ופתורים, 2018–2026) | תומללו ל-`ai data/exams/` (שכבת טקסט או OCR; ראו מפה ואמינות ב-`03-exams.md`) |
