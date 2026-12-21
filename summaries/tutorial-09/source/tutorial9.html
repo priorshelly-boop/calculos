@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>תרגול 9 - מסמך לימוד: אינטגרלים כפולים ומשולשים ומשפט פוביני</title>
+<link rel="stylesheet" href="node_modules/katex/dist/katex.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="node_modules/katex/dist/katex.min.js"></script>
+<script src="node_modules/katex/dist/contrib/auto-render.min.js"></script>
+<style>
+  @page { size: A4; margin: 14mm 13mm; background: #1a1d23; }
+  html { background: #1a1d23; }
+  body { background: #1a1d23; font-family: 'Heebo', sans-serif; font-size: 11.5pt; line-height: 1.65; color: #e2e8f0; max-width: 820px; margin: 0 auto; }
+  h1 { font-size: 21pt; margin: 0 0 4px; color: #90cdf4; }
+  .sub { color: #a0aec0; margin-bottom: 14px; }
+  h2 { font-size: 15pt; color: #90cdf4; border-bottom: 2px solid #2c5282; padding-bottom: 3px; margin-top: 26px; page-break-after: avoid; }
+  h3 { font-size: 13pt; color: #e2e8f0; margin: 18px 0 6px; page-break-after: avoid; }
+  h4 { font-size: 11.5pt; color: #63b3ed; margin: 12px 0 4px; page-break-after: avoid; }
+  .katex { direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-size: 1.06em; }
+  .katex-display { direction: ltr; margin: 8px 0; overflow-x: auto; overflow-y: hidden; }
+  figure { margin: 12px auto; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 72%; }
+  figure.wide img { max-width: 100%; }
+  figure.small img { max-width: 55%; }
+  figcaption { font-size: 10pt; color: #a0aec0; margin-top: 4px; text-align: right; padding: 0 16px; }
+  .box { border-radius: 8px; padding: 8px 16px; margin: 12px 0; page-break-inside: avoid; }
+  .def { border: 1.5px solid #3182ce; background: #1a2a3f; }
+  .intu { border: 1.5px solid #38a169; background: #1a2f25; }
+  .warn { border: 1.5px solid #e53e3e; background: #3a1f22; }
+  .mine { border: 1.5px solid #9f7aea; background: #2a2140; }
+  .key { border: 1.5px solid #d69e2e; background: #2f2a1a; }
+  .box > b:first-child { display: block; margin-bottom: 2px; }
+  .cond { border: 1.5px dashed #38b2ac; background: #16302f; border-radius: 8px; padding: 6px 14px; margin: 8px 0 14px; font-size: 10.5pt; page-break-inside: avoid; }
+  .cond b.ct { color: #81e6d9; }
+  .slide { display:inline-block; font-size: 9pt; font-weight: 700; padding: 0 7px; border-radius: 4px; background: #4a5568; color: #e2e8f0; margin-right: 6px; vertical-align: middle; }
+  .ex { display:inline-block; font-size: 9pt; font-weight: 700; padding: 0 8px; border-radius: 10px; margin-right: 6px; vertical-align: middle; }
+  .ex3 { background:#c53030; color:#fff; } .ex2 { background:#dd6b20; color:#fff; } .ex1 { background:#a0aec0; color:#fff; }
+  .why { color: #d6bcfa; font-size: 10pt; }
+  .note { border-right: 4px solid #718096; background: #232830; padding: 6px 14px; margin: 10px 0; color: #cbd5e0; font-size: 10.5pt; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 10.3pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #4a5568; padding: 5px 8px; vertical-align: top; }
+  th { background: #2d3748; color: #e2e8f0; }
+  a { color: #90cdf4; }
+  .katex .fbox, .katex .boxpad { border-color: #e2e8f0; }
+  code { direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-size: 9.5pt; }
+  table.fsheet { font-size: 9pt; table-layout: fixed; }
+  table.fsheet td, table.fsheet th { padding: 4px 5px; }
+  table.fsheet .katex { font-size: 0.95em; }
+  caption { text-align: right; font-weight: 700; color: #90cdf4; padding-bottom: 3px; }
+  details { border: 1px solid #6b46c1; border-radius: 6px; padding: 4px 12px; margin: 6px 0; background: #22202c; }
+  details summary { cursor: pointer; color: #d6bcfa; font-weight: 500; }
+  ol li, ul li { margin-bottom: 3px; }
+  .toc a { color: #90cdf4; text-decoration: none; }
+  .pb { page-break-before: always; }
+  @media print { body { max-width: none; } details summary::marker { content: ''; } }
+</style>
+</head>
+<body>
+
+<h1>תרגול 9 — מסמך לימוד: אינטגרל כפול ומשולש ומשפט פוביני</h1>
+<div class="sub">תחום פשוט ← משפט פוביני ← חמישה חישובים (כולל החלפת סדר, סימטריה ונפח) ← אינטגרל חוזר n פעמים ← סימטריה ופונקציות אי-זוגיות · חדו"א וקטורי להנדסת חשמל, סמסטר א' תשפ"ז</div>
+
+<div class="note">
+<b>מקור:</b> <bdi>תרגול שבוע 9.pdf</bdi>, 6 עמודים מוקלדים (תמלול נאמן בריפו: <code>ai data/tutorials/tirgul9.txt</code>). הסדר במסמך זהה לסדר בתרגול.
+<br><b>סימונים:</b> <span class="slide">עמ' 3</span> = העמוד בקובץ התרגול שהקטע מבוסס עליו.
+קופסה <b style="color:#63b3ed">כחולה</b> = הגדרה או משפט מהתרגול; <b style="color:#68d391">ירוקה</b> = הסבר אינטואיטיבי; <b style="color:#fc8181">אדומה</b> = שימי לב / טעויות נפוצות;
+<b style="color:#b794f4">סגולה</b> = <u>תוספת שלי</u> שלא כתובה בתרגול (השלמת שלבים, איורים, תרגילים נוספים); קופסה מקווקוות ירוקה-כחלחלה = <b>תנאים לשימוש</b>.
+<br><b>חשיבות במבחנים</b> (לפי חיפוש במבחני העבר שבריפו, הערכה גסה): <span class="ex ex3">גבוהה</span> <span class="ex ex2">בינונית</span> <span class="ex ex1">נמוכה</span>.
+אינטגרלים כפולים ומשולשים מופיעים כמעט בכל מבחן (בדרך כלל יחד עם החלפת משתנים); חישוב נפח מופיע בכ-10 מתוך כ-21 מבחני העבר שבריפו.
+</div>
+
+<!-- ============ one page summary ============ -->
+<h2 id="s0">סיכום של עמוד אחד</h2>
+<div class="box key">
+<b>הרעיון המרכזי:</b> אינטגרל על תחום דו-ממדי או תלת-ממדי מחשבים <u>שכבה אחר שכבה</u>: מקבעים משתנה אחד, עושים אינטגרל רגיל במשתנה השני, ומה שיצא (פונקציה של המשתנה שקיבענו) מכניסים לאינטגרל חיצוני. משפט פוביני אומר שזה נותן בדיוק את \(\int_D f\,dA\).
+<ol>
+<li><b>תחום פשוט בכיוון x:</b> \(D=\{c\le y\le d,\ a(y)\le x\le b(y)\}\) → \(\int_D f\,dA=\int_c^d\!\left(\int_{a(y)}^{b(y)}f\,dx\right)dy\). <b>פשוט בכיוון y:</b> \(D=\{a\le x\le b,\ c(x)\le y\le d(x)\}\) → \(\int_a^b\!\left(\int_{c(x)}^{d(x)}f\,dy\right)dx\).</li>
+<li><b>כלל זהב לגבולות:</b> הגבולות של האינטגרל <u>החיצוני</u> הם תמיד מספרים; הגבולות של <u>הפנימי</u> יכולים להיות תלויים רק במשתנים החיצוניים לו.</li>
+<li><b>מציירים קודם:</b> מוצאים נקודות חיתוך של העקומים, מחליטים מי "למעלה" ומי "למטה" (או ימינה/שמאלה), ורק אז כותבים את \(D\).</li>
+<li><b>החלפת סדר אינטגרציה</b> (תרגיל 1ג, תרגיל 2): כשהאינטגרל הפנימי קשה (\(\int\frac{dx}{1+x^3}\)), מתארים את אותו תחום בסדר ההפוך — לעתים הפנימי נהיה טריוויאלי.</li>
+<li><b>סימטריה:</b> אם התחום סימטרי ביחס ל-\(z\mapsto-z\) והפונקציה אי-זוגית ב-\(z\), האינטגרל \(0\) (תרגילים 1ד, 3).</li>
+<li><b>נפח:</b> \(\operatorname{Vol}(D)=\int_D1\,dV\). מתארים את \(D\) כ"תחום בצל" (הטלה על מישור) ובין "רצפה" ל"תקרה" במשתנה השלישי (תרגיל 1ה: \(8/3\)).</li>
+<li><b>אינטגרל חוזר n פעמים = אינטגרל אחד</b> (תרגיל 2): \(\int_0^x\!\int_0^{x_1}\!\cdots\!\int_0^{x_{n-1}}f(x_n)\,dx_n\cdots dx_1=\frac{1}{(n-1)!}\int_0^x(x-t)^{n-1}f(t)\,dt\).</li>
+</ol>
+<b>תשובות התרגול:</b> 1א \(\frac{e^4-4e}{2}\) · 1ב \(\frac{55}{156}\) · 1ג \(\frac{\ln 9}{3}\) · 1ד \(0\) · 1ה \(\frac83\).
+</div>
+
+<h2 id="toc">תוכן עניינים</h2>
+<ol class="toc">
+<li><a href="#map">מפת התרגול (עמוד אחר עמוד)</a></li>
+<li><a href="#ref">רענון מושגים שצריך להכיר</a></li>
+<li><a href="#s1">תחום פשוט ומשפט פוביני</a> <span class="slide">עמ' 1</span></li>
+<li><a href="#s2">תרגיל 1א — תחום פשוט בכיוון x</a> <span class="slide">עמ' 2</span></li>
+<li><a href="#s3">תרגיל 1ב — תחום בין שני עקומים</a> <span class="slide">עמ' 2–3</span></li>
+<li><a href="#s4">תרגיל 1ג — החלפת סדר אינטגרציה</a> <span class="slide">עמ' 3–4</span></li>
+<li><a href="#s5">תרגיל 1ד — אינטגרל משולש וסימטריה</a> <span class="slide">עמ' 4</span></li>
+<li><a href="#s6">תרגיל 1ה — נפח</a> <span class="slide">עמ' 5</span></li>
+<li><a href="#s7">תרגיל 2 — אינטגרל חוזר n פעמים (אינדוקציה + פוביני)</a> <span class="slide">עמ' 5</span></li>
+<li><a href="#s8">תרגיל 3 — סימטריה ופונקציות אי-זוגיות ב-\(\mathbb R^n\)</a> <span class="slide">עמ' 5–6</span></li>
+<li><a href="#s9">תרגול נוסף לבדיקה עצמית</a></li>
+<li><a href="#s10">דף נוסחאות מרוכז וטבלאות "לזכור"</a></li>
+<li><a href="#s11">דברים לבדיקה מול המתרגלת</a></li>
+</ol>
+
+<!-- ============ map ============ -->
+<h2 id="map">1. מפת התרגול</h2>
+<table>
+<tr><th style="width:7%">עמ'</th><th style="width:43%">נושא</th><th>מה חשוב לקחת</th></tr>
+<tr><td>1</td><td>תזכורת: תחום פשוט בכיוון \(x\) / \(y\); אינטגרל חוזר; משפט פוביני</td><td>איך לכתוב \(D\) כתחום פשוט; פוביני מתיר לחשב \(\int_D f\,dA\) כאינטגרל חוזר; בתחום פשוט בשני הכיוונים מותר להחליף סדר</td></tr>
+<tr><td>2</td><td>ניסוח תרגיל 1 (א–ה); פתרון 1א</td><td>\(\int_y^{y^3}e^{x/y}dx=y(e^{y^2}-e)\); תשובה \(\frac{e^4-4e}2\)</td></tr>
+<tr><td>3</td><td>1ב: ציור \(\sqrt x\) ו-\(x^3\), תחום, חישוב; תחילת 1ג</td><td>חיתוך ב-\(x=0,1\); \(\frac{55}{156}\)</td></tr>
+<tr><td>3–4</td><td>1ג: האינטגרל הנתון "לא נעים" ← מציירים ← מחליפים סדר</td><td>\(D=\{0\le x\le2,\ 0\le y\le x^2\}\); \(\frac{\ln9}{3}\)</td></tr>
+<tr><td>4</td><td>1ד: פרבולואיד \(y=2x^2+2z^2\) חסום ע"י \(y=8\); \(f=z\)</td><td>אחרי האינטגרל ב-\(y\) מקבלים פונקציות אי-זוגיות ב-\(z\) על תחום סימטרי ← \(0\)</td></tr>
+<tr><td>5</td><td>1ה: נפח בין \(z=\pm(1-x^2)\), \(y=0\), \(y+z=1\)</td><td>\(\int_{-1}^1\int_{x^2-1}^{1-x^2}\int_0^{1-z}1\,dy\,dz\,dx=\frac83\)</td></tr>
+<tr><td>5</td><td>תרגיל 2: נוסחת קושי לאינטגרל חוזר</td><td>החלפת סדר במשולש \(\{0\le t\le x_1\le x\}\) + אינדוקציה</td></tr>
+<tr><td>5–6</td><td>תרגיל 3: מלבן סימטרי + \(f\) אי-זוגית ← \(\int_R f\,dV=0\)</td><td>מלבן סימטרי חייב להיות \([-b_1,b_1]\times\cdots\); פוביני + חדו"א 2 בכל קואורדינטה</td></tr>
+</table>
+
+<!-- ============ refresher ============ -->
+<h2 id="ref">2. רענון מושגים שצריך להכיר</h2>
+<div class="box mine"><b>תזכורות (שלי, מהרצאות 15–16 ומחדו"א 2)</b>
+<ul>
+<li><b>אינטגרל כפול \(\int_D f\,dA\):</b> מוגדר בהרצאות דרך סכומי דרבו על מלבן שמכיל את \(D\) (מרחיבים את \(f\) באפס מחוץ ל-\(D\)). פירוש: "נפח" מתחת לגרף של \(f\) מעל \(D\) (כש-\(f\ge0\)). עם \(f\equiv1\) מקבלים את <b>השטח</b> של \(D\). המקבילה ב-\(\mathbb R^3\): \(\int_D f\,dV\), ועם \(f\equiv1\) — <b>נפח</b>. (מסמך הליווי של הרצאות 15–16 מפרט.)</li>
+<li><b>אינטגרביליות:</b> פונקציה רציפה וחסומה על תחום סגור וחסום עם שפה "טובה" (חלקה למקוטעין / שטח אפס) — אינטגרבילית.</li>
+<li><b>אינטגרל של פונקציה אי-זוגית (חדו"א 2):</b> אם \(g(-t)=-g(t)\) אז \(\int_{-a}^{a}g(t)\,dt=0\). <span class="why">למה? מציבים \(t=-s\): \(\int_{-a}^0g=\int_0^a g(-s)ds=-\int_0^a g\).</span></li>
+<li><b>הצבה \(u=1+x^3\):</b> \(\int\frac{3x^2}{1+x^3}dx=\ln|1+x^3|+C\) (צורה \(\int\frac{u'}{u}=\ln|u|\)).</li>
+<li><b>הצבה \(u=y^2\):</b> \(\int 2y\,e^{y^2}dy=e^{y^2}+C\) (צורה \(\int u'e^u=e^u\)).</li>
+<li><b>פרבולואיד:</b> \(y=2x^2+2z^2\) הוא "קערה" שפתוחה בכיוון ציר \(y\); החתך שלה עם \(y=k\) הוא המעגל \(x^2+z^2=k/2\) (תרגול 2 — משטחים).</li>
+</ul>
+</div>
+
+<!-- ============ section 1 ============ -->
+<h2 id="s1" class="pb">3. תחום פשוט ומשפט פוביני <span class="slide">עמ' 1</span> <span class="ex ex3">חשיבות גבוהה</span></h2>
+
+<h3>3.1 תחום פשוט <span class="slide">עמ' 1</span></h3>
+<div class="box def"><b>הגדרה (תחום פשוט בכיוון \(x\)).</b>
+\(D\subseteq\mathbb R^2\) נקראת <u>פשוטה בכיוון \(x\)</u> אם קיימים קבועים \(c\le d\) ופונקציות רציפות \(a,b:[c,d]\to\mathbb R\) כך ש-
+\[D=\{(x,y)\in\mathbb R^2\ \mid\ c\le y\le d,\ a(y)\le x\le b(y)\}.\]
+באותו אופן: <u>פשוטה בכיוון \(y\)</u> אם \(D=\{a\le x\le b,\ c(x)\le y\le d(x)\}\) עם \(c,d\) רציפות.
+</div>
+<figure class="wide"><img src="fig1.png"><figcaption>איור 1 (שלי). שמאל: פשוטה בכיוון \(x\) — כל קו אופקי \(y=\)קבוע חותך את \(D\) בקטע אחד \([a(y),b(y)]\). ימין: פשוטה בכיוון \(y\) — כל קו אנכי חותך בקטע אחד \([c(x),d(x)]\). החצים הסגולים הם "הפרוסות" שעליהן עושים את האינטגרל הפנימי.</figcaption></figure>
+<div class="box intu"><b>איך לזכור מה זה "בכיוון \(x\)"?</b> "פשוטה בכיוון \(x\)" = הגבולות של \(x\) הם פונקציות, כלומר את \(x\) עושים <u>בפנים</u> (\(dx\) פנימי). לכל גובה \(y\) הולכים ימינה מ-\(a(y)\) עד \(b(y)\) — שורה אחת רציפה, בלי חורים.</div>
+<div class="cond"><b class="ct">תנאים לשימוש:</b> \(c\le d\) קבועים (מספרים!); \(a,b\) <u>רציפות</u> על \([c,d]\) ו-\(a(y)\le b(y)\). כל קו מקביל לכיוון חותך את \(D\) בקטע <u>אחד</u>. תחום כמו טבעת אינו פשוט — מפרקים אותו לכמה תחומים פשוטים ומחברים.</div>
+
+<h3>3.2 אינטגרל חוזר <span class="slide">עמ' 1</span></h3>
+<p>אם \(D\) פשוטה בכיוון \(x\) ו-\(f:D\to\mathbb R\), מגדירים
+\[F(y)=\int_{a(y)}^{b(y)}f(x,y)\,dx .\]
+בהנחה ש-\(F(y)\) סופי לכל \(y\in[c,d]\), זו פונקציה של \(y\) בלבד, ולכן אפשר לעשות עליה אינטגרל:
+\[\int_c^d\left(\int_{a(y)}^{b(y)}f(x,y)\,dx\right)dy .\]
+באותו אופן, ל-\(D\) פשוטה בכיוון \(y\): \(\displaystyle\int_a^b\left(\int_{c(x)}^{d(x)}f(x,y)\,dy\right)dx\).</p>
+<div class="box intu"><b>מה קורה באינטגרל הפנימי?</b> בזמן שמחשבים \(\int f(x,y)\,dx\), ה-\(y\) "קפוא" — מתייחסים אליו כמו לקבוע (כמו בנגזרת חלקית). התוצאה תלויה ב-\(y\), דרך \(f\) וגם דרך הגבולות \(a(y),b(y)\).</div>
+
+<h3>3.3 משפט פוביני <span class="slide">עמ' 1</span></h3>
+<div class="box def"><b>משפט פוביני.</b> תהי \(D\subseteq\mathbb R^2\) ותהי \(f:D\to\mathbb R\) רציפה (נכון גם עבור אינטגרבילית).
+<ul>
+<li>אם \(D\) פשוטה בכיוון \(x\): \(\displaystyle\int_c^d\left(\int_{a(y)}^{b(y)}f(x,y)\,dx\right)dy=\int_D f(x,y)\,dA\).</li>
+<li>אם \(D\) פשוטה בכיוון \(y\): \(\displaystyle\int_a^b\left(\int_{c(x)}^{d(x)}f(x,y)\,dy\right)dx=\int_D f(x,y)\,dA\).</li>
+<li>בפרט, אם \(D\) פשוטה <u>בשני הכיוונים</u>, שני האינטגרלים החוזרים שווים — <b>מותר להחליף את סדר האינטגרציה</b>.</li>
+</ul>
+</div>
+<div class="cond"><b class="ct">תנאים לשימוש:</b> \(f\) <u>רציפה</u> על \(D\) (או לפחות אינטגרבילית) — לכן בכל תרגיל בודקים קודם שהמכנה לא מתאפס וכו' (בתרגול: "\(1\le y\le2\) ולכן \(e^{x/y}\) רציפה", "\(x\in[0,2]\) ולכן \(1+x^3\neq0\)"). \(D\) פשוטה בכיוון שבו כותבים את האינטגרל. ב-\(\mathbb R^3\) אותו דבר עם שלושה אינטגרלים מקוננים (תחום פשוט "מעל תחום פשוט").</div>
+<div class="box mine"><b>הכללה ל-\(\mathbb R^3\) (שלי, כפי שמשתמשים בה בתרגילים 1ד, 1ה)</b> אם
+\(D=\{(x,z)\in E,\ \varphi_1(x,z)\le y\le\varphi_2(x,z)\}\) כש-\(E\) תחום פשוט במישור \(xz\) ("הצל" של \(D\)), אז
+\[\int_D f\,dV=\int_E\left(\int_{\varphi_1(x,z)}^{\varphi_2(x,z)}f\,dy\right)dA .\]
+"רצפה" \(\varphi_1\), "תקרה" \(\varphi_2\), ובצל משתמשים שוב בפוביני הדו-ממדי.</div>
+<div class="box warn"><b>טעויות נפוצות</b>
+<ul>
+<li>לכתוב בגבולות האינטגרל החיצוני משתנה (למשל \(\int_0^{x}\ldots dx\)). החיצוני תמיד בין מספרים.</li>
+<li>להחליף סדר רק "מסדרים את ה-\(dx\,dy\)" בלי לשנות גבולות. בהחלפת סדר <u>חייבים</u> לתאר מחדש את התחום — עדיף עם ציור.</li>
+<li>לשכוח לבדוק רציפות לפני פוביני (בבחינה זה חלק מהנימוק).</li>
+</ul></div>
+
+<details><summary>שאלת שליפה 1: מה ההבדל בין "פשוטה בכיוון \(x\)" לבין "פשוטה בכיוון \(y\)" מבחינת סדר האינטגרציה?</summary>
+פשוטה בכיוון \(x\): הגבולות של \(x\) הם פונקציות של \(y\), לכן \(dx\) בפנים ו-\(dy\) בחוץ (\(y\) בין קבועים). בכיוון \(y\) — הפוך.</details>
+<details><summary>שאלת שליפה 2: מתי מותר להחליף סדר אינטגרציה?</summary>
+כש-\(f\) רציפה (אינטגרבילית) ו-\(D\) פשוטה בשני הכיוונים: אז לפי פוביני שני האינטגרלים החוזרים שווים ל-\(\int_D f\,dA\), ולכן זה לזה.</details>
+
+<table>
+<caption>לזכור — סעיף 3</caption>
+<tr><th>פריט</th><th>תוכן</th><th>מתי / תנאים</th></tr>
+<tr><td>פשוטה בכיוון \(x\)</td><td>\(c\le y\le d,\ a(y)\le x\le b(y)\)</td><td>\(a,b\) רציפות; כל קו אופקי חותך בקטע אחד</td></tr>
+<tr><td>פוביני</td><td>\(\int_D f\,dA=\) אינטגרל חוזר</td><td>\(f\) רציפה/אינטגרבילית, \(D\) פשוטה</td></tr>
+<tr><td>החלפת סדר</td><td>\(\int_c^d\!\int_{a(y)}^{b(y)}f\,dx\,dy=\int_a^b\!\int_{c(x)}^{d(x)}f\,dy\,dx\)</td><td>\(D\) פשוטה בשני הכיוונים</td></tr>
+</table>
+
+<!-- ============ 1a ============ -->
+<h2 id="s2" class="pb">4. תרגיל 1א — תחום פשוט בכיוון x <span class="slide">עמ' 2</span> <span class="ex ex3">חשיבות גבוהה</span></h2>
+<div class="box def"><b>השאלה.</b> \(f(x,y)=e^{x/y}\), \(D=\{1\le y\le2,\ y\le x\le y^3\}\). חשבו \(\int_D f\,dA\).</div>
+<figure><img src="fig2.png"><figcaption>איור 2 (שלי). התחום כבר נתון בצורה "פשוטה בכיוון \(x\)": לכל \(y\in[1,2]\) הולכים ימינה מ-\(x=y\) עד \(x=y^3\).</figcaption></figure>
+
+<h4>שלב 1: רציפות</h4>
+<p>\(e^{x/y}\) מוגדרת ורציפה בכל מקום שבו \(y\neq0\). ב-\(D\) מתקיים \(1\le y\le2\), לכן \(f\) רציפה על \(D\) <span class="why">← זה מה שמתיר את פוביני.</span></p>
+<h4>שלב 2: לכתוב כאינטגרל חוזר</h4>
+<p>\(D\) "בבירור" פשוטה בכיוון \(x\) (הגבולות של \(x\) הם \(a(y)=y,\ b(y)=y^3\), רציפות). לפי פוביני:
+\[\int_D e^{x/y}\,dA=\int_1^2\left(\int_y^{y^3}e^{x/y}\,dx\right)dy .\]</p>
+<h4>שלב 3: האינטגרל הפנימי (\(y\) קבוע)</h4>
+<div class="box mine"><b>השלמת שלב (שלי).</b> כש-\(y\) קבוע, \(\int e^{x/y}dx=y\,e^{x/y}\) <span class="why">(נגזרת של \(y e^{x/y}\) לפי \(x\) היא \(y\cdot\frac1y e^{x/y}\))</span>. לכן
+\[\int_y^{y^3}e^{x/y}dx=y\,e^{y^3/y}-y\,e^{y/y}=y\,e^{y^2}-y\,e .\]</div>
+<h4>שלב 4: האינטגרל החיצוני</h4>
+\[\int_1^2\left(y\,e^{y^2}-y\,e\right)dy=\frac12\int_1^2 2y\,e^{y^2}dy-e\int_1^2y\,dy .\]
+<p>ראשון: הצבה \(u=y^2\) <span class="why">(\(\int u'e^u=e^u\))</span> נותנת \(\frac12\left[e^{y^2}\right]_1^2=\frac12(e^4-e)\). שני: \(e\left[\frac{y^2}2\right]_1^2=e\left(2-\frac12\right)=\frac32e\).</p>
+\[\frac12(e^4-e)-\frac32e=\boxed{\frac{e^4-4e}{2}}\]
+<div class="box warn"><b>שימי לב</b> הגבולות \(y\) ו-\(y^3\) מוצבים במקום \(x\) <u>בתוך המעריך</u> \(x/y\): \(y^3/y=y^2\) ו-\(y/y=1\). טעות נפוצה: להציב רק "בחוץ".</div>
+
+<!-- ============ 1b ============ -->
+<h2 id="s3" class="pb">5. תרגיל 1ב — תחום בין שני עקומים <span class="slide">עמ' 2–3</span> <span class="ex ex3">חשיבות גבוהה</span></h2>
+<div class="box def"><b>השאלה.</b> \(f(x,y)=4xy-y^3\), ו-\(D\) התחום החסום בין \(y=\sqrt x\) ל-\(y=x^3\). חשבו \(\int_D f\,dA\).</div>
+<figure class="small"><img src="fig3.png"><figcaption>איור 3 (שחזור של הציור בתרגול, עמ' 3). העקומים נחתכים ב-\((0,0)\) וב-\((1,1)\); ביניהם \(\sqrt x\) למעלה ו-\(x^3\) למטה.</figcaption></figure>
+<h4>שלב 1: נקודות חיתוך — מי למעלה?</h4>
+<p>\(\sqrt x=x^3\iff x=x^6\iff x(x^5-1)=0\iff x=0\) או \(x=1\). <span class="why">(השלמה שלי.)</span> לכל \(x>1\): \(x^3>\sqrt x\), ובין 0 ל-1 ההפך (בדיקה: \(x=\frac14\): \(\sqrt x=\frac12>\frac1{64}\)). לכן
+\[D=\{0\le x\le1,\ x^3\le y\le\sqrt x\}\]</p>
+<h4>שלב 2: פוביני</h4>
+<p>\(f\) פולינום ← רציפה. </p>
+\[\int_D f\,dA=\int_0^1\int_{x^3}^{\sqrt x}(4xy-y^3)\,dy\,dx .\]
+<h4>שלב 3: הפנימי (\(x\) קבוע)</h4>
+<div class="box mine"><b>השלמת שלב (שלי).</b> \(\int(4xy-y^3)dy=2xy^2-\frac{y^4}4\). מציבים:
+\[\left(2x\cdot x-\frac{x^2}4\right)-\left(2x\cdot x^6-\frac{x^{12}}4\right)=2x^2-2x^7-\frac{x^2}4+\frac{x^{12}}4 .\]
+<span class="why">(\((\sqrt x)^2=x,\ (\sqrt x)^4=x^2,\ (x^3)^2=x^6,\ (x^3)^4=x^{12}\))</span></div>
+<h4>שלב 4: החיצוני</h4>
+\[\int_0^1\left(2x^2-2x^7-\frac{x^2}4+\frac{x^{12}}4\right)dx=\frac23-\frac28-\frac1{12}+\frac1{4\cdot13}=\boxed{\frac{55}{156}}\]
+<details><summary>נסי בעצמך: חשבי את האינטגרל באותו תחום בסדר ההפוך (פשוטה בכיוון \(x\)). מה הגבולות?</summary>
+\(0\le y\le1\) ו-\(y^2\le x\le y^{1/3}\) <span class="why">(מ-\(y=\sqrt x\iff x=y^2\) ומ-\(y=x^3\iff x=y^{1/3}\); ה"שמאלי" הוא \(y^2\))</span>. אפשר לבדוק שיוצא שוב \(\frac{55}{156}\).</details>
+
+<!-- ============ 1c ============ -->
+<h2 id="s4" class="pb">6. תרגיל 1ג — החלפת סדר אינטגרציה <span class="slide">עמ' 3–4</span> <span class="ex ex3">חשיבות גבוהה</span></h2>
+<div class="box def"><b>השאלה.</b> \(f(x,y)=\frac1{1+x^3}\), \(D=\{0\le y\le4,\ \sqrt y\le x\le2\}\). חשבו \(\int_D f\,dA\).</div>
+<h4>שלב 1: רציפות</h4>
+<p>ב-\(D\): \(0\le\sqrt y\le x\le2\), כלומר \(x\ge0\) ולכן \(1+x^3\ge1\neq0\) ← \(f\) רציפה.</p>
+<h4>שלב 2: הניסיון הישיר — והבעיה</h4>
+\[\int_D f\,dA=\int_0^4\left(\int_{\sqrt y}^2\frac{dx}{1+x^3}\right)dy\]
+<p>"אבל לחשב את \(\int\frac1{1+x^3}\) זה לא נעים" (מתוך התרגול). <span class="why">יש לו פונקציה קדומה עם \(\ln\) ו-\(\arctan\) (פירוק לשברים חלקיים) — לא משהו שרוצים לעשות במבחן.</span></p>
+<h4>שלב 3: לצייר ולתאר מחדש</h4>
+<p>\(\sqrt y=x\iff y=x^2\) (בחצי המישור \(x\ge0\)). התנאי \(\sqrt y\le x\) הוא "מתחת לפרבולה \(y=x^2\)", ובנוסף \(x\le2\) ו-\(y\ge0\).</p>
+<figure class="wide"><img src="fig4.png"><figcaption>איור 4. שמאל: התחום כפי שנתון (פרוסות אופקיות, האינטגרל הפנימי ב-\(x\) קשה). ימין: אותו תחום בפרוסות אנכיות — לכל \(x\in[0,2]\), \(y\) הולך מ-0 עד \(x^2\). (הציור בתרגול, עמ' 3, הוא האזור הצבוע.)</figcaption></figure>
+\[D=\{0\le x\le2,\ 0\le y\le x^2\}\]
+<h4>שלב 4: לחשב בסדר החדש</h4>
+<p>האינטגרל הפנימי ב-\(y\), ו-\(f\) <u>לא תלויה ב-\(y\)</u> — אז זה פשוט "אורך הפרוסה" כפול \(f\):</p>
+\[\int_0^2\int_0^{x^2}\frac{1}{1+x^3}\,dy\,dx=\int_0^2\frac{x^2}{1+x^3}\,dx=\frac13\int_0^2\frac{3x^2}{1+x^3}\,dx\]
+<details><summary>השלב האחרון (נסי לבד לפני שתפתחי)</summary>
+הצבה \(u=1+x^3\), \(du=3x^2dx\) <span class="why">(\(\int\frac{u'}{u}=\ln|u|\))</span>:
+\[\frac13\left(\ln(1+2^3)-\ln(1+0)\right)=\boxed{\frac{\ln 9}{3}}\ (=\tfrac23\ln3).\]</details>
+<div class="box intu"><b>הלקח</b> כשאינטגרל פנימי "תקוע", מחפשים סדר שבו המשתנה הקשה נשאר <u>בחוץ</u>. כאן \(f\) תלויה רק ב-\(x\), אז שמים \(x\) בחוץ — והאינטגרל ב-\(y\) מייצר בדיוק את הגורם \(x^2\) שמשלים את הנגזרת של \(1+x^3\).</div>
+<div class="box warn"><b>טעויות נפוצות בהחלפת סדר</b>
+<ul><li>לשכוח את \(y\ge0\) (הגבול התחתון החדש של \(y\) הוא 0, לא \(\sqrt{\ldots}\)).</li>
+<li>לכתוב \(0\le y\le4\) גם בסדר החדש — אבל עכשיו \(y\) בפנים, ולכן גבולותיו הם פונקציות של \(x\): \(0\le y\le x^2\).</li></ul></div>
+
+<!-- ============ 1d ============ -->
+<h2 id="s5" class="pb">7. תרגיל 1ד — אינטגרל משולש וסימטריה <span class="slide">עמ' 4</span> <span class="ex ex3">חשיבות גבוהה</span></h2>
+<div class="box def"><b>השאלה.</b> \(f(x,y,z)=z\), ו-\(D\subseteq\mathbb R^3\) החסומה ע"י המשטחים \(y=2x^2+2z^2\) ו-\(y=8\). חשבו \(\int_D f\,dV\).</div>
+<figure class="wide"><img src="fig5.png"><figcaption>איור 5. שמאל: הפרבולואיד ("קערה" לאורך ציר \(y\)) והמכסה \(y=8\) (שחזור של הציור בתרגול). ימין (שלי): הצל של \(D\) על מישור \(xz\) — העיגול \(x^2+z^2\le4\). מעליו \(f=z\) חיובית, מתחתיו שלילית.</figcaption></figure>
+<h4>שלב 1: לתאר את \(D\)</h4>
+<p>\(y\) נע בין הקערה למכסה: \(2x^2+2z^2\le y\le8\). כדי שיהיה בכלל מקום, צריך \(2x^2+2z^2\le8\iff x^2+z^2\le4\) — העיגול ברדיוס 2. לכן \(-2\le x\le2\) ו-\(-\sqrt{4-x^2}\le z\le\sqrt{4-x^2}\).</p>
+<div class="box warn"><b>שימי לב: אי-התאמות בגבולות בתרגול</b> <span class="slide">עמ' 4</span>
+בטקסט כתוב (נכון) ש-"\(x\) בהכרח בין \(-2\) ל-\(2\)" ו-\(z\) בין \(\pm\sqrt{4-x^2}\), אבל בהגדרת \(D\) ובאינטגרל מופיע \(0\le x\le2\), ובאינטגרל גבולות \(z\) הם \(\pm\frac{\sqrt{8-2x^2}}{2}\) (שהם בעצם \(\pm\sqrt{2-x^2/2}\), לא \(\pm\sqrt{4-x^2}=\pm\frac{\sqrt{8-2x^2}}{\sqrt2}\)).
+<b>התשובה הסופית 0 בכל זאת נכונה</b>, כי הנימוק (סימטריה ב-\(z\)) עובד לכל \(x\) ולכל גבולות סימטריים. בבחינה כתבי את הגבולות הנכונים:
+\[\int_D z\,dV=\int_{-2}^{2}\int_{-\sqrt{4-x^2}}^{\sqrt{4-x^2}}\int_{2x^2+2z^2}^{8}z\,dy\,dz\,dx .\]</div>
+<h4>שלב 2: האינטגרל הפנימי ב-\(y\)</h4>
+<p>\(z\) לא תלוי ב-\(y\), לכן \(\int_{2x^2+2z^2}^8z\,dy=z\,(8-(2x^2+2z^2))=8z-z(2x^2+2z^2)\).</p>
+<h4>שלב 3: סימטריה ב-\(z\)</h4>
+<p>לכל \(x\) קבוע, \(h(z)=8z\) ו-\(g(z)=z(2x^2+2z^2)\) <u>אי-זוגיות</u> ב-\(z\) (\(h(-z)=-h(z)\), \(g(-z)=-g(z)\)), וקטע האינטגרציה ב-\(z\) סימטרי \([-L,L]\). לפי חדו"א 2 (רענון: \(\int_{-L}^Lg=0\) ל-\(g\) אי-זוגית):</p>
+\[\int_{-L}^{L}8z\,dz=0,\qquad\int_{-L}^{L}z(2x^2+2z^2)\,dz=0\ \Longrightarrow\ \int_D z\,dV=\int\!0\,dx-\int\!0\,dx=\boxed{0}\]
+<div class="box intu"><b>אינטואיציה</b> \(\int_D z\,dV\) הוא "מומנט" של הגוף ביחס למישור \(z=0\). הגוף סימטרי לשיקוף \(z\mapsto-z\), אז לכל נקודה עם \(z>0\) יש "תאומה" עם \(-z\) — הם מבטלים זה את זה. (מרכז הכובד נמצא על \(z=0\).)</div>
+<div class="box mine"><b>תוספת שלי: מה אם היו שואלים על הנפח?</b> אותו תיאור, עם \(f\equiv1\): \(\operatorname{Vol}(D)=\int_E(8-2x^2-2z^2)\,dA\) על העיגול \(E\). בקואורדינטות קוטביות (\(x=r\cos\theta,\ z=r\sin\theta\), יעקוביאן \(r\) — מהרצאה 16) יוצא \(\int_0^{2\pi}\!\int_0^2(8-2r^2)r\,dr\,d\theta=16\pi\). (בדקתי ב-sympy.) זה מראה למה החלפת משתנים כל כך נפוצה במבחנים.</div>
+
+<!-- ============ 1e ============ -->
+<h2 id="s6" class="pb">8. תרגיל 1ה — נפח <span class="slide">עמ' 5</span> <span class="ex ex3">חשיבות גבוהה</span></h2>
+<div class="box def"><b>השאלה.</b> חשבו את הנפח של \(D\subseteq\mathbb R^3\) החסום ע"י \(z=1-x^2,\ z=x^2-1,\ y+z=1,\ y=0\).</div>
+<figure class="wide"><img src="fig6.png"><figcaption>איור 6 (שלי — בתרגול נכתב שהציור "די מסובך"). שמאל: הגוף — שני "קירות" פרבוליים \(z=\pm(1-x^2)\), רצפה \(y=0\) ותקרה משופעת \(y=1-z\). ימין: הצל על מישור \(xz\) הוא "עדשה" בין \(z=x^2-1\) ל-\(z=1-x^2\).</figcaption></figure>
+<h4>שלב 1: הצל במישור \(xz\)</h4>
+<p>\(1-x^2=x^2-1\iff x=\pm1\), ולכן \(-1\le x\le1\), ובין שני העקומים \(x^2-1\le z\le1-x^2\).</p>
+<h4>שלב 2: רצפה ותקרה ב-\(y\)</h4>
+<p>\(0\le y\le1-z\). <span class="why">למה זה תקין? ב-\(D\) \(z\le1-x^2\le1\), אז \(1-z\ge0\) — התקרה תמיד מעל הרצפה.</span></p>
+<h4>שלב 3: פוביני עם \(f\equiv1\)</h4>
+\[\operatorname{Vol}(D)=\int_{-1}^{1}\int_{x^2-1}^{1-x^2}\int_0^{1-z}1\,dy\,dz\,dx=\int_{-1}^{1}\int_{x^2-1}^{1-x^2}(1-z)\,dz\,dx\]
+<details><summary>השלב הבא (נסי לבד): למה האינטגרל של \(1-z\) בין \(x^2-1\) ל-\(1-x^2\) הוא \(2(1-x^2)\)?</summary>
+\(\int(1-z)dz=\int1\,dz-\int z\,dz\). הראשון = אורך הקטע = \((1-x^2)-(x^2-1)=2(1-x^2)\). השני = 0 כי \(z\) אי-זוגית והקטע סימטרי \([-L,L]\) עם \(L=1-x^2\). (בתרגול זה כתוב כ-\(1-x^2-(x^2-1)\).)</details>
+\[=\int_{-1}^{1}2(1-x^2)\,dx=2\left[x-\frac{x^3}3\right]_{-1}^{1}=4-\frac43=\boxed{\frac83}\]
+<div class="box warn"><b>שימי לב</b> בתרגול כתוב "\(1-z\,dz\,dx\)" בלי סוגריים — הכוונה \((1-z)\,dz\). כשאת כותבת, שימי סוגריים.</div>
+<div class="cond"><b class="ct">תנאים לשימוש (נפח):</b> \(\operatorname{Vol}(D)=\int_D1\,dV\) — מוגדר כש-\(D\) חסומה ו"נחמדה" (שפה מנפח אפס). בבחירת סדר: ה"צל" צריך להיות תחום פשוט, ו"רצפה" \(\le\) "תקרה" בכל נקודה של הצל.</div>
+
+<!-- ============ ex2 ============ -->
+<h2 id="s7" class="pb">9. תרגיל 2 — אינטגרל חוזר n פעמים <span class="slide">עמ' 5</span> <span class="ex ex1">חשיבות נמוכה (הוכחה)</span></h2>
+<div class="box def"><b>הטענה.</b> \(f:\mathbb R\to\mathbb R\) רציפה, \(x>0\). לכל \(n\ge2\):
+\[\int_0^x\int_0^{x_1}\int_0^{x_2}\cdots\int_0^{x_{n-1}}f(x_n)\,dx_n\cdots dx_2\,dx_1=\frac{1}{(n-1)!}\int_0^x(x-t)^{n-1}f(t)\,dt .\]</div>
+<div class="box intu"><b>מה זה אומר?</b> לעשות אינטגרל \(n\) פעמים ברצף ("פונקציה קדומה של פונקציה קדומה של...") שקול לאינטגרל <u>אחד</u> עם משקל \(\frac{(x-t)^{n-1}}{(n-1)!}\). הכלי: החלפת סדר אינטגרציה במשולש.</div>
+<h4>בסיס \(n=2\)</h4>
+<p>הביטוי: \(\int_0^x\int_0^{x_1}f(x_2)\,dx_2\,dx_1\). התחום הוא המשולש</p>
+\[\{0\le x_1\le x,\ 0\le x_2\le x_1\}=\{0\le x_2\le x,\ x_2\le x_1\le x\}.\]
+<figure class="wide"><img src="fig7.png"><figcaption>איור 7 (שלי). אותו משולש \(\{0\le t\le x_1\le x\}\) בשני סדרים: פרוסות אנכיות (לפני) ופרוסות אופקיות (אחרי). זה בדיוק מה שמאפשר להחליף סדר.</figcaption></figure>
+<p>לפי פוביני (המשולש פשוט בשני הכיוונים, \(f\) רציפה):</p>
+\[\int_0^x\int_{x_2}^{x}f(x_2)\,dx_1\,dx_2=\int_0^x(x-x_2)f(x_2)\,dx_2=\frac{1}{(2-1)!}\int_0^x(x-t)^{2-1}f(t)\,dt .\]
+<p><span class="why">למה \(\int_{x_2}^xf(x_2)dx_1=(x-x_2)f(x_2)\)? כי \(f(x_2)\) לא תלוי ב-\(x_1\) — קבוע כפול אורך הקטע.</span></p>
+<h4>צעד: נניח נכון ל-\(n-1\), ונוכיח ל-\(n\ge3\)</h4>
+<p>מסתכלים על כל מה שבתוך \(\int_0^x\ldots dx_1\): זה בדיוק אינטגרל חוזר \(n-1\) פעמים, עם \(x_1\) במקום \(x\). לפי הנחת האינדוקציה הוא שווה ל-\(\frac1{(n-2)!}\int_0^{x_1}(x_1-t)^{n-2}f(t)\,dt\). לכן:</p>
+\[\text{LHS}=\frac{1}{(n-2)!}\int_0^x\int_0^{x_1}(x_1-t)^{n-2}f(t)\,dt\,dx_1 .\]
+<p>שוב אותו משולש \(\{0\le t\le x_1\le x\}=\{0\le t\le x,\ t\le x_1\le x\}\), ולפי פוביני:</p>
+\[=\frac{1}{(n-2)!}\int_0^x\left(\int_t^x(x_1-t)^{n-2}dx_1\right)f(t)\,dt\]
+<details><summary>האינטגרל הפנימי (נסי לבד)</summary>
+\(\int_t^x(x_1-t)^{n-2}dx_1=\left[\frac{(x_1-t)^{n-1}}{n-1}\right]_{x_1=t}^{x}=\frac{(x-t)^{n-1}}{n-1}\). ואז \(\frac{1}{(n-2)!}\cdot\frac1{n-1}=\frac1{(n-1)!}\).</details>
+\[=\frac{1}{(n-1)!}\int_0^x(x-t)^{n-1}f(t)\,dt\qquad\blacksquare\]
+<div class="box mine"><b>בדיקת שפיות (שלי)</b> \(f\equiv1\), \(n=2\): שמאל \(\int_0^x\int_0^{x_1}1=\int_0^xx_1dx_1=\frac{x^2}2\). ימין \(\int_0^x(x-t)dt=\frac{x^2}2\). ✓ באופן כללי עם \(f\equiv1\) שני האגפים \(\frac{x^n}{n!}\).</div>
+
+<!-- ============ ex3 ============ -->
+<h2 id="s8" class="pb">10. תרגיל 3 — סימטריה ופונקציות אי-זוגיות ב-\(\mathbb R^n\) <span class="slide">עמ' 5–6</span> <span class="ex ex2">חשיבות בינונית (כלי)</span></h2>
+<div class="box def"><b>הטענות.</b> \(R=[a_1,b_1]\times\cdots\times[a_n,b_n]\), \(f:R\to\mathbb R\) אינטגרבילית.
+<br>(א) אם \(R\) סימטרי ביחס להיפר-מישור \(x_1=0\) [\((x_1,\ldots,x_n)\in R\iff(-x_1,\ldots,x_n)\in R\)] ו-\(f(-x_1,\ldots,x_n)=-f(x_1,\ldots,x_n)\), אז \(\int_R f\,dV=0\).
+<br>(ב) אם \(R\) סימטרי ביחס לראשית [\(\underline x\in R\iff-\underline x\in R\)] ו-\(f\) אי-זוגית [\(f(-\underline x)=-f(\underline x)\)], אז \(\int_R f\,dV=0\).</div>
+<figure class="wide"><img src="fig8.png"><figcaption>איור 8 (שלי). שמאל: פונקציה אנטי-סימטרית בשיקוף \(x_1\mapsto-x_1\) — כל צבע אדום מול כחול באותו גודל. ימין: פונקציה אי-זוגית (\(f(-\underline x)=-f(\underline x)\)) — הנקודה \(\underline x\) והנקודה הנגדית לה דרך הראשית מבטלות.</figcaption></figure>
+<h4>(א) שלב 1: המלבן הוא \([-b_1,b_1]\times\ldots\)</h4>
+<p>\(b_1\in[a_1,b_1]\Rightarrow-b_1\in[a_1,b_1]\), ולכן \(a_1\le-b_1\). אם היה \(a_1\lt-b_1\), אז \(r=a_1\) נמצא בקטע ולכן גם \(-r\), אבל \(-r>b_1\) — סתירה. לכן \(a_1=-b_1\).</p>
+<h4>(א) שלב 2: חדו"א 2 על הקואורדינטה הראשונה</h4>
+<p>לכל \(x_2,\ldots,x_n\) קבועים, \(g(x)=f(x,x_2,\ldots,x_n)\) אי-זוגית, ולכן \(\int_{-b_1}^{b_1}g(x)\,dx=0\).</p>
+<h4>(א) שלב 3: פוביני — לשים את \(dx_1\) הכי בפנים</h4>
+\[\int_R f\,dV=\int_{a_n}^{b_n}\!\cdots\!\int_{a_2}^{b_2}\left(\int_{-b_1}^{b_1}g(x)\,dx\right)dx_2\cdots dx_n=\int_{a_n}^{b_n}\!\cdots\!\int_{a_2}^{b_2}0\,dx_2\cdots dx_n=0 .\]
+<div class="box intu"><b>למה מותר לבחור ש-\(dx_1\) יהיה הפנימי?</b> במלבן כל הגבולות קבועים, ולכן לפי פוביני כל סדר אינטגרציה נותן את אותה תוצאה. בוחרים את הסדר הנוח.</div>
+<h4>(ב) הרעיון</h4>
+<p>אותו נימוק לכל קואורדינטה נותן \(R=[-b_1,b_1]\times\cdots\times[-b_n,b_n]\). בכל אינטגרל חד-ממדי \(\int_{-b_k}^{b_k}\ldots dx_k\) מותר להחליף \(x_k\mapsto-x_k\) (הצבה שמשמרת קטע סימטרי). עושים זאת בכל הקואורדינטות בזו אחר זו:</p>
+\[\int_R f(\underline x)\,dV=\int_R f(-\underline x)\,dV=-\int_R f(\underline x)\,dV\ \Longrightarrow\ \int_R f\,dV=0 .\]
+<div class="box mine"><b>הבהרה (שלי)</b> שימי לב ש-(ב) <u>לא</u> נובע מ-(א): פונקציה אי-זוגית (כמו \(f=x_1x_2^2+x_2^3\)) לא חייבת להיות אי-זוגית בכל משתנה לחוד. לכן צריך את טריק "להפוך את כל המשתנים" (\(X=-X\Rightarrow X=0\)).</div>
+<div class="cond"><b class="ct">תנאים לשימוש (טריק הסימטריה):</b> (1) התחום סימטרי לשיקוף המתאים; (2) \(f\) מחליפה סימן תחת אותו שיקוף; (3) \(f\) אינטגרבילית. אם \(f\) רק "חצי" אי-זוגית (למשל \(z+1\)) — מפרקים: \(\int(z+1)=\int z+\int1=0+\operatorname{Vol}\).</div>
+
+<!-- ============ extra practice ============ -->
+<h2 id="s9" class="pb">11. תרגול נוסף לבדיקה עצמית <span class="ex ex3">כל התרגילים שלי</span></h2>
+<div class="box mine"><b>תרגיל א (החלפת סדר).</b> חשבי \(\displaystyle\int_0^1\int_y^1e^{x^2}\,dx\,dy\).</div>
+<details><summary>רמז</summary>\(\int e^{x^2}dx\) אין לו פונקציה קדומה אלמנטרית. ציירי: \(0\le y\le1,\ y\le x\le1\) הוא המשולש מתחת לאלכסון.</details>
+<details><summary>פתרון</summary>
+\(D=\{0\le x\le1,\ 0\le y\le x\}\). \(\int_0^1\int_0^xe^{x^2}dy\,dx=\int_0^1xe^{x^2}dx=\frac12\left[e^{x^2}\right]_0^1=\frac{e-1}2\).</details>
+
+<div class="box mine"><b>תרגיל ב (החלפת סדר עם שורש).</b> חשבי \(\displaystyle\int_0^1\int_{\sqrt y}^1\sqrt{1+x^3}\,dx\,dy\).</div>
+<details><summary>פתרון</summary>
+\(\sqrt y\le x\iff y\le x^2\): \(D=\{0\le x\le1,\ 0\le y\le x^2\}\). \(\int_0^1x^2\sqrt{1+x^3}dx=\frac13\cdot\frac23\left[(1+x^3)^{3/2}\right]_0^1=\frac29(2\sqrt2-1)\).</details>
+
+<div class="box mine"><b>תרגיל ג (סימטריה).</b> חשבי \(\displaystyle\int_{[-1,1]\times[-2,2]}\left(x^3\cos y+y\,e^{x^2}+2\right)dA\).</div>
+<details><summary>פתרון</summary>
+\(x^3\cos y\) אי-זוגית ב-\(x\) (תרגיל 3א) ← 0. \(y e^{x^2}\) אי-זוגית ב-\(y\) ← 0. נשאר \(2\cdot\text{שטח}=2\cdot2\cdot4=16\).</details>
+
+<div class="box mine"><b>תרגיל ד (נפח, כמו 1ה).</b> חשבי את נפח הגוף החסום ע"י \(z=0\), \(z=4-x^2\), \(y=0\), \(y=x\) עבור \(0\le x\le2\).</div>
+<details><summary>פתרון</summary>
+צל במישור \(xy\): \(0\le x\le2,\ 0\le y\le x\). רצפה \(z=0\), תקרה \(4-x^2\ge0\). \(\int_0^2\int_0^x(4-x^2)dy\,dx=\int_0^2(4x-x^3)dx=8-4=4\).</details>
+
+<div class="box mine"><b>תרגיל ה (תרגיל 2 בפעולה).</b> בעזרת הנוסחה של תרגיל 2 עם \(n=3\), \(f(t)=t\), חשבי \(\int_0^x\int_0^{x_1}\int_0^{x_2}x_3\,dx_3\,dx_2\,dx_1\).</div>
+<details><summary>פתרון</summary>
+\(\frac1{2!}\int_0^x(x-t)^2t\,dt\). הצבה \(s=x-t\): \(\frac12\int_0^xs^2(x-s)ds=\frac12\left(\frac{x^4}3-\frac{x^4}4\right)=\frac{x^4}{24}\). בדיקה ישירה: \(\frac{x_2^2}2\to\frac{x_1^3}6\to\frac{x^4}{24}\). ✓</details>
+
+<!-- ============ cheat sheet ============ -->
+<h2 id="s10" class="pb">12. דף נוסחאות מרוכז וטבלאות "לזכור"</h2>
+<table class="fsheet">
+<caption>נוסחאות</caption>
+<tr><th style="width:18%">מושג</th><th style="width:36%">נוסחה</th><th style="width:30%">הערות</th><th style="width:8%">עמ'</th><th style="width:8%">בדף הרשמי?</th></tr>
+<tr><td>פשוטה בכיוון \(x\)</td><td>\(c\le y\le d,\ a(y)\le x\le b(y)\)</td><td>\(a,b\) רציפות</td><td>1</td><td>לא ידוע*</td></tr>
+<tr><td>פוביני (x)</td><td>\(\int_D f\,dA=\int_c^d\int_{a(y)}^{b(y)}f\,dx\,dy\)</td><td>\(f\) רציפה/אינטגרבילית</td><td>1</td><td>לא ידוע*</td></tr>
+<tr><td>פוביני (y)</td><td>\(\int_D f\,dA=\int_a^b\int_{c(x)}^{d(x)}f\,dy\,dx\)</td><td>כנ"ל</td><td>1</td><td>לא ידוע*</td></tr>
+<tr><td>פוביני \(\mathbb R^3\)</td><td>\(\int_Df\,dV=\int_E\int_{\varphi_1}^{\varphi_2}f\,dy\,dA\)</td><td>\(E\) = צל, \(\varphi_1\le\varphi_2\)</td><td>4–5</td><td>לא ידוע*</td></tr>
+<tr><td>נפח / שטח</td><td>\(\operatorname{Vol}(D)=\int_D1\,dV\), \(\operatorname{Area}(D)=\int_D1\,dA\)</td><td>\(\int\!\int\!1\,dy\) = "גובה" תקרה − רצפה</td><td>5</td><td>לא ידוע*</td></tr>
+<tr><td>אי-זוגית</td><td>\(g(-t)=-g(t)\Rightarrow\int_{-a}^ag=0\)</td><td>גם ב-\(\mathbb R^n\) על מלבן סימטרי</td><td>4, 6</td><td>לא ידוע*</td></tr>
+<tr><td>אינטגרל חוזר n פעמים</td><td>\(\int_0^x\!\cdots\!\int_0^{x_{n-1}}f=\frac1{(n-1)!}\int_0^x(x-t)^{n-1}f(t)dt\)</td><td>\(f\) רציפה</td><td>5</td><td>לא</td></tr>
+</table>
+<p style="font-size:9.5pt;color:#a0aec0">* לא מצאתי בריפו דף נוסחאות רשמי לקורס, ולכן העמודה מסומנת "לא ידוע". אם יש לך דף כזה, אעדכן.</p>
+
+<table>
+<caption>תנאים לשימוש — ריכוז</caption>
+<tr><th>כלי</th><th>תנאים על הפונקציה</th><th>תנאים על התחום</th></tr>
+<tr><td>פוביני</td><td>רציפה (או אינטגרבילית) על \(D\)</td><td>פשוט בכיוון שבו כותבים; גבולות חיצוניים קבועים</td></tr>
+<tr><td>החלפת סדר</td><td>כנ"ל</td><td>פשוט בשני הכיוונים (אחרת מפרקים לחלקים)</td></tr>
+<tr><td>סימטריה (1ד, 3)</td><td>אי-זוגית במשתנה / בכל המשתנים יחד</td><td>סימטרי לאותו שיקוף</td></tr>
+<tr><td>נפח</td><td>\(f\equiv1\)</td><td>רצפה \(\le\) תקרה מעל כל הצל</td></tr>
+</table>
+
+<div class="box key"><b>קריטי לזכור ביום הבחינה</b>
+<ol>
+<li>קודם ציור ונקודות חיתוך, אחר כך גבולות.</li>
+<li>גבולות חיצוניים — מספרים. פנימיים — תלויים רק במשתנים שבחוץ.</li>
+<li>אינטגרל פנימי "תקוע" (\(e^{x^2}\), \(\frac1{1+x^3}\), \(\sqrt{1+x^3}\)) ← להחליף סדר.</li>
+<li>לפני כל חישוב: תחום סימטרי + פונקציה אי-זוגית ← 0 בלי חישוב.</li>
+<li>לנמק "f רציפה בתחום" לפני שמפעילים פוביני.</li>
+</ol></div>
+
+<!-- ============ checks ============ -->
+<h2 id="s11">13. דברים לבדיקה מול המתרגלת</h2>
+<ul>
+<li><b>עמ' 1:</b> בכותרת כתוב "סמסטר ב' תשפ"ז" (הקורס בסמסטר א'). כנראה תבנית.</li>
+<li><b>עמ' 4 (1ד):</b> בהגדרת \(D\) ובאינטגרל \(0\le x\le2\), אף שבטקסט "\(x\) בין \(-2\) ל-\(2\)"; גבולות \(z\) באינטגרל \(\pm\frac{\sqrt{8-2x^2}}2\) במקום \(\pm\sqrt{4-x^2}\). התשובה 0 לא מושפעת.</li>
+<li><b>עמ' 5 (1ה):</b> "\(1-z\,dz\,dx\)" בלי סוגריים — הכוונה \((1-z)\).</li>
+</ul>
+<p style="font-size:9.5pt;color:#a0aec0">כל התשובות הסופיות של תרגיל 1 נבדקו בחישוב סימבולי (sympy): \(\frac{e^4-4e}2,\ \frac{55}{156},\ \frac{\ln9}3,\ \frac83\).</p>
+
+<script>
+renderMathInElement(document.body, {
+  delimiters: [{left: "\\[", right: "\\]", display: true}, {left: "\\(", right: "\\)", display: false}],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

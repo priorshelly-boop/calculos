@@ -1,0 +1,161 @@
+מקור: "תרגול שבוע 9.pdf" (6 עמודים, מוקלד ב-LaTeX/XeTeX, נוצר 12.12.2026). תמלול נאמן ידני מתמונות העמודים (שכבת הטקסט של ה-PDF מעורבבת בגלל RTL).
+נוסחאות בכתיב LaTeX. איורים מתוארים בסוגריים מרובעים. הערות המתמלל מסומנות [הערת מתמלל: ...] ואינן חלק מהמקור.
+
+===== עמוד 1 =====
+אוניברסיטת בן-גוריון בנגב - המחלקה למתמטיקה
+חדו"א וקטורי להנדסת חשמל          סמסטר ב' תשפ"ז          תרגול תשיעי
+[הערת מתמלל: בכותרת כתוב "סמסטר ב'", למרות שהקורס בסמסטר א' תשפ"ז. הועתק כפי שהוא.]
+
+תזכורת. D \subseteq \mathbb{R}^2 נקראת [קו תחתון] פשוטה בכיוון x אם קיימים קבועים c \le d \in \mathbb{R} ופונקציות רציפות a, b : [c,d] \to \mathbb{R} כך ש-
+  D = \{ (x,y) \in \mathbb{R}^2 \mid c \le y \le d ,\ a(y) \le x \le b(y) \}
+באותו אופן מגדירים [קו תחתון] פשוטה בכיוון y.
+אם D פשוטה בכיוון x ו- f : D \to \mathbb{R} אז נגדיר
+  F(y) = \int_{a(y)}^{b(y)} f(x,y)\,dx
+בהנחה שלכל y \in [c,d], הביטוי F(y) הוא מספר סופי, זו פונקציה במשתנה y שמוגדרת על [c,d] ולכן נוכל לבצע אינטגרל על F ולקבל
+  \int_c^d \left( \int_{a(y)}^{b(y)} f(x,y)\,dx \right) dy
+באותו אופן נגדיר (עבור D פשוטה בכיוון y):
+  \int_a^b \left( \int_{c(x)}^{d(x)} f(x,y)\,dy \right) dx
+
+משפט פוביני. תהי D \subseteq \mathbb{R}^2, ותהי f : D \to \mathbb{R} רציפה (זה נכון גם עבור אינטגרבילית). אם D פשוטה בכיוון x אז
+  \int_c^d \left( \int_{a(y)}^{b(y)} f(x,y)\,dx \right) dy = \int_D f(x,y)\,dA
+אם D פשוטה בכיוון y אז
+  \int_a^b \left( \int_{c(x)}^{d(x)} f(x,y)\,dy \right) dx = \int_D f(x,y)\,dA
+בפרט, אם D פשוטה בשני הכיוונים נקבל
+  \int_c^d \left( \int_{a(y)}^{b(y)} f(x,y)\,dx \right) dy = \int_a^b \left( \int_{c(x)}^{d(x)} f(x,y)\,dy \right) dx
+
+תרגיל 1.
+
+===== עמוד 2 =====
+(א) תהי f : \mathbb{R}^2 \to \mathbb{R} המוגדרת ע"י
+  f(x,y) = e^{\frac{x}{y}}
+ו-
+  D = \{ (x,y) \mid 1 \le y \le 2 ,\ y \le x \le y^3 \}
+חשבו את
+  \int_D f(x,y)\,dA .
+
+(ב) תהי f : \mathbb{R}^2 \to \mathbb{R} המוגדרת ע"י
+  f(x,y) = 4xy - y^3
+חשבו את
+  \int_D f(x,y)\,dA
+כאשר D זה התחום החסום בין y = \sqrt{x} ל- y = x^3.
+
+(ג) תהי f : \mathbb{R}^2 \to \mathbb{R} המוגדרת ע"י
+  f(x,y) = \frac{1}{1+x^3}
+ותהי
+  D = \{ (x,y) \mid 0 \le y \le 4 ,\ \sqrt{y} \le x \le 2 \}
+חשבו את
+  \int_D f(x,y)\,dA
+
+(ד) תהי f : \mathbb{R}^3 \to \mathbb{R} המוגדרת ע"י
+  f(x,y,z) = z
+ותהי D \subseteq \mathbb{R}^3 תת הקבוצה שחסומה ע"י המשטחים
+  \{ (x,y,z) \mid y = 2x^2 + 2z^2 \}
+ו-
+  \{ (x,y,z) \mid y = 8 \}
+חשבו את
+  \int_D f(x,y,z)\,dV
+
+(ה) חשבו את הנפח של התחום D \subseteq \mathbb{R}^3 שחסום על ידי z = 1 - x^2 , z = x^2 - 1 , y + z = 1 , y = 0
+
+פתרון.
+
+(א) מכיוון ש- 1 \le y \le 2 נקבל כי f רציפה בתחום זה ולכן נרצה להשתמש במשפט פוביני, D בבירור פשוטה בכיוון x ולכן לפי פוביני נקבל
+  \int_1^2 \left( \int_y^{y^3} e^{\frac{x}{y}}\,dx \right) dy = \int_1^2 \left( y \cdot e^{y^2} - y \cdot e \right) dy
+  = \frac12 \int_1^2 2y \cdot e^{y^2}\,dy - e \int_1^2 y\,dy = \frac12 \cdot \left( e^4 - e \right) - e \cdot \left( 2 - \frac12 \right) = \frac{e^4 - 4e}{2}
+כנדרש.
+
+(ב) אפשר לצייר את העקומים ולהבין מה התחום:
+
+===== עמוד 3 =====
+[איור: גרפים במישור, 0 \le x \le 1.3 בערך. עקום אדום y = \sqrt{x} ועקום כחול y = x^3, נחתכים ב-(0,0) וב-(1,1). בין 0 ל-1 העקום האדום מעל הכחול.]
+
+ב- x = 1 הפונקציות האלו נחתכות ואז לכל x > 1 מתקיים x^3 > \sqrt{x}, ולכן 0 \le x \le 1 ו- y מעל או שווה ל- x^3 ומתחת או שווה ל- \sqrt{x} ולכן
+  D = \{ (x,y) \mid 0 \le x \le 1 ,\ x^3 \le y \le \sqrt{x} \} ,
+ושוב f(x,y) רציפה ולכן נפעיל פוביני ונקבל
+  \int_D f(x,y)\,dA = \int_0^1 \int_{x^3}^{\sqrt{x}} (4xy - y^3)\,dy\,dx = \int_0^1 \left( 2x^2 - 2x^7 - \frac{x^2}{4} + \frac{x^{12}}{4} \right) dx
+  = \frac23 - \frac28 - \frac{1}{12} + \frac{1}{4 \cdot 13} = \frac{55}{156}
+כנדרש.
+
+(ג) נשים לב ש- x בהכרח בין 0 ל- 2 ולכן המכנה אינו מתאפס ולכן f פונקציה רציפה בתחום D. נרצה להשתמש בפוביני, במקרה כאן מתקיים
+  \int_D f(x,y)\,dA = \int_0^4 \left( \int_{\sqrt{y}}^{2} \frac{1}{1+x^3}\,dx \right) dy
+אבל לחשב את \int \frac{1}{1+x^3} זה לא נעים, ולכן ננסה לכתוב את D כקבוצה פשוטה בכיוון y:
+אפשר לצייר את התחום, נצייר תחילה את \sqrt{y} = x \Rightarrow y = x^2 בחצי המישור האי שלילי ואז התחום של \sqrt{y} \le x זה כל התחום שמתחת לעקום זה ואז נתחום בין 0 ל- 4 ב- y:
+[איור: עקום אדום y = x^2 עבור 0 \le x \le 2, התחום שמתחתיו (בין העקום, ציר x והקו האנכי הירוק x = 2) צבוע באדום בהיר. על ציר y מסומן 2.]
+
+===== עמוד 4 =====
+אז נשים לב כי x בין 0 ל- 2 כולל ואפשר לכתוב את זה כ-
+  D = \{ (x,y) \mid 0 \le x \le 2 ,\ 0 \le y \le x^2 \}
+וזו קבוצה פשוטה בכיוון y ולכן נקבל כי
+  \int_D f(x,y)\,dA = \int_0^2 \int_0^{x^2} \frac{1}{1+x^3}\,dy\,dx = \int_0^2 \frac{x^2}{1+x^3}\,dx = \frac13 \cdot \int_0^2 \frac{3x^2}{1+x^3}
+  = \frac13 \cdot \left( \ln(1+2^3) - \ln(1+0) \right) = \frac{\ln(9)}{3}
+כנדרש.
+
+(ד) אפשר לצייר את התחום במרחב:
+[איור: שני מבטים תלת-ממדיים של פרבולואיד y = 2x^2 + 2z^2 הפתוח בכיוון ציר y (כחול-סגול), חתוך ומסגר בדיסקה במישור y = 8 (בצבע עץ/בז'). צירים: x ו-z בין -2 ל-2, y בין 0 ל-10 בערך.]
+
+נשים לב כי x בהכרח בין -2 ל- 2 ו- z בהכרח בין -\sqrt{4-x^2} ל- \sqrt{4-x^2} ו- y בין 2x^2 + 2z^2 ל- 8 ולכן התחום D שלנו הוא
+  D = \left\{ (x,y,z) \ :\ 0 \le x \le 2 ,\ -\sqrt{4-x^2} \le z \le \sqrt{4-x^2} ,\ 2x^2 + 2z^2 \le y \le 8 \right\}
+[הערת מתמלל: בטקסט נכתב "x בהכרח בין -2 ל-2", אבל בהגדרת D ובגבולות האינטגרל שאחריה מופיע 0 \le x \le 2. כמו כן גבולות z בהגדרת D הם \pm\sqrt{4-x^2}, ואילו באינטגרל שלמטה \pm\frac{\sqrt{8-2x^2}}{2}. הועתק כפי שהוא. ראו הערה בסיכום.]
+ולכן האינטגרל שלנו (לפי פוביני) הוא
+  \int_0^2 \int_{-\frac{\sqrt{8-2x^2}}{2}}^{\frac{\sqrt{8-2x^2}}{2}} \int_{2x^2+2z^2}^{8} z\,dy\,dz\,dx = \int_0^2 \int_{-\frac{\sqrt{8-2x^2}}{2}}^{\frac{\sqrt{8-2x^2}}{2}} 8 \cdot z - z \cdot (2x^2 + 2z^2)\,dz\,dx
+  = \int_0^2 \int_{-\frac{\sqrt{8-2x^2}}{2}}^{\frac{\sqrt{8-2x^2}}{2}} 8 \cdot z\,dz\,dx - \int_0^2 \int_{-\frac{\sqrt{8-2x^2}}{2}}^{\frac{\sqrt{8-2x^2}}{2}} z \cdot (2x^2 + 2z^2)\,dz\,dx
+נשים לב כי גם הפונקציה h(x,z) = 8z וגם g(x,z) = z \cdot (2x^2 + 2z^2) אי זוגיות ביחס ל- z ותחום האינטגרציה סימטרי ולכן לפי חדו"א 2 נקבל כי
+  \int_{-\frac{\sqrt{8-2x^2}}{2}}^{\frac{\sqrt{8-2x^2}}{2}} 8 \cdot z\,dz = 0 ,\quad \int_{-\frac{\sqrt{8-2x^2}}{2}}^{\frac{\sqrt{8-2x^2}}{2}} z \cdot (2x^2 + 2z^2)\,dz = 0
+ולכן
+  \int_0^2 \int_{-\frac{\sqrt{8-2x^2}}{2}}^{\frac{\sqrt{8-2x^2}}{2}} 8 \cdot z\,dz\,dx - \int_0^2 \int_{-\frac{\sqrt{8-2x^2}}{2}}^{\frac{\sqrt{8-2x^2}}{2}} z \cdot (2x^2 + 2z^2)\,dz\,dx = \int_0^2 0\,dx - \int_0^2 0\,dx = 0
+כנדרש.
+
+===== עמוד 5 =====
+(ה) אפשר לנסות לצייר או להבין איך זה נראה, אבל זה כבר די מסובך.
+נשים לב ש- 1 - x^2 ו- x^2 - 1 נחתכים ב- x = \pm 1, ולכן מתקיים ש- -1 \le x \le 1, בנוסף מתקיים כי x^2 - 1 \le z \le 1 - x^2 ולבסוף, מתקיים כי 0 \le y \le 1 - z, ולכן לפי פוביני הנפח של הקבוצה הזו הוא
+  \int_{-1}^{1} \int_{x^2-1}^{1-x^2} \int_0^{1-z} 1\,dy\,dz\,dx = \int_{-1}^{1} \int_{x^2-1}^{1-x^2} 1 - z\,dz\,dx = \int_{-1}^{1} (1 - x^2 - (x^2 - 1))\,dx = \int_{-1}^{1} 2 \cdot (1 - x^2)\,dx = 4 - \frac43 = \frac83
+[ריבוע סיום הוכחה]
+
+תרגיל 2. נניח כי f : \mathbb{R} \to \mathbb{R} רציפה ויהי x > 0 כלשהו, הוכיחו כי לכל n \ge 2 מתקיים
+  \int_0^x \int_0^{x_1} \int_0^{x_2} \cdots \int_0^{x_{n-1}} f(x_n)\,dx_n \ldots dx_2\,dx_1 = \frac{1}{(n-1)!} \cdot \int_0^x (x-t)^{n-1} \cdot f(t)\,dt .
+פתרון. נשים לב כי עבור n = 2 מתקיים כי הביטוי שלנו הוא
+  \int_0^x \int_0^{x_1} f(x_2)\,dx_2\,dx_1
+כעת מתקיים כי
+  \{ (x_1,x_2) : 0 \le x_1 \le x ,\ 0 \le x_2 \le x_1 \} = \{ (x_1,x_2) :\ 0 \le x_2 \le x ,\ x_2 \le x_1 \le x \}
+ולכן לפי פוביני נקבל כי
+  \int_0^x \int_0^{x_1} f(x_2)\,dx_2\,dx_1 = \int_0^x \int_{x_2}^{x} f(x_2)\,dx_1\,dx_2 = \int_0^x (x - x_2) f(x_2)\,dx_2 = \frac{1}{(2-1)!} \int_0^x (x-t)^{2-1} \cdot f(t)\,dt
+כעת נניח שזה נכון עבור n-1, עבור n \ge 3 מתקיים כי
+  \int_0^x \int_0^{x_1} \int_0^{x_2} \cdots \int_0^{x_{n-1}} f(x_n)\,dx_n \ldots dx_2\,dx_1 = \int_0^x \left( \underbrace{ \int_0^{x_1} \int_0^{x_2} \cdots \int_0^{x_{n-1}} f(x_n)\,dx_n \ldots dx_3\,dx_2 }_{ \frac{1}{(n-2)!} \int_0^{x_1} (x_1-t)^{n-2} f(t)\,dt \ -\ \text{Induction Hypothesis} } \right) dx_1
+  = \frac{1}{(n-2)!} \int_0^x \int_0^{x_1} (x_1 - t)^{n-2} f(t)\,dt\,dx_1
+כעת שוב מתקיים כי
+  \{ (x_1,t) : 0 \le x_1 \le x ,\ 0 \le t \le x_1 \} = \{ (x_1,t) :\ 0 \le t \le x ,\ t \le x_1 \le x \}
+ולכן מפוביני נקבל כי
+  \frac{1}{(n-2)!} \int_0^x \int_0^{x_1} (x_1-t)^{n-2} f(t)\,dt\,dx_1 = \frac{1}{(n-2)!} \int_0^x \int_t^x (x_1-t)^{n-2} f(t)\,dx_1\,dt = \frac{1}{(n-2)!} \cdot \int_0^x \frac{(x-t)^{n-1}}{n-1} \cdot f(t)\,dt
+  = \frac{1}{(n-1)!} \int_0^x (x-t)^{n-1} f(t)\,dt
+כנדרש.
+[ריבוע סיום הוכחה]
+
+תרגיל 3. יהי R \subseteq \mathbb{R}^n, ותהי f : R \to \mathbb{R} פונקציה אינטגרבילית
+(א) נניח כי R = [a_1,b_1] \times \cdots \times [a_n,b_n] מלבן שסימטרי ביחס להייפר מישור x_1 = 0, כלומר
+  (x_1, \ldots, x_n) \in R \iff (-x_1, \ldots, x_n) \in R
+ונניח כי f(-x_1, \ldots, x_n) = -f(x_1, \ldots, x_n). הוכיחו כי \int_R f\,dV = 0
+
+===== עמוד 6 =====
+(ב) נניח כי R = [a_1,b_1] \times \cdots \times [a_n,b_n] זה מלבן שסימטרי ביחס לראשית, כלומר
+  \underline{x} \in R \iff -\underline{x} \in R
+ונניח כי f זו פונקציה אי זוגית, כלומר f(-\underline{x}) = -f(\underline{x}), הוכיחו כי \int_R f\,dV = 0
+פתרון.
+
+(א) נשים לב כי בהכרח [a_1,b_1] = [-b_1,b_1], מכיוון ש-
+  b_1 \in [a_1,b_1] \Rightarrow -b_1 \in [a_1,b_1]
+ואם r < -b_1 אז אם
+  r \in [a_1,b_1] \Rightarrow -r \in [a_1,b_1]
+ו- -r > b_1 בסתירה. עבור x_2, \ldots, x_n קבועים אם נגדיר
+  g(x) = f(x, x_2, \ldots, x_n)
+נקבל כי g(x) זו פונקציה אי זוגית ולכן מחדו"א 2 מתקיים כי \int_{-b_1}^{b_1} g(x)\,dx = 0 כעת לפי פוביני נקבל כי
+  \int_R f\,dV = \int_{a_n}^{b_n} \cdots \int_{-b_1}^{b_1} f(x_1, \ldots, x_n)\,dx_1 \ldots dx_n = \int_{a_n}^{b_n} \cdots \int_{a_2}^{b_2} \left( \int_{-b_1}^{b_1} g(x)\,dx \right) dx_2 \ldots dx_n =
+  \int_{a_n}^{b_n} \cdots \int_{a_2}^{b_2} 0\,dx_2 \ldots dx_n = 0
+כנדרש.
+
+(ב) מתקיים כי R = [-b_1,b_1] \times \cdots \times [-b_n,b_n] (אותם שיקולים כמו בסעיף א' על כל קואורדינטה), וכעת לפי פוביני מתקיים:
+  \int_R f\,dV = \int_{-b_1}^{b_1} \cdots \int_{-b_n}^{b_n} f(x_1, \ldots, x_n)\,dx_n \ldots dx_1 = \int_{-b_1}^{b_1} \cdots \int_{-b_n}^{b_n} f(x_1, \ldots, -x_n)\,dx_n \ldots dx_1
+  = \int_{-b_1}^{b_1} \cdots \int_{-b_n}^{b_n} \int_{-b_{n-1}}^{b_{n-1}} f(x_1, \ldots, x_{n-1}, -x_n)\,dx_{n-1}\,dx_n \ldots dx_1 =
+  \int_{-b_1}^{b_1} \cdots \int_{-b_n}^{b_n} \int_{-b_{n-1}}^{b_{n-1}} f(x_1, \ldots, -x_{n-1}, -x_n)\,dx_{n-1}\,dx_n \ldots dx_1
+  \cdots = \int_{-b_1}^{b_1} \cdots \int_{-b_n}^{b_n} f(-x_1, \ldots, -x_n)\,dx_n \ldots dx_1 = \int_R f(-\underline{x})\,dV = -\int_R f(\underline{x})\,dV \Rightarrow \int_R f(\underline{x}) = 0
+כנדרש.
+[ריבוע סיום הוכחה]
