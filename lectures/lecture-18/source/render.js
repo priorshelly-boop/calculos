@@ -18,7 +18,7 @@ const fs = require('fs'); const path = require('path');
   });
   await p.waitForTimeout(800);
   await p.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true));
-  await p.pdf({ path: dir + '/out.pdf', format: 'A4', printBackground: true, margin: { top: '14mm', bottom: '14mm', left: '13mm', right: '13mm' } });
+  await p.pdf({ path: dir + '/out.pdf', format: 'A4', printBackground: true, preferCSSPageSize: true });
   // standalone html: drop scripts, inline katex css with fonts, inline images
   await p.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=false));
   let html = await p.content();
