@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>הרצאה 18 - מסמך לימוד: אינטגרל קווי (מסילתי)</title>
+<link rel="stylesheet" href="node_modules/katex/dist/katex.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="node_modules/katex/dist/katex.min.js"></script>
+<script src="node_modules/katex/dist/contrib/auto-render.min.js"></script>
+<style>
+  @page { size: A4; margin: 15mm 15mm; }
+  body { font-family: 'Heebo', sans-serif; font-size: 11.5pt; line-height: 1.65; color: #1a202c; max-width: 820px; margin: 0 auto; }
+  h1 { font-size: 21pt; margin: 0 0 4px; color: #2b4c7e; }
+  .sub { color: #4a5568; margin-bottom: 14px; }
+  h2 { font-size: 15pt; color: #2b4c7e; border-bottom: 2px solid #bee3f8; padding-bottom: 3px; margin-top: 26px; page-break-after: avoid; }
+  h3 { font-size: 13pt; color: #2d3748; margin: 18px 0 6px; page-break-after: avoid; }
+  h4 { font-size: 11.5pt; color: #2b4c7e; margin: 12px 0 4px; page-break-after: avoid; }
+  .katex { direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-size: 1.06em; }
+  .katex-display { direction: ltr; margin: 8px 0; overflow-x: auto; overflow-y: hidden; }
+  figure { margin: 12px auto; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 72%; }
+  figure.wide img { max-width: 100%; }
+  figure.small img { max-width: 55%; }
+  figcaption { font-size: 10pt; color: #4a5568; margin-top: 4px; text-align: right; padding: 0 16px; }
+  .box { border-radius: 8px; padding: 8px 16px; margin: 12px 0; page-break-inside: avoid; }
+  .def { border: 1.5px solid #90cdf4; background: #ebf8ff; }
+  .intu { border: 1.5px solid #9ae6b4; background: #f0fff4; }
+  .warn { border: 1.5px solid #feb2b2; background: #fff5f5; }
+  .mine { border: 1.5px solid #b794f4; background: #faf5ff; }
+  .key { border: 1.5px solid #f6e05e; background: #fffff0; }
+  .box > b:first-child { display: block; margin-bottom: 2px; }
+  .cond { border: 1.5px dashed #319795; background: #e6fffa; border-radius: 8px; padding: 6px 14px; margin: 8px 0 14px; font-size: 10.5pt; page-break-inside: avoid; }
+  .cond b.ct { color: #234e52; }
+  .slide { display:inline-block; font-size: 9pt; font-weight: 700; padding: 0 7px; border-radius: 4px; background: #e2e8f0; color: #2d3748; margin-right: 6px; vertical-align: middle; }
+  .ex { display:inline-block; font-size: 9pt; font-weight: 700; padding: 0 8px; border-radius: 10px; margin-right: 6px; vertical-align: middle; }
+  .ex3 { background:#c53030; color:#fff; } .ex2 { background:#dd6b20; color:#fff; } .ex1 { background:#a0aec0; color:#fff; }
+  .why { color: #553c9a; font-size: 10pt; }
+  .note { border-right: 4px solid #a0aec0; background: #f7fafc; padding: 6px 14px; margin: 10px 0; color: #2d3748; font-size: 10.5pt; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 10.3pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #cbd5e0; padding: 5px 8px; vertical-align: top; }
+  th { background: #edf2f7; }
+  code { direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-size: 9.5pt; }
+  table.fsheet { font-size: 9pt; table-layout: fixed; }
+  table.fsheet td, table.fsheet th { padding: 4px 5px; }
+  table.fsheet .katex { font-size: 0.95em; }
+  caption { text-align: right; font-weight: 700; color: #2b4c7e; padding-bottom: 3px; }
+  details { border: 1px solid #d6bcfa; border-radius: 6px; padding: 4px 12px; margin: 6px 0; background: #fff; }
+  details summary { cursor: pointer; color: #553c9a; font-weight: 500; }
+  ol li, ul li { margin-bottom: 3px; }
+  .toc a { color: #2b4c7e; text-decoration: none; }
+  .pb { page-break-before: always; }
+  @media print { body { max-width: none; } details summary::marker { content: ''; } }
+</style>
+</head>
+<body>
+
+<h1>הרצאה 18 — מסמך לימוד: אינטגרל קווי (מסילתי)</h1>
+<div class="sub">אורך מסילה ← אינטגרל מסוג ראשון (של פונקציה סקלרית) ← ממוצע ← שינוי פרמטריזציה וכיוון ← אינטגרל מסוג שני (של שדה וקטורי) · חדו"א וקטורי להנדסת חשמל, סמסטר א' תשפ"ז</div>
+
+<div class="note">
+<b>מקור:</b> <bdi>הרצאה 18.pdf</bdi>, 8 עמודים בכתב יד (תמלול נאמן בריפו: <code>ai data/lectures/lecture-18-ipad.md</code>). הסדר במסמך זהה לסדר בהרצאה.
+<br><b>סימונים:</b> <span class="slide">עמ' 3</span> = העמוד בקובץ ההרצאה שהקטע מבוסס עליו.
+קופסה <b style="color:#2b6cb0">כחולה</b> = הגדרה או משפט מההרצאה; <b style="color:#2f855a">ירוקה</b> = הסבר אינטואיטיבי; <b style="color:#c53030">אדומה</b> = שימי לב / טעויות נפוצות;
+<b style="color:#6b46c1">סגולה</b> = <u>תוספת שלי</u> שלא כתובה בהרצאה (השלמת חישוב, הכללה, תרגיל נוסף); קופסה מקווקוות ירוקה-כחלחלה = <b>תנאים לשימוש</b>.
+<br><b>חשיבות במבחנים</b> (לפי חיפוש במבחני העבר שבריפו, הערכה גסה): <span class="ex ex3">גבוהה</span> <span class="ex ex2">בינונית</span> <span class="ex ex1">נמוכה</span>.
+</div>
+
+<!-- ============ one page summary ============ -->
+<h2 id="s0">סיכום של עמוד אחד</h2>
+<div class="box key">
+<b>הרעיון המרכזי:</b> אינטגרל קווי "מיישר" את העקומה: מציבים את הפרמטריזציה <span>\(\gamma(t)\)</span> בפונקציה, מכפילים בגורם שמתרגם את <span>\(dt\)</span> לאורך או לכיוון על העקומה, ומקבלים אינטגרל רגיל במשתנה אחד <span>\(t\in[a,b]\)</span>.
+<table>
+<tr><th>מה</th><th>נוסחה</th><th>מה מכפילים</th><th>תלוי בכיוון?</th></tr>
+<tr><td>אורך מסילה <span class="slide">עמ' 1</span></td><td>\(\displaystyle \text{Length}(C)=\int_a^b\|\gamma'(t)\|\,dt\)</td><td>המהירות \(\|\gamma'\|\)</td><td>לא</td></tr>
+<tr><td>סוג ראשון (סקלרי) <span class="slide">עמ' 3</span></td><td>\(\displaystyle \int_C f\,ds=\int_a^b f(\gamma(t))\,\|\gamma'(t)\|\,dt\)</td><td>\(\|\gamma'\|\) (גודל, מספר ≥0)</td><td>לא</td></tr>
+<tr><td>ממוצע של f על C <span class="slide">עמ' 4</span></td><td>\(\displaystyle \bar f=\frac{\int_C f\,ds}{\int_C ds}\)</td><td>—</td><td>לא</td></tr>
+<tr><td>סוג שני (שדה וקטורי) <span class="slide">עמ' 6</span></td><td>\(\displaystyle \int_C F\cdot T\,ds=\int_a^b F(\gamma(t))\cdot\gamma'(t)\,dt\)</td><td>\(\gamma'\) (וקטור, מכפלה סקלרית)</td><td><b>כן: היפוך כיוון ← מינוס</b></td></tr>
+<tr><td>סימון ב-\(\mathbb R^2\) <span class="slide">עמ' 7</span></td><td>\(\displaystyle \int_C f_1dx+f_2dy=\int_a^b\big[f_1(\gamma)x'(t)+f_2(\gamma)y'(t)\big]dt\)</td><td>\(dx=x'dt,\ dy=y'dt\)</td><td>כן</td></tr>
+</table>
+<b>המשפט של ההרצאה (עמ' 5):</b> החלפת פרמטריזציה \(\gamma\to\gamma\circ h\) (עם \(h\) גזירה ברציפות ו-\(h'\neq0\)) לא משנה את האינטגרל מסוג ראשון, גם אם הכיוון מתהפך. בסוג שני: אותו כיוון ← אותו ערך; כיוון הפוך ← מינוס (עמ' 7).
+<br><b>דף הנוסחאות הרשמי של המבחן</b> (לפי מבחן הדוגמה 2026 שבריפו) מכיל רק קואורדינטות פולאריות, גליליות וכדוריות, <u>כך שאת כל הנוסחאות של ההרצאה הזו צריך לזכור בעל פה.</u>
+</div>
+
+<!-- ============ toc ============ -->
+<h2 id="toc">תוכן עניינים</h2>
+<ol class="toc">
+<li><a href="#map">מפת ההרצאה (עמוד אחר עמוד)</a></li>
+<li><a href="#ref">רענון מושגים שצריך להכיר</a></li>
+<li><a href="#s1">מסילה חלקה ואורך מסילה</a> <span class="slide">עמ' 1–2</span></li>
+<li><a href="#s2">אינטגרל מסילתי מסוג ראשון וממוצע</a> <span class="slide">עמ' 3–4</span></li>
+<li><a href="#s3">שינוי כיוון ורפרמטריזציה (משפט + הוכחה)</a> <span class="slide">עמ' 5</span></li>
+<li><a href="#s4">וקטור משיק יחידה ואינטגרל מסילתי מסוג שני</a> <span class="slide">עמ' 6–7</span></li>
+<li><a href="#s5">הדוגמה של עמ' 8, פתורה עד הסוף</a> <span class="slide">עמ' 8</span></li>
+<li><a href="#s6">תרגול נוסף לבדיקה עצמית</a></li>
+<li><a href="#s7">דף נוסחאות מרוכז וטבלאות "לזכור"</a></li>
+<li><a href="#s8">דברים לבדיקה מול המרצה</a></li>
+</ol>
+
+<!-- ============ map ============ -->
+<h2 id="map">1. מפת ההרצאה</h2>
+<table>
+<tr><th>עמ'</th><th>נושא</th><th>מה חשוב לקחת</th></tr>
+<tr><td>1</td><td>הגדרת מסילה חלקה, פרמטריזציה, נקודות קצה, אורך מסילה; התאמה לנוסחת אורך גרף מחדו"א 2</td><td>\(\int_a^b\|\gamma'\|dt\); גרף \(y=f(x)\) הוא מקרה פרטי עם \(\gamma(t)=(t,f(t))\)</td></tr>
+<tr><td>2</td><td>דוגמה: אורך סליל; שתי פרשנויות לאורך (מהירות × זמן, קירוב פוליגוני)</td><td>אורך הסליל \(2\sqrt2\pi\); למה הנוסחה "נכונה"</td></tr>
+<tr><td>3</td><td>הגדרת אינטגרל מסילתי מסוג ראשון; מסילה חלקה למקוטעין</td><td>הנוסחה במסגרת; במקוטעין מחברים אינטגרלים</td></tr>
+<tr><td>4</td><td>דוגמאות על הסליל (\(f=z\), \(g=y\)); הגדרת ממוצע לאורך מסילה</td><td>\(2\sqrt2\pi^2\) ו-\(0\); ממוצע = אינטגרל חלקי אורך</td></tr>
+<tr><td>5</td><td>משפט: שינוי פרמטריזציה וכיוון לא משנה את הסוג הראשון; הוכחה</td><td>הערך המוחלט \(|h'|\) "בולע" את היפוך גבולות האינטגרציה</td></tr>
+<tr><td>6</td><td>וקטור יחידה משיק \(T\); הגדרת אינטגרל מסוג שני; למה הסימון \(F\cdot T\,ds\)</td><td>\(\int_a^bF(\gamma)\cdot\gamma'dt\); ה-\(\|\gamma'\|\) מצטמצם</td></tr>
+<tr><td>7</td><td>המשפט לסוג שני (עם שינוי סימן בהיפוך כיוון); הסימון \(f_1dx+f_2dy\)</td><td>\(dx=x'(t)dt\), \(dy=y'(t)dt\)</td></tr>
+<tr><td>8</td><td>דוגמה: \(F=(-y,x)\) על \(\gamma(t)=(t+\cos t,\,t-\sin t)\) (נקטעה)</td><td>השלמתי: התוצאה \(-4\pi\)</td></tr>
+</table>
+
+<!-- ============ refresher ============ -->
+<h2 id="ref">2. רענון מושגים שצריך להכיר</h2>
+<div class="box mine"><b>תזכורות (שלי, מחומר קודם)</b>
+<ul>
+<li><b>פרמטריזציה / מסילה:</b> פונקציה \(\gamma:[a,b]\to\mathbb R^n\), \(\gamma(t)=(x_1(t),\dots,x_n(t))\). ה"מסילה" \(C\) היא <u>התמונה</u> (הקבוצה של הנקודות), ו-\(\gamma\) היא "הדרך לעבור עליה" (באיזה קצב ובאיזה כיוון).</li>
+<li><b>וקטור מהירות / משיק:</b> \(\gamma'(t)=(x_1'(t),\dots,x_n'(t))\) — גוזרים כל רכיב בנפרד. <b>מהירות (סקלר):</b> \(\|\gamma'(t)\|=\sqrt{x_1'(t)^2+\dots+x_n'(t)^2}\). (ההרצאה מזכירה בעמ' 2 שקראתם להם כך קודם.)</li>
+<li><b>מכפלה סקלרית:</b> \((u_1,u_2)\cdot(v_1,v_2)=u_1v_1+u_2v_2\) (וכך ב-\(\mathbb R^n\)). תמיד מספר.</li>
+<li><b>כלל השרשרת למסילה:</b> \((\gamma\circ h)'(s)=h'(s)\,\gamma'(h(s))\) — כאן \(h'(s)\) מספר ו-\(\gamma'(h(s))\) וקטור. לכן \(\|(\gamma\circ h)'(s)\|=|h'(s)|\,\|\gamma'(h(s))\|\) (נורמה של סקלר כפול וקטור).</li>
+<li><b>הצבה באינטגרל במשתנה אחד:</b> \(\int_c^d g(h(s))h'(s)\,ds=\int_{h(c)}^{h(d)}g(t)\,dt\) (מציבים \(t=h(s)\), \(dt=h'(s)ds\)). שימי לב שהגבולות יכולים להתהפך.</li>
+<li><b>אורך גרף (חדו"א 2):</b> \(\int_a^b\sqrt{1+f'(x)^2}\,dx\).</li>
+<li><b>אינטגרלים שימושיים:</b> \(\int_0^{2\pi}\sin t\,dt=\int_0^{2\pi}\cos t\,dt=0\); \(\int_0^{2\pi}\sin^2t\,dt=\int_0^{2\pi}\cos^2t\,dt=\pi\); \(\int t\sin t\,dt=-t\cos t+\sin t\); \(\int t\cos t\,dt=t\sin t+\cos t\) (אינטגרציה בחלקים).</li>
+</ul>
+</div>
+
+<!-- ============ section 1 ============ -->
+<h2 id="s1" class="pb">3. מסילה חלקה ואורך מסילה <span class="slide">עמ' 1–2</span> <span class="ex ex2">חשיבות בינונית</span></h2>
+
+<h3>3.1 הגדרות <span class="slide">עמ' 1</span></h3>
+<div class="box def"><b>הגדרה (מסילה חלקה).</b>
+מסילה חלקה ב-\(\mathbb R^n\) היא התמונה של פונקציה <b>גזירה ברציפות</b> \(\gamma:[a,b]\to\mathbb R^n\) המקיימת \(\gamma'(t)\neq0\) לכל \(t\in[a,b]\).
+הפונקציה \(\gamma\) נקראת <b>הפרמטריזציה החלקה</b> של המסילה. הנקודות \(\gamma(a),\gamma(b)\) נקראות <b>נקודות הקצה</b>.
+</div>
+<div class="box warn"><b>שימי לב: מה כתוב בכתב היד</b>
+בעמ' 1 כתוב "\(\gamma'(t)=0\) לכל t", אבל זו כמעט בוודאות טעות כתיבה של \(\neq\): עם \(\gamma'\equiv0\) המסילה היא נקודה אחת. גם המשפט בעמ' 5 דורש \(h'(s)\neq0\), וגם סיכום ההגדרות של הקורס (אורי ראובן) כותב \(r'(t)\neq0\). כתבתי כאן \(\neq0\); כדאי לוודא עם המרצה (ראי <a href="#s8">סעיף 10</a>).
+</div>
+<div class="box intu"><b>למה צריך \(\gamma'\neq0\)?</b>
+\(\gamma'(t)\) הוא וקטור המהירות. אם הוא מתאפס, "הנקודה הנעה" עוצרת לרגע, ובנקודה כזו העקומה יכולה ליצור "שפיץ" (למשל \(\gamma(t)=(t^3,t^2)\) גזירה ברציפות אבל בתמונה שלה יש חוד ב-\(t=0\), בדיוק כש-\(\gamma'(0)=0\)). הדרישה \(\gamma'\neq0\) מבטיחה שיש משיק מוגדר בכל נקודה, ושנוכל לחלק ב-\(\|\gamma'\|\) (נצטרך את זה בהגדרת \(T\) בעמ' 6).
+</div>
+
+<div class="box def"><b>הגדרה (אורך מסילה / אורך קשת).</b>
+\[\text{Length}(C)=\int_a^b\|\gamma'(t)\|\,dt,\qquad C=\text{Image}(\gamma)\ \text{היא המסילה עצמה.}\]
+</div>
+<div class="cond"><b class="ct">תנאים לשימוש:</b>
+\(\gamma:[a,b]\to\mathbb R^n\) גזירה ברציפות (\(C^1\)) עם \(\gamma'\neq0\) — כלומר פרמטריזציה חלקה. אז \(\|\gamma'(t)\|\) רציפה על קטע סגור ולכן האינטגרל קיים.
+<b>שימי לב:</b> הנוסחה סופרת את מה ש-\(\gamma\) <u>עוברת</u>: אם \(\gamma\) מקיפה את אותה עקומה פעמיים, נקבל פעמיים את האורך. (השלמה שלי: לכן בפועל רוצים \(\gamma\) שעוברת על C פעם אחת, חח"ע; ההרצאה לא כתבה זאת במפורש.)
+</div>
+
+<h3>3.2 התאמה לנוסחת אורך גרף מחדו"א 2 <span class="slide">עמ' 1</span></h3>
+<p>בחדו"א 2 ראיתם: אורך הגרף של \(f:[a,b]\to\mathbb R\) גזירה ברציפות הוא \(\int_a^b\sqrt{1+f'(t)^2}\,dt\). ההרצאה מראה שזה מקרה פרטי:</p>
+<h4>שלב 1: לכתוב את הגרף כמסילה</h4>
+\[\gamma(t)=(t,\ f(t)),\qquad \gamma:[a,b]\to\mathbb R^2.\]
+<span class="why">למה זו מסילה חלקה? הרכיבים \(t\) ו-\(f(t)\) גזירים ברציפות, והרכיב הראשון של \(\gamma'\) הוא 1, אז \(\gamma'\) לעולם לא מתאפס.</span>
+<h4>שלב 2: לגזור ולחשב נורמה</h4>
+\[\gamma'(t)=(1,\ f'(t))\ \Longrightarrow\ \|\gamma'(t)\|=\sqrt{1^2+f'(t)^2}=\sqrt{1+f'(t)^2}.\]
+<h4>שלב 3: להציב בהגדרה</h4>
+\[\text{Length}(C)=\int_a^b\|\gamma'(t)\|\,dt=\int_a^b\sqrt{1+f'(t)^2}\,dt.\ \checkmark\]
+
+<h3>3.3 דוגמה: אורך הסליל <span class="slide">עמ' 2</span></h3>
+<figure><img src="fig1.png"><figcaption>איור 1 (שלי): הסליל \(\gamma(t)=(\cos t,\sin t,t)\), \(t\in[0,2\pi]\). בסגול וקטורי המהירות \(\gamma'(t)\); כולם באורך \(\sqrt2\). בקו מקווקו ההטלה על מישור xy — מעגל היחידה.</figcaption></figure>
+<p>\(\gamma(t)=(\cos t,\sin t,t)\), \(\gamma:[0,2\pi]\to\mathbb R^3\) מסילה חלקה. נחשב את אורכה.</p>
+<h4>שלב 1: לגזור רכיב-רכיב</h4>
+\[\gamma'(t)=(-\sin t,\ \cos t,\ 1).\]
+<span class="why">תזכורת: גוזרים כל רכיב לחוד. \(\gamma'\neq0\) כי הרכיב השלישי הוא תמיד 1, אז זו באמת מסילה חלקה.</span>
+<h4>שלב 2: נורמה</h4>
+\[\|\gamma'(t)\|=\sqrt{(-\sin t)^2+(\cos t)^2+1^2}=\sqrt{\sin^2t+\cos^2t+1}=\sqrt{1+1}=\sqrt2.\]
+<span class="why">למה? הזהות \(\sin^2t+\cos^2t=1\). המהירות קבועה — הסליל נע בקצב אחיד.</span>
+<h4>שלב 3: לאנטגרל</h4>
+\[\text{Length}(C)=\int_0^{2\pi}\sqrt2\,dt=\sqrt2\cdot2\pi=2\sqrt2\,\pi.\]
+<div class="box intu"><b>בדיקת שפיות (שלי)</b>
+אם "פורשים" את סיבוב הסליל על דף, מקבלים אלכסון של מלבן שבסיסו היקף המעגל \(2\pi\) וגובהו \(2\pi\) (העלייה ב-z). אורך האלכסון: \(\sqrt{(2\pi)^2+(2\pi)^2}=2\sqrt2\pi\). ✓
+</div>
+
+<h3>3.4 למה ההגדרה הגיונית? שתי פרשנויות <span class="slide">עמ' 2</span></h3>
+<div class="box intu"><b>(א) מהירות × זמן.</b>
+\(\gamma'(t)\) הוא וקטור המהירות ו-\(\|\gamma'(t)\|\) המהירות (גודל). אינטגרל של מהירות לפי הזמן \(t\) = הדרך הכוללת שעוברים על המסילה, בדיוק כמו בפיזיקה: מרחק = \(\int\) מהירות \(dt\).
+</div>
+<div class="box intu"><b>(ב) קירוב פוליגוני.</b>
+מחלקים את \([a,b]\) לנקודות \(a=t_0\lt t_1\lt\dots\lt t_k=b\), מחברים את הנקודות \(\gamma(t_i)\) בקווים ישרים ומחברים את אורכי הקטעים:
+\[S=\sum_{i=1}^k\|\gamma(t_i)-\gamma(t_{i-1})\|\ \overset{(*)}{=}\ \sum_{i=1}^k\|\gamma'(c_i)(t_i-t_{i-1})\|=\sum_{i=1}^k\|\gamma'(c_i)\|\,\Delta t_i\ \longrightarrow\ \int_a^b\|\gamma'(t)\|\,dt.\]
+(*) בהרצאה מוצדק ב"משפט הערך הממוצע למסילות", ו-\(\Delta t_i=t_i-t_{i-1}\). הסכום האחרון הוא סכום רימן של \(\|\gamma'\|\), ולכן כשהחלוקה מתעדנת הוא שואף לאינטגרל.
+</div>
+<figure class="wide"><img src="fig2.png"><figcaption>איור 2 (שלי): קירוב פוליגוני לאורך עקומה. עם 4 קטעים הסכום \(S\) קטן מהאורך האמיתי; עם 12 קטעים הוא כבר קרוב מאוד. (קו ישר הוא תמיד הקצר ביותר, לכן \(S\) תמיד קטן או שווה לאורך.)</figcaption></figure>
+<div class="box mine"><b>הערה (שלי) על (*)</b>
+משפט הערך הממוצע "כמו שהוא" (נקודה אחת \(c_i\) לכל הרכיבים יחד) לא תמיד נכון לפונקציה וקטורית; כל רכיב מקבל \(c_i\) משלו. זה לא משנה את התוצאה בגבול (בגלל רציפות במידה שווה של \(\gamma'\)), ולכן זה טיעון אינטואיטיבי טוב. אל תצטטי את השוויון (*) כמשפט מדויק בבחינה.
+</div>
+
+<div class="box warn"><b>טעויות נפוצות</b>
+<ul>
+<li>לשכוח את השורש: \(\|\gamma'\|\) הוא \(\sqrt{x'^2+y'^2+z'^2}\), לא \(x'+y'+z'\).</li>
+<li>להתבלבל בין \(\gamma\) לבין \(C\): לאותה מסילה יש הרבה פרמטריזציות; האורך יוצא אותו דבר (נובע מהמשפט בעמ' 5 עם \(f\equiv1\)).</li>
+<li>לבחור קטע פרמטר שמקיף את העקומה יותר מפעם אחת (למשל \(t\in[0,4\pi]\) במעגל) — יוצא אורך כפול.</li>
+</ul>
+</div>
+
+<h4>שאלות שליפה</h4>
+<details><summary>1. מה האורך של מעגל ברדיוס R לפי ההגדרה?</summary>
+\(\gamma(t)=(R\cos t,R\sin t)\), \(t\in[0,2\pi]\). \(\gamma'=(-R\sin t,R\cos t)\), \(\|\gamma'\|=R\). אורך \(=\int_0^{2\pi}R\,dt=2\pi R\). ✓</details>
+<details><summary>2. למה הנוסחה של חדו"א 2 היא מקרה פרטי?</summary>
+כי גרף הוא המסילה \(\gamma(t)=(t,f(t))\), עם \(\|\gamma'\|=\sqrt{1+f'^2}\).</details>
+<details><summary>3. מה תפקיד התנאי \(\gamma'\neq0\)?</summary>
+מבטיח משיק מוגדר בכל נקודה (אין "חודים" / עצירות), ומאפשר לחלק ב-\(\|\gamma'\|\) בהגדרת \(T\).</details>
+
+<!-- ============ section 2 ============ -->
+<h2 id="s2" class="pb">4. אינטגרל מסילתי מסוג ראשון וממוצע <span class="slide">עמ' 3–4</span> <span class="ex ex2">חשיבות בינונית</span></h2>
+
+<h3>4.1 ההגדרה <span class="slide">עמ' 3</span></h3>
+<div class="box def"><b>הגדרה (אינטגרל מסילתי / קווי מסוג ראשון — של פונקציה סקלרית).</b>
+תהא \(f:\mathbb R^n\to\mathbb R\) פונקציה שרציפה על מסילה חלקה \(C\) עם פרמטריזציה חלקה \(\gamma:[a,b]\to\mathbb R^n\). נגדיר
+\[\boxed{\int_C f\,ds=\int_a^b f(\gamma(t))\cdot\|\gamma'(t)\|\,dt}\]
+</div>
+<div class="cond"><b class="ct">תנאים לשימוש:</b>
+<b>הפונקציה:</b> סקלרית (ערך מספרי), רציפה <u>על המסילה</u> (מספיק לאורך C, לא צריך בכל המרחב). <b>המסילה:</b> חלקה — \(\gamma\) גזירה ברציפות על קטע סגור \([a,b]\) עם \(\gamma'\neq0\); או חלקה למקוטעין (אז מפרקים לחלקים). אין דרישה לכיוון, ואין דרישה שהמסילה תהיה סגורה.
+</div>
+<div class="box intu"><b>מה זה אומר?</b>
+\(ds=\|\gamma'(t)\|dt\) הוא "אורך של חתיכה קטנה" מהעקומה (מהירות × זמן קצר). אז \(\int_C f\,ds\) = "סכום של \(f\) כפול אורך" על פני העקומה.
+<ul>
+<li>\(f\equiv1\) ← אורך העקומה.</li>
+<li>\(f\) = צפיפות (מסה ליחידת אורך) של תיל בצורת C ← המסה של התיל (זו הפרשנות בסיכום ההגדרות של הקורס).</li>
+<li>\(f\ge0\) ב-\(\mathbb R^2\) ← שטח של "וילון" שעומד על העקומה ובגובה \(f\) (איור 3).</li>
+</ul>
+</div>
+<figure><img src="fig3.png"><figcaption>איור 3 (שלי): פרשנות גאומטרית של סוג ראשון. העקומה C (כחול) במישור xy, ומעליה "וילון" בגובה \(f(x,y)\) (כתום). \(\int_C f\,ds\) הוא שטח הווילון.</figcaption></figure>
+
+<div class="box def"><b>הערה (מסילה חלקה למקוטעין).</b> <span class="slide">עמ' 3</span>
+מסילה חלקה למקוטעין היא מסילה \(C\) הנתונה כאיחוד סופי של מסילות חלקות המחוברות ביניהן בצורה רציפה (אך לא בהכרח גזירה). למשל קו שבור, או משולש.
+האינטגרל המסילתי של \(f\) לאורך מסילה חלקה למקוטעין הוא <b>סכום האינטגרלים</b> על כל חלקי המסילה:
+\[\int_C f\,ds=\int_{C_1}f\,ds+\dots+\int_{C_k}f\,ds.\]
+</div>
+<div class="box mine"><b>איך עושים את זה בפועל (שלי)</b>
+לכל צלע/חלק כותבים פרמטריזציה נפרדת. לקטע ישר מנקודה \(P\) לנקודה \(Q\): \(\gamma(t)=P+t(Q-P)\), \(t\in[0,1]\), ואז \(\|\gamma'\|=\|Q-P\|\) = אורך הקטע.
+</div>
+
+<h3>4.2 דוגמאות על הסליל <span class="slide">עמ' 4</span></h3>
+<p><b>דוגמה א.</b> נחשב את האינטגרל של \(f(x,y,z)=z\) לאורך הסליל \(\gamma(t)=(\cos t,\sin t,t)\), \(t\in[0,2\pi]\).</p>
+<h4>שלב 1: מה כבר יודעים</h4>
+<p>מעמ' 2: \(\|\gamma'(t)\|=\sqrt2\).</p>
+<h4>שלב 2: להציב את \(\gamma(t)\) ב-\(f\)</h4>
+\[f(\gamma(t))=f(\cos t,\sin t,t)=t.\]
+<span class="why">למה? \(f\) לוקחת את הרכיב השלישי, ובסליל הרכיב השלישי הוא \(t\).</span>
+<h4>שלב 3: לאנטגרל</h4>
+\[\int_C f\,ds=\int_0^{2\pi}f(\gamma(t))\,\|\gamma'(t)\|\,dt=\int_0^{2\pi}t\cdot\sqrt2\,dt=\sqrt2\cdot\frac{t^2}{2}\Big|_0^{2\pi}=\sqrt2\cdot\frac{4\pi^2}{2}=2\sqrt2\,\pi^2.\]
+
+<p><b>דוגמה ב.</b> לעומת זאת, האינטגרל של \(g(x,y,z)=y\) לאורך אותו סליל:</p>
+<details><summary>נסי לבד לפני שתפתחי (רמז: מה זה \(g(\gamma(t))\)?)</summary>
+\(g(\gamma(t))=\sin t\), ולכן
+\[\int_C g\,ds=\int_0^{2\pi}\sin t\cdot\sqrt2\,dt=\sqrt2\big[-\cos t\big]_0^{2\pi}=\sqrt2(-1+1)=0.\]
+<span class="why">אינטואיציה: חצי מהסליל נמצא ב-\(y\gt0\) וחצי ב-\(y\lt0\), באופן סימטרי, אז "המסה" מתקזזת.</span>
+</details>
+
+<h3>4.3 ממוצע לאורך מסילה <span class="slide">עמ' 4</span></h3>
+<div class="box def"><b>הגדרה (ממוצע).</b> הממוצע של פונקציה סקלרית \(f\) לאורך מסילה \(C\):
+\[\frac{1}{\text{Length}(C)}\int_C f\,ds=\frac{\int_C f\,ds}{\int_C ds}.\]
+</div>
+<div class="box intu"><b>למה זה ממוצע?</b> בדיוק כמו ממוצע של פונקציה על קטע \(\frac1{b-a}\int_a^bf\): "סך הכול" חלקי "הגודל של התחום". כאן הגודל הוא האורך, \(\int_C ds=\int_C1\,ds\).</div>
+<div class="box mine"><b>דוגמה (שלי): הגובה הממוצע על הסליל.</b>
+\(\bar z=\dfrac{2\sqrt2\pi^2}{2\sqrt2\pi}=\pi\). הגיוני: הסליל עולה בקצב אחיד מגובה 0 לגובה \(2\pi\), והממוצע באמצע. וגם \(\bar y=0/(2\sqrt2\pi)=0\).</div>
+
+<div class="box warn"><b>טעויות נפוצות</b>
+<ul>
+<li><b>לשכוח את \(\|\gamma'(t)\|\)</b> ולכתוב \(\int_a^bf(\gamma(t))dt\). זו הטעות הנפוצה ביותר. היא נותנת תוצאה שתלויה בפרמטריזציה, וזה סימן שמשהו לא בסדר.</li>
+<li>לכתוב \(f(t)\) במקום \(f(\gamma(t))\): קודם מציבים את <u>כל</u> הרכיבים של \(\gamma(t)\) לתוך המשתנים \(x,y,z\).</li>
+<li>במסילה חלקה למקוטעין — לשכוח צלע, או להשתמש בפרמטריזציה אחת לכל הצורה.</li>
+</ul>
+</div>
+
+<h4>שאלות שליפה</h4>
+<details><summary>1. מה מקבלים כש-\(f\equiv1\)?</summary>את אורך המסילה.</details>
+<details><summary>2. האם \(\int_C f\,ds\) יכול להיות שלילי?</summary>כן, אם \(f\) שלילית על (חלק מ-)C. אבל אם \(f\ge0\) אז הוא \(\ge0\), כי גם \(\|\gamma'\|\ge0\) וגם \(a\lt b\).</details>
+<details><summary>3. מה צריך לבדוק לפני שמשתמשים בהגדרה?</summary>\(f\) רציפה על C; \(\gamma\) פרמטריזציה חלקה (\(C^1\), \(\gamma'\neq0\)) או חלקה למקוטעין.</details>
+
+<!-- ============ section 3 ============ -->
+<h2 id="s3" class="pb">5. שינוי כיוון ורפרמטריזציה <span class="slide">עמ' 5</span> <span class="ex ex1">חשיבות נמוכה (הוכחה)</span></h2>
+
+<div class="box def"><b>משפט.</b>
+תהא \(f:\mathbb R^n\to\mathbb R\) פונקציה רציפה על מסילה \(C\). תהא \(\gamma:[a,b]\to\mathbb R^n\) פרמטריזציה חלקה של \(C\), ותהא \(h:[c,d]\to[a,b]\) פונקציה גזירה ברציפות המקיימת \(h'(s)\neq0\) לכל \(s\in[c,d]\), וכן
+\[h(c)=a,\ h(d)=b\qquad\text{או}\qquad h(c)=b,\ h(d)=a.\]
+אזי: האינטגרל של \(f\) לאורך \(C\) ביחס לפרמטריזציה \(\gamma\) <b>שווה</b> לאינטגרל של \(f\) לאורך \(C\) ביחס לפרמטריזציה החדשה \(\gamma\circ h\).
+</div>
+<div class="cond"><b class="ct">תנאים לשימוש:</b>
+\(f\) רציפה על C; \(\gamma\) חלקה; \(h\) גזירה ברציפות, \(h'\neq0\) בכל הקטע (ולכן מונוטונית ממש), ושולחת את קצות \([c,d]\) לקצות \([a,b]\) (לפי הסדר או הפוך). <b>מה המשפט נותן:</b> בסוג ראשון מותר לבחור כל פרמטריזציה נוחה ולכל כיוון.
+</div>
+<figure><img src="fig6.png"><figcaption>איור 6 (שלי): אותה מסילה, שני כיווני מעבר. אם \(h\) יורדת (\(h(c)=b\), \(h(d)=a\)), \(\gamma\circ h\) עוברת על המסילה בכיוון ההפוך. בסוג ראשון אין לזה השפעה.</figcaption></figure>
+
+<h3>5.1 ההוכחה, צעד אחר צעד</h3>
+<p>מוכיחים את המקרה \(h(c)=b,\ h(d)=a\) (הכיוון מתהפך). המקרה השני כמעט זהה.</p>
+<h4>שלב 1: לכתוב את ההגדרה עבור הפרמטריזציה \(\gamma\circ h\)</h4>
+\[\int_C f\,ds\ \Big|_{\gamma\circ h}=\int_c^d f\big((\gamma\circ h)(s)\big)\,\big\|(\gamma\circ h)'(s)\big\|\,ds.\]
+<span class="why">פשוט ההגדרה מעמ' 3, כשהפרמטריזציה היא \(\gamma\circ h\) על הקטע \([c,d]\).</span>
+<h4>שלב 2: כלל השרשרת</h4>
+\[=\int_c^d f(\gamma(h(s)))\cdot\big\|h'(s)\,\gamma'(h(s))\big\|\,ds.\]
+<span class="why">תזכורת: \((\gamma\circ h)'(s)=h'(s)\gamma'(h(s))\). בכתב היד מסומן: \(h'(s)\) — סקלר, \(\gamma'(h(s))\) — וקטור.</span>
+<h4>שלב 3: להוציא את הסקלר מהנורמה</h4>
+\[=\int_c^d f(\gamma(h(s)))\,|h'(s)|\,\|\gamma'(h(s))\|\,ds.\]
+<span class="why">תכונת נורמה: \(\|\lambda v\|=|\lambda|\,\|v\|\) — הסקלר יוצא <u>בערך מוחלט</u>.</span>
+<h4>שלב 4: להיפטר מהערך המוחלט</h4>
+\[=-\int_c^d f(\gamma(h(s)))\,\|\gamma'(h(s))\|\,h'(s)\,ds.\]
+<span class="why">למה? \(h'(s)\neq0\) לכל s ו-\(h'\) רציפה, ולכן \(h'\) שומרת סימן (אחרת לפי משפט ערך הביניים הייתה מתאפסת), כלומר \(h\) מונוטונית ממש. כאן \(h(c)=b\gt a=h(d)\), אז \(h\) יורדת ממש ו-\(h'(s)\lt0\). לכן \(|h'(s)|=-h'(s)\).</span>
+<h4>שלב 5: הצבה \(t=h(s)\)</h4>
+\[=-\int_{b}^{a} f(\gamma(t))\,\|\gamma'(t)\|\,dt.\]
+<span class="why">\(t=h(s)\), \(dt=h'(s)ds\) (כתוב בשוליים בסגול). הגבולות: \(s=c\mapsto t=h(c)=b\), \(s=d\mapsto t=h(d)=a\).</span>
+<h4>שלב 6: להפוך גבולות</h4>
+\[=\int_a^b f(\gamma(t))\,\|\gamma'(t)\|\,dt=\int_C f\,ds\ \Big|_{\gamma}.\qquad\blacksquare\]
+<span class="why">היפוך גבולות מחליף סימן, והמינוס משלב 4 מתבטל.</span>
+<div class="box intu"><b>השורה התחתונה של ההוכחה</b>
+המינוס שנוצר מ-\(|h'|=-h'\) והמינוס שנוצר מהיפוך הגבולות מבטלים זה את זה. זה קורה <u>רק</u> בגלל הערך המוחלט — כלומר בגלל שבסוג ראשון מכפילים ב<b>גודל</b> \(\|\gamma'\|\). בסוג שני מכפילים בוקטור \(\gamma'\) בלי ערך מוחלט, ולכן שם המינוס נשאר (סעיף 6.3).
+</div>
+<details><summary>תרגיל: השלימי את המקרה השני (\(h(c)=a,\ h(d)=b\))</summary>
+עכשיו \(h\) עולה ממש, \(h'\gt0\), ולכן \(|h'(s)|=h'(s)\) (אין מינוס). ההצבה \(t=h(s)\) נותנת גבולות \(h(c)=a\) עד \(h(d)=b\):
+\(\int_c^d f(\gamma(h(s)))\|\gamma'(h(s))\|h'(s)\,ds=\int_a^b f(\gamma(t))\|\gamma'(t)\|dt\). ✓
+</details>
+
+<div class="box warn"><b>במה לא להתבלבל</b>
+<ul>
+<li>המשפט <b>לא</b> אומר שאפשר להחליף לכל מסילה אחרת עם אותם קצוות — רק פרמטריזציה אחרת של <u>אותה</u> מסילה.</li>
+<li>\(h\) חייבת לקיים \(h'\neq0\): אם \(h\) "הולכת ואחר כך חוזרת", עוברים על חלק מהמסילה פעמיים והערך משתנה.</li>
+</ul>
+</div>
+
+<h4>שאלות שליפה</h4>
+<details><summary>1. מאיפה מגיע המינוס בשלב 4?</summary>\(h\) יורדת ממש ולכן \(h'\lt0\) ו-\(|h'|=-h'\).</details>
+<details><summary>2. למה \(h'\neq0\) גורר ש-\(h'\) שומרת סימן?</summary>\(h'\) רציפה; אם הייתה מחליפה סימן, לפי משפט ערך הביניים הייתה מתאפסת בנקודה כלשהי.</details>
+
+<!-- ============ section 4 ============ -->
+<h2 id="s4" class="pb">6. וקטור משיק יחידה ואינטגרל מסילתי מסוג שני <span class="slide">עמ' 6–7</span> <span class="ex ex3">חשיבות גבוהה</span></h2>
+<div class="note">אינטגרל מסוג שני ("עבודה של שדה לאורך מסילה") מופיע בהרבה ממבחני העבר שבריפו (למשל 2018 א', 2019 ג', 2021 א', 2022 א', 2023 ב', 2026 מועד א'), בדרך כלל יחד עם שדה משמר, פונקציית פוטנציאל, גרין או סטוקס שיגיעו בהרצאות הבאות. ההגדרה כאן היא הבסיס לכל אלה.</div>
+
+<h3>6.1 וקטור היחידה המשיק <span class="slide">עמ' 6</span></h3>
+<div class="box def"><b>הגדרה.</b> תהא \(C\) מסילה חלקה עם פרמטריזציה חלקה \(\gamma:[a,b]\to\mathbb R^n\). וקטור היחידה המשיק למסילה:
+\[T(t)=\frac{\gamma'(t)}{\|\gamma'(t)\|}.\]
+</div>
+<div class="box intu"><b>מה זה?</b> \(\gamma'\) מצביע בכיוון התנועה; מחלקים באורכו כדי לקבל וקטור באורך 1 בדיוק — רק <u>כיוון</u>, בלי מהירות. (פה בדיוק צריך \(\gamma'\neq0\), אחרת מחלקים באפס.)</div>
+
+<h3>6.2 ההגדרה <span class="slide">עמ' 6</span></h3>
+<div class="box def"><b>הגדרה (אינטגרל מסילתי / קווי מסוג שני — של שדה וקטורי).</b>
+יהי \(F:\mathbb R^n\to\mathbb R^n\) שדה וקטורי שרציף לאורך מסילה חלקה \(C\) עם פרמטריזציה חלקה \(\gamma:[a,b]\to\mathbb R^n\).
+\[\boxed{\int_C F\cdot T\,ds=\int_a^b F(\gamma(t))\cdot\gamma'(t)\,dt}\]
+(הנקודה היא מכפלה סקלרית.)
+</div>
+<div class="cond"><b class="ct">תנאים לשימוש:</b>
+<b>הפונקציה:</b> שדה <u>וקטורי</u> \(F:\mathbb R^n\to\mathbb R^n\) (אותו ממד כמו המרחב של המסילה), רציף לאורך C. <b>המסילה:</b> חלקה (או חלקה למקוטעין — מחברים את החלקים) <b>ו<u>מכוונת</u></b>: חייבים לדעת מאיפה לאן הולכים, כי התוצאה תלויה בכיוון.
+</div>
+
+<h4>למה הסימון הוא \(F\cdot T\,ds\)? <span class="slide">עמ' 6</span></h4>
+<p>הרעיון: \(F\cdot T\) היא פונקציה <b>סקלרית</b> על המסילה, \((F\cdot T)(t)=F(\gamma(t))\cdot T(t)\) — הרכיב של השדה בכיוון התנועה. מפעילים עליה את ההגדרה של <b>סוג ראשון</b>:</p>
+\[\int_C F\cdot T\,ds=\int_a^b\big(F(\gamma(t))\cdot T(t)\big)\,\|\gamma'(t)\|\,dt\]
+\[=\int_a^bF(\gamma(t))\cdot\frac{\gamma'(t)}{\|\gamma'(t)\|}\,\|\gamma'(t)\|\,dt=\int_a^bF(\gamma(t))\cdot\gamma'(t)\,dt.\]
+<span class="why">ה-\(\|\gamma'\|\) של \(ds\) מצטמצם עם המכנה של \(T\). לכן בסוג שני <u>אין שורש</u> — וזה גם מה שעושה את החישוב לרוב קל יותר.</span>
+<figure class="wide"><img src="fig4.png"><figcaption>איור 4 (שלי, בהשראת הציור בתחתית עמ' 6): לאורך המסילה, השדה \(F(\gamma(t))\) (שחור) ווקטור היחידה המשיק \(T(t)\) (סגול). רק הרכיב המשיק \(F\cdot T\) (המספרים בכתום) "נספר". רכיב ניצב למסילה לא תורם כלום.</figcaption></figure>
+<div class="box intu"><b>פרשנות פיזיקלית: עבודה.</b>
+אם \(F\) הוא כוח, \(\int_C F\cdot T\,ds\) הוא העבודה שהכוח עושה על חלקיק שנע לאורך C. כוח בכיוון התנועה ← עבודה חיובית; נגד התנועה ← שלילית; ניצב ← אפס. (כך מופיע גם בסיכום ההגדרות של הקורס.)
+</div>
+
+<h3>6.3 שינוי פרמטריזציה וכיוון בסוג שני <span class="slide">עמ' 7</span></h3>
+<div class="box def"><b>הערה (מההרצאה).</b> המשפט מעמ' 5 תקף גם לאינטגרלים מסוג שני, <b>עם שינוי אחד חשוב:</b>
+אם \(h(c)=b,\ h(d)=a\) (הכיוון מתהפך), אז האינטגרל ביחס ל-\(\gamma\circ h\) שווה ל<b>מינוס</b> האינטגרל ביחס ל-\(\gamma\).
+</div>
+<div class="box mine"><b>למה? (השלמה שלי, באותם צעדים כמו בעמ' 5)</b>
+\[\int_c^dF(\gamma(h(s)))\cdot\big(h'(s)\gamma'(h(s))\big)ds=\int_c^dF(\gamma(h(s)))\cdot\gamma'(h(s))\,h'(s)\,ds\]
+\[\overset{t=h(s)}{=}\int_b^aF(\gamma(t))\cdot\gamma'(t)\,dt=-\int_a^bF(\gamma(t))\cdot\gamma'(t)\,dt.\]
+כאן אין ערך מוחלט על \(h'\) (אין נורמה), אז אין מינוס שיבטל את היפוך הגבולות.
+<br>סימון מקובל: \(\int_{-C}F\cdot T\,ds=-\int_CF\cdot T\,ds\), כאשר \(-C\) היא אותה מסילה בכיוון ההפוך.
+</div>
+
+<h3>6.4 הסימון \(f_1dx+f_2dy\) <span class="slide">עמ' 7</span></h3>
+<div class="box def"><b>סימון נוסף לסוג שני ב-\(\mathbb R^2\).</b> נניח ש-\(F(x,y)=(f_1(x,y),f_2(x,y))\) שדה וקטורי ב-\(\mathbb R^2\):
+\[\int_CF\cdot T\,ds=\int_C(f_1dx+f_2dy)=\int_Cf_1dx+\int_Cf_2dy.\]
+משמעות הסימון: עם \(\gamma:[a,b]\to\mathbb R^2\), \(\gamma(t)=(x(t),y(t))\),
+\[\int_Cf_1dx=\int_a^bf_1(\gamma(t))\,x'(t)\,dt,\qquad\int_Cf_2dy=\int_a^bf_2(\gamma(t))\,y'(t)\,dt.\]
+ובאמת (כתוב בכחול בהרצאה): \(\big(f_1(\gamma(t)),f_2(\gamma(t))\big)\cdot\big(x'(t),y'(t)\big)=f_1(\gamma(t))x'(t)+f_2(\gamma(t))y'(t)\).
+</div>
+<div class="box mine"><b>ב-\(\mathbb R^3\) (שלי; ההרצאה כתבה בכותרת "\(\mathbb R^2/\mathbb R^3\)" אבל פירטה רק את \(\mathbb R^2\))</b>
+\(F=(P,Q,R)\), \(\gamma(t)=(x(t),y(t),z(t))\):
+\(\displaystyle\int_CP\,dx+Q\,dy+R\,dz=\int_a^b\big[P(\gamma)x'(t)+Q(\gamma)y'(t)+R(\gamma)z'(t)\big]dt.\)
+<br><b>כלל אצבע:</b> בכל מקום שכתוב \(dx\) כותבים \(x'(t)\,dt\), ובכל מקום שכתוב \(x\) (בתוך הפונקציות) מציבים \(x(t)\).
+</div>
+<div class="box warn"><b>טעויות נפוצות בסוג שני</b>
+<ul>
+<li><b>להכפיל ב-\(\|\gamma'\|\)</b> (לבלבל עם סוג ראשון). בסוג שני מכפילים מכפלה סקלרית ב-\(\gamma'\), בלי שורש.</li>
+<li><b>לשכוח את הכיוון.</b> אם השאלה אומרת "מ-A ל-B" או "נגד כיוון השעון", הפרמטריזציה חייבת ללכת כך. אם הלכת הפוך — הפכי סימן.</li>
+<li>להציב \(\gamma'(t)\) <u>בתוך</u> \(F\) במקום \(\gamma(t)\). בתוך \(F\) נכנס המיקום, ובמכפלה נכנסת המהירות.</li>
+<li>ב-\(\int_Cf_1dx\) לבד (בלי \(f_2dy\)): זה <u>לא</u> \(\int f_1\,dx\) רגיל על קטע של x — חייבים \(x'(t)dt\).</li>
+</ul>
+</div>
+
+<h4>שאלות שליפה</h4>
+<details><summary>1. מה ההבדל המהותי בין הנוסחה לסוג ראשון לנוסחה לסוג שני?</summary>סוג ראשון: \(f(\gamma)\cdot\|\gamma'\|\) (מספר כפול מספר, עם שורש). סוג שני: \(F(\gamma)\cdot\gamma'\) (מכפלה סקלרית של וקטורים, בלי שורש).</details>
+<details><summary>2. מה קורה לסוג שני כשהופכים את הכיוון? ולסוג ראשון?</summary>סוג שני מחליף סימן; סוג ראשון לא משתנה.</details>
+<details><summary>3. אם \(F\) ניצב למסילה בכל נקודה, מה האינטגרל מסוג שני?</summary>0, כי \(F\cdot T=0\) בכל נקודה.</details>
+
+<!-- ============ section 5 ============ -->
+<h2 id="s5" class="pb">7. הדוגמה של עמ' 8 — פתורה עד הסוף <span class="slide">עמ' 8</span></h2>
+<p><b>נתון:</b> \(F(x,y)=(-y,x)\), \(\gamma(t)=(t+\cos t,\ t-\sin t)\), \(\gamma:[0,2\pi]\to\mathbb R^2\). חשבי \(\int_CF\cdot T\,ds\).</p>
+<figure class="small"><img src="fig5.png"><figcaption>איור 5 (שלי): השדה \(F=(-y,x)\) (אפור, "סיבוב" נגד כיוון השעון סביב הראשית) והמסילה (כחול) מ-\((1,0)\) עד \((2\pi+1,2\pi)\). השדה מצביע ברובו "שמאלה-למעלה" בעוד שהמסילה הולכת "ימינה-למעלה", אז מצפים לעבודה שלילית.</figcaption></figure>
+
+<h4>שלב 1: \(F(\gamma(t))\)</h4>
+<p>מציבים \(x=t+\cos t\), \(y=t-\sin t\) בתוך \(F(x,y)=(-y,x)\):</p>
+\[F(\gamma(t))=\big(-(t-\sin t),\ t+\cos t\big)=(-t+\sin t,\ t+\cos t).\]
+<h4>שלב 2: \(\gamma'(t)\)</h4>
+\[\gamma'(t)=(1-\sin t,\ 1-\cos t).\]
+<div class="box warn"><b>בכתב היד</b> כתוב "\((1-\sin t)(1-\cos t)\)" בלי פסיק; הכוונה לוקטור \((1-\sin t,\,1-\cos t)\). <br>(גם: \(\gamma'(t)=0\) כש-\(t=\pi/2\)? לא — אז \(\gamma'=(0,1)\). \(\gamma'\) מתאפס רק אם \(\sin t=\cos t=1\) בו זמנית, מה שלא קורה. אז זו מסילה חלקה.)</div>
+<h4>שלב 3: מכפלה סקלרית ופתיחת סוגריים</h4>
+\[F(\gamma)\cdot\gamma'=(-t+\sin t)(1-\sin t)+(t+\cos t)(1-\cos t)\]
+\[=\big(-t+t\sin t+\sin t-\sin^2t\big)+\big(t-t\cos t+\cos t-\cos^2t\big).\]
+<span class="why">ה-\(-t\) וה-\(+t\) מתבטלים (מחוקים בסגול בהרצאה), ו-\(-\sin^2t-\cos^2t=-1\):</span>
+\[=t\sin t+\sin t-t\cos t+\cos t-1.\]
+<p>עד כאן בהרצאה ("...."). <b>מכאן ההשלמה שלי:</b></p>
+<div class="box mine">
+<h4>שלב 4: לאנטגרל איבר-איבר על \([0,2\pi]\)</h4>
+<ul>
+<li>\(\int_0^{2\pi}t\sin t\,dt=\big[-t\cos t+\sin t\big]_0^{2\pi}=(-2\pi\cdot1+0)-(0+0)=-2\pi\). <span class="why">(בחלקים: \(u=t\), \(dv=\sin t\,dt\).)</span></li>
+<li>\(\int_0^{2\pi}\sin t\,dt=0\).</li>
+<li>\(\int_0^{2\pi}t\cos t\,dt=\big[t\sin t+\cos t\big]_0^{2\pi}=(0+1)-(0+1)=0\).</li>
+<li>\(\int_0^{2\pi}\cos t\,dt=0\).</li>
+<li>\(\int_0^{2\pi}(-1)\,dt=-2\pi\).</li>
+</ul>
+<h4>שלב 5: לחבר (שימי לב לסימן של \(-t\cos t\))</h4>
+\[\int_CF\cdot T\,ds=(-2\pi)+0-0+0-2\pi=\boxed{-4\pi}.\]
+בדקתי גם באינטגרציה נומרית: \(-12.566\ldots=-4\pi\). ✓ והסימן השלילי מתאים לציפייה מאיור 5.
+</div>
+
+<!-- ============ section 6 ============ -->
+<h2 id="s6" class="pb">8. תרגול נוסף לבדיקה עצמית (שלי)</h2>
+<p>התרגיל הראשון פתור במלואו; בשאר הפתרון מוסתר. כל התוצאות נבדקו נומרית.</p>
+
+<h3>תרגיל 1 (פתור): אורך הפרבולה \(y=x^2\), \(0\le x\le1\)</h3>
+<h4>שלב 1: פרמטריזציה</h4>
+<p>\(\gamma(t)=(t,t^2)\), \(t\in[0,1]\) (גרף, כמו בעמ' 1).</p>
+<h4>שלב 2: מהירות</h4>
+<p>\(\gamma'(t)=(1,2t)\), \(\|\gamma'(t)\|=\sqrt{1+4t^2}\).</p>
+<h4>שלב 3: אינטגרל</h4>
+\[\text{Length}=\int_0^1\sqrt{1+4t^2}\,dt=\frac{\sqrt5}{2}+\frac{\ln(2+\sqrt5)}{4}\approx1.479.\]
+<span class="why">(הצבה \(2t=\sinh u\), או מטבלת אינטגרלים \(\int\sqrt{1+u^2}du=\frac12(u\sqrt{1+u^2}+\ln(u+\sqrt{1+u^2}))\) עם \(u=2t\).) בבחינה מספיק לרוב להגיע לאינטגרל הנכון.</span>
+
+<h3>תרגיל 2: \(\int_C x^2\,ds\) על מעגל היחידה</h3>
+<details><summary>רמז</summary>\(\gamma(t)=(\cos t,\sin t)\), \(t\in[0,2\pi]\). מה \(\|\gamma'\|\)?</details>
+<details><summary>פתרון</summary>\(\|\gamma'\|=1\), \(f(\gamma(t))=\cos^2t\). \(\int_0^{2\pi}\cos^2t\,dt=\pi\). (בדיקה: מסימטריה \(\int x^2ds=\int y^2ds\), וסכומם \(\int1\,ds=2\pi\), אז כל אחד \(\pi\). ✓)</details>
+
+<h3>תרגיל 3: אינטגרל על מסילה חלקה למקוטעין</h3>
+<p>חשבי \(\int_C(x+y)\,ds\) כאשר C היא שפת המשולש עם הקודקודים \((0,0),(1,0),(0,1)\).</p>
+<details><summary>רמז</summary>שלוש צלעות, שלוש פרמטריזציות \(P+t(Q-P)\). ב-\(\int f\,ds\) הכיוון לא משנה.</details>
+<details><summary>פתרון</summary>
+\(C_1\): \((t,0)\), \(\|\gamma'\|=1\): \(\int_0^1t\,dt=\tfrac12\).
+\(C_2\): מ-\((1,0)\) ל-\((0,1)\): \((1-t,t)\), \(\|\gamma'\|=\sqrt2\), \(x+y=1\): \(\int_0^1\sqrt2\,dt=\sqrt2\).
+\(C_3\): \((0,1-t)\), \(\|\gamma'\|=1\): \(\int_0^1(1-t)dt=\tfrac12\).
+סכום: \(1+\sqrt2\).
+</details>
+
+<h3>תרגיל 4: סוג שני, ותלות במסלול</h3>
+<p>\(F(x,y)=(y,x)\). חשבי \(\int_CF\cdot T\,ds\) מ-\((0,0)\) ל-\((1,1)\) (א) לאורך הישר \(y=x\); (ב) לאורך הפרבולה \(y=x^2\).</p>
+<details><summary>רמז</summary>(א) \(\gamma(t)=(t,t)\); (ב) \(\gamma(t)=(t,t^2)\). השתמשי ב-\(\int y\,dx+x\,dy\).</details>
+<details><summary>פתרון</summary>
+(א) \(x'=y'=1\): \(\int_0^1(t\cdot1+t\cdot1)dt=1\).
+(ב) \(x'=1,\ y'=2t\): \(\int_0^1(t^2\cdot1+t\cdot2t)dt=\int_0^13t^2dt=1\).
+אותה תוצאה! זה לא מקרי: \(F=\nabla(xy)\) הוא שדה גרדיאנט, ובהרצאות הבאות תראו שאז האינטגרל תלוי רק בנקודות הקצה (\(xy\big|_{(0,0)}^{(1,1)}=1\)). <b>זה בדיוק הסוג שחוזר במבחנים.</b>
+</details>
+
+<h3>תרגיל 5: השדה מהדוגמה על מעגל</h3>
+<p>\(F=(-y,x)\) על מעגל היחידה נגד כיוון השעון. ואחר כך עם כיוון השעון.</p>
+<details><summary>פתרון</summary>
+\(\gamma=(\cos t,\sin t)\), \(F(\gamma)=(-\sin t,\cos t)\), \(\gamma'=(-\sin t,\cos t)\). המכפלה: \(\sin^2t+\cos^2t=1\). \(\int_0^{2\pi}1\,dt=2\pi\).
+עם כיוון השעון: \(-2\pi\) (עמ' 7: היפוך כיוון ← מינוס). כאן השדה מקביל ל-\(T\) בכל נקודה, ולכן \(F\cdot T=\|F\|=1\) וזה בדיוק אורך המעגל.
+</details>
+
+<h3>תרגיל 6: ממוצע</h3>
+<p>מה הממוצע של \(f(x,y)=y\) על חצי מעגל היחידה העליון?</p>
+<details><summary>פתרון</summary>
+\(\gamma=(\cos t,\sin t)\), \(t\in[0,\pi]\), \(\|\gamma'\|=1\). \(\int_C y\,ds=\int_0^\pi\sin t\,dt=2\). אורך \(=\pi\). ממוצע \(=2/\pi\approx0.64\).
+</details>
+
+<!-- ============ section 7 ============ -->
+<h2 id="s7" class="pb">9. דף נוסחאות מרוכז וטבלאות "לזכור"</h2>
+<p>עמודה "בדף הרשמי": האם הפריט מופיע בדף הנוסחאות שמצורף למבחן (לפי מבחן הדוגמה 2026 בריפו, בדף יש רק פולאריות, גליליות וכדוריות).</p>
+
+<table class="fsheet">
+<caption>נוסחאות</caption>
+<colgroup><col style="width:12%"><col style="width:40%"><col style="width:18%"><col style="width:17%"><col style="width:5%"><col style="width:8%"></colgroup>
+<tr><th>מושג</th><th>נוסחה</th><th>משמעות הסימנים</th><th>מתי משתמשים</th><th>עמ'</th><th>בדף הרשמי</th></tr>
+<tr><td>וקטור מהירות</td><td>\(\gamma'(t)=(x'(t),y'(t),z'(t))\)</td><td>גזירה רכיב-רכיב</td><td>תמיד, שלב ראשון</td><td>2</td><td>לא</td></tr>
+<tr><td>אורך מסילה</td><td>\(\int_a^b\|\gamma'(t)\|dt\)</td><td>\(\|\gamma'\|=\sqrt{x'^2+y'^2+z'^2}\)</td><td>"אורך עקומה/קשת"</td><td>1</td><td>לא</td></tr>
+<tr><td>אורך גרף</td><td>\(\int_a^b\sqrt{1+f'(t)^2}dt\)</td><td>\(\gamma=(t,f(t))\)</td><td>עקומה מהצורה \(y=f(x)\)</td><td>1</td><td>לא</td></tr>
+<tr><td>סוג ראשון</td><td>\(\int_Cf\,ds=\int_a^bf(\gamma(t))\|\gamma'(t)\|dt\)</td><td>\(f\) סקלרית, \(ds=\|\gamma'\|dt\)</td><td>מסה של תיל, ממוצע, "אינטגרל של פונקציה על עקומה"</td><td>3</td><td>לא</td></tr>
+<tr><td>ממוצע</td><td>\(\int_Cf\,ds\big/\int_Cds\)</td><td>מכנה = אורך</td><td>"ערך ממוצע לאורך"</td><td>4</td><td>לא</td></tr>
+<tr><td>וקטור משיק יחידה</td><td>\(T=\gamma'/\|\gamma'\|\)</td><td>כיוון התנועה, אורך 1</td><td>הסבר הסימון \(F\cdot T\,ds\)</td><td>6</td><td>לא</td></tr>
+<tr><td>סוג שני</td><td>\(\int_CF\cdot T\,ds=\)<br>\(\int_a^bF(\gamma(t))\cdot\gamma'(t)dt\)</td><td>\(F\) וקטורי, מכפלה סקלרית</td><td>"עבודה", "זרימה לאורך", "אינטגרל של שדה"</td><td>6</td><td>לא</td></tr>
+<tr><td>סימון דיפרנציאלי</td><td>\(\int_Cf_1dx+f_2dy=\)<br>\(\int_a^b(f_1(\gamma)x'+f_2(\gamma)y')dt\)</td><td>\(dx=x'dt,\ dy=y'dt\)</td><td>כשהשדה נתון כ-\(P\,dx+Q\,dy\)</td><td>7</td><td>לא</td></tr>
+<tr><td>קטע ישר (שלי)</td><td>\(\gamma(t)=P+t(Q-P),\ t\in[0,1]\)</td><td>מ-P ל-Q</td><td>מסילות שבורות, משולשים</td><td>—</td><td>לא</td></tr>
+</table>
+
+<table>
+<caption>הגדרות</caption>
+<tr><th>מושג</th><th>הגדרה במשפט</th><th>דוגמה / אי-דוגמה</th></tr>
+<tr><td>מסילה חלקה</td><td>תמונה של \(\gamma:[a,b]\to\mathbb R^n\) גזירה ברציפות עם \(\gamma'\neq0\)</td><td>סליל ✓; \((t^3,t^2)\) ב-\(t=0\) ✗ (\(\gamma'(0)=0\), חוד)</td></tr>
+<tr><td>חלקה למקוטעין</td><td>איחוד סופי של מסילות חלקות מחוברות ברציפות</td><td>שפת משולש ✓</td></tr>
+<tr><td>נקודות קצה</td><td>\(\gamma(a),\gamma(b)\)</td><td>בסליל: \((1,0,0)\) ו-\((1,0,2\pi)\)</td></tr>
+<tr><td>אינטגרל מסוג ראשון</td><td>אינטגרל של פונקציה סקלרית לפי אורך</td><td>\(\int_C z\,ds\) על הסליל \(=2\sqrt2\pi^2\)</td></tr>
+<tr><td>אינטגרל מסוג שני</td><td>אינטגרל של הרכיב המשיק של שדה וקטורי</td><td>\(\int_C(-y\,dx+x\,dy)\) בעמ' 8 \(=-4\pi\)</td></tr>
+</table>
+
+<table>
+<caption>משפטים וחוקים</caption>
+<tr><th>משפט</th><th>תנאים</th><th>מה נותן</th><th>במה לא להתבלבל</th></tr>
+<tr><td>אי-תלות בפרמטריזציה, סוג ראשון (עמ' 5)</td><td>\(f\) רציפה על C; \(\gamma\) חלקה; \(h\in C^1\), \(h'\neq0\), קצוות לקצוות</td><td>אותו ערך, גם בכיוון הפוך</td><td>רק פרמטריזציה אחרת של <u>אותה</u> מסילה</td></tr>
+<tr><td>אותו משפט, סוג שני (עמ' 7)</td><td>אותם תנאים</td><td>אותו כיוון ← אותו ערך; כיוון הפוך ← מינוס</td><td>הכיוון קובע את הסימן</td></tr>
+<tr><td>אדיטיביות (עמ' 3)</td><td>מסילה חלקה למקוטעין</td><td>סכום על החלקים</td><td>פרמטריזציה נפרדת לכל חלק</td></tr>
+</table>
+
+<div class="box key"><b>קריטי לזכור ביום הבחינה (5 דברים)</b>
+<ol>
+<li>סוג ראשון: \(f(\gamma(t))\cdot\|\gamma'(t)\|\) — <b>עם</b> נורמה.</li>
+<li>סוג שני: \(F(\gamma(t))\cdot\gamma'(t)\) — מכפלה סקלרית, <b>בלי</b> נורמה.</li>
+<li>היפוך כיוון: סוג ראשון לא משתנה, סוג שני מחליף סימן. לבדוק שהפרמטריזציה הולכת בכיוון שבשאלה.</li>
+<li>בתוך \(F\) / \(f\) מציבים את <b>המיקום</b> \(\gamma(t)\); במכפלה משתמשים ב<b>מהירות</b> \(\gamma'(t)\).</li>
+<li>מסילה שבורה/משולש ← לפרק לחלקים ולחבר. ואין את הנוסחאות האלה בדף הנוסחאות.</li>
+</ol>
+</div>
+
+<!-- ============ section 8 ============ -->
+<h2 id="s8">10. דברים לבדיקה מול המרצה</h2>
+<ul>
+<li><b>עמ' 1:</b> כתוב "\(\gamma'(t)=0\)" בהגדרת מסילה חלקה; כתבתי \(\neq0\) (כמו בעמ' 5 ובסיכום ההגדרות של הקורס). ההגדרה גם לא דורשת חח"ע; כדאי לוודא אם זה מכוון.</li>
+<li><b>עמ' 2:</b> "משפט הערך הממוצע למסילות" — במדויק לא תקף עם \(c_i\) אחד לכל הרכיבים (ראי הערה בסעיף 3.4).</li>
+<li><b>עמ' 5:</b> המילים בהערה הכחולה (אחרי "בפרט") קשות לקריאה; קראתי לפי ההקשר "h' שומרת סימן".</li>
+<li><b>עמ' 7:</b> "אם שינוי אחד חשוב" — קראתי "עם שינוי אחד חשוב".</li>
+<li><b>עמ' 8:</b> בהרצאה החישוב נקטע; התוצאה \(-4\pi\) היא השלמה שלי (נבדקה נומרית).</li>
+</ul>
+
+<script>
+renderMathInElement(document.body, {
+  delimiters: [{left: "\\[", right: "\\]", display: true}, {left: "\\(", right: "\\)", display: false}],
+  throwOnError: false
+});
+</script>
+</body>
+</html>
