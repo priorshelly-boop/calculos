@@ -3,6 +3,7 @@
 | חומר | מצב |
 |---|---|
 | תרגולים 1–6 (tirgul1–6) | תומלל ל-`ai data/tutorials/`, מסוכם ב-`01-tutorials.md` |
+| תרגול 10 (tirgul10, החלפת משתנים, פולריות, אינטגרל משולש) | תומלל ל-`ai data/tutorials/tirgul10.txt`; מסמך לימוד מפורט (HTML+PDF) ב-`summaries/tutorial-10/` |
 | מאגר תרגילי תרגול 1–5 | תומלל, אינדקס נושאים ב-`01-tutorials.md` |
 | דפי תרגיל 2–5 (+ פתרון דף 2) | תומלל ל-`ai data/exercise-sheets/`, מסוכם ב-`02-exercise-sheets.md` |
 | מבחנים (נקיים ופתורים, 2018–2026) | תומללו ל-`ai data/exams/` (שכבת טקסט או OCR; ראו מפה ואמינות ב-`03-exams.md`) |
