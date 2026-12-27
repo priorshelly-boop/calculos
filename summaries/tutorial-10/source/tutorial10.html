@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>תרגול 10 - מסמך לימוד: החלפת משתנים, קואורדינטות פולריות ואינטגרל משולש</title>
+<link rel="stylesheet" href="node_modules/katex/dist/katex.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="node_modules/katex/dist/katex.min.js"></script>
+<script src="node_modules/katex/dist/contrib/auto-render.min.js"></script>
+<style>
+  @page { size: A4; margin: 14mm 13mm; background: #1a1d23; }
+  html { background: #1a1d23; }
+  body { background: #1a1d23; font-family: 'Heebo', sans-serif; font-size: 11.5pt; line-height: 1.65; color: #e2e8f0; max-width: 820px; margin: 0 auto; }
+  h1 { font-size: 21pt; margin: 0 0 4px; color: #90cdf4; }
+  .sub { color: #a0aec0; margin-bottom: 14px; }
+  h2 { font-size: 15pt; color: #90cdf4; border-bottom: 2px solid #2c5282; padding-bottom: 3px; margin-top: 26px; page-break-after: avoid; }
+  h3 { font-size: 13pt; color: #e2e8f0; margin: 18px 0 6px; page-break-after: avoid; }
+  h4 { font-size: 11.5pt; color: #63b3ed; margin: 12px 0 4px; page-break-after: avoid; }
+  .katex { direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-size: 1.06em; }
+  .katex-display { direction: ltr; margin: 8px 0; overflow-x: auto; overflow-y: hidden; }
+  figure { margin: 12px auto; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 72%; }
+  figure.wide img { max-width: 100%; }
+  figure.small img { max-width: 55%; }
+  figcaption { font-size: 10pt; color: #a0aec0; margin-top: 4px; text-align: right; padding: 0 16px; }
+  .box { border-radius: 8px; padding: 8px 16px; margin: 12px 0; page-break-inside: avoid; }
+  .def { border: 1.5px solid #3182ce; background: #1a2a3f; }
+  .intu { border: 1.5px solid #38a169; background: #1a2f25; }
+  .warn { border: 1.5px solid #e53e3e; background: #3a1f22; }
+  .mine { border: 1.5px solid #9f7aea; background: #2a2140; }
+  .key { border: 1.5px solid #d69e2e; background: #2f2a1a; }
+  .box > b:first-child { display: block; margin-bottom: 2px; }
+  .cond { border: 1.5px dashed #38b2ac; background: #16302f; border-radius: 8px; padding: 6px 14px; margin: 8px 0 14px; font-size: 10.5pt; page-break-inside: avoid; }
+  .cond b.ct { color: #81e6d9; }
+  .slide { display:inline-block; font-size: 9pt; font-weight: 700; padding: 0 7px; border-radius: 4px; background: #4a5568; color: #e2e8f0; margin-right: 6px; vertical-align: middle; }
+  .ex { display:inline-block; font-size: 9pt; font-weight: 700; padding: 0 8px; border-radius: 10px; margin-right: 6px; vertical-align: middle; }
+  .ex3 { background:#c53030; color:#fff; } .ex2 { background:#dd6b20; color:#fff; } .ex1 { background:#a0aec0; color:#fff; }
+  .why { color: #d6bcfa; font-size: 10pt; }
+  .note { border-right: 4px solid #718096; background: #232830; padding: 6px 14px; margin: 10px 0; color: #cbd5e0; font-size: 10.5pt; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 10.3pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #4a5568; padding: 5px 8px; vertical-align: top; }
+  th { background: #2d3748; color: #e2e8f0; }
+  a { color: #90cdf4; }
+  .katex .fbox, .katex .boxpad { border-color: #e2e8f0; }
+  code { direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-size: 9.5pt; }
+  table.fsheet { font-size: 9pt; table-layout: fixed; }
+  table.fsheet td, table.fsheet th { padding: 4px 5px; }
+  table.fsheet .katex { font-size: 0.95em; }
+  caption { text-align: right; font-weight: 700; color: #90cdf4; padding-bottom: 3px; }
+  details { border: 1px solid #6b46c1; border-radius: 6px; padding: 4px 12px; margin: 6px 0; background: #22202c; }
+  details summary { cursor: pointer; color: #d6bcfa; font-weight: 500; }
+  ol li, ul li { margin-bottom: 3px; }
+  .toc a { color: #90cdf4; text-decoration: none; }
+  .pb { page-break-before: always; }
+  @media print { body { max-width: none; } details summary::marker { content: ''; } }
+  .gmt { width:100%; margin: 6px 0 8px; font-size: 10.4pt; }
+  .gmt td { border: 0; border-bottom: 1px solid #2d3748; padding: 3px 8px; background: #20242c; }
+  .gmt td:first-child { width: 62px; font-weight: 700; color: #f6ad55; white-space: nowrap; }
+  .rem { border-right: 4px solid #38b2ac; background: #17292c; padding: 5px 14px; margin: 8px 0; font-size: 10.6pt; page-break-inside: avoid; }
+  .rem > b:first-child { color: #81e6d9; }
+  details { page-break-inside: avoid; }
+  .keep { page-break-after: avoid; }
+</style>
+</head>
+<body>
+<h1>תרגול 10 — מסמך לימוד: החלפת משתנים, פולריות ואינטגרל משולש</h1>
+<div class="sub">חזרה מתרגול 9, ארגז הכלים החדש, ושישה תרגילים פתורים במלואם · חדו"א וקטורי להנדסת חשמל, סמסטר א' תשפ"ז</div>
+
+<div class="note">
+<b>מקור:</b> הקובץ <bdi>tirgul10.pdf</bdi>, 8 עמודים מוקלדים. הסדר כאן זהה לסדר בתרגול. התזכורות מבוססות על <bdi>תרגול שבוע 9.pdf</bdi> ועל הרצאות 15–18.
+<br><b>איך לקרוא:</b> <span class="slide">עמ' 3</span> הוא העמוד בקובץ התרגול.
+קופסה <b style="color:#63b3ed">כחולה</b> = שאלה, הגדרה או משפט. <b style="color:#68d391">ירוקה</b> = אינטואיציה. <b style="color:#fc8181">אדומה</b> = טעות נפוצה. <b style="color:#b794f4">סגולה</b> = תוספת שלי שאינה כתובה בתרגול. פס <b style="color:#81e6d9">טורקיז</b> = תזכורת לחוק או למושג ברגע שמשתמשים בו.
+<br>לפני כל שלב יש טבלה קטנה: <b style="color:#f6ad55">מטרה</b> (מה רוצים להשיג), <b style="color:#f6ad55">מחשבה</b> (למה דווקא כך) ו<b style="color:#f6ad55">שיטה</b> (מה עושים בפועל).
+גם הטבלאות האלה והפירוט של שלבי האלגברה הם שלי. בתרגול עצמו כתובות רק שורות המפתח.
+<br><b>חשיבות במבחנים</b> (הערכה גסה לפי חיפוש במבחני העבר שבריפו): <span class="ex ex3">גבוהה</span> <span class="ex ex2">בינונית</span> <span class="ex ex1">נמוכה</span>
+</div>
+
+<h2 id="s0">סיכום של עמוד אחד</h2>
+<div class="box key">
+<b>הרעיון של כל התרגול</b>
+בתרגול 9 התחום היה נתון, והשאלה הייתה באיזה סדר לחשב. בתרגול 10 מותר גם <u>להחליף את הקואורדינטות</u>, כדי שתחום מסובך יהפוך למלבן או לתיבה, כלומר לתחום שכל גבולותיו מספרים. המחיר הוא גורם תיקון אחד: הערך המוחלט של היעקוביאן.
+\[\int_D f\,dV=\int_E f(g(u))\;|\det Dg(u)|\;dV,\qquad g:E\to D\]
+<ol>
+<li><b>תרגיל 1, סימטריה:</b> הקובייה מתחלקת ל-6 פירמידות שוות, ולכן האינטגרל על אחת מהן הוא שישית מהאינטגרל על הקובייה.</li>
+<li><b>תרגיל 2, פולריות:</b> \(r\) נע בין שתי פונקציות של \(\varphi\). זה תחום פשוט, בדיוק כמו בתרגול 9, רק במישור אחר.</li>
+<li><b>תרגיל 3, פולריות מוזזות:</b> שמים את הראשית במרכז העיגול, וכל הגבולות נעשים מספרים.</li>
+<li><b>תרגיל 4, מסה:</b> צל, רצפה, תקרה. אותה שיטה של חישוב הנפח בתרגול 9, עם צפיפות במקום 1.</li>
+<li><b>תרגיל 5, החלפה שממציאים לבד:</b> כל זוג מישורים נותן משתנה חדש, והתחום נעשה תיבה.</li>
+<li><b>תרגיל 6, אליפסה מסובבת:</b> מסובבים כדי להיפטר מ-\(xy\), מותחים לעיגול, ואז פולריות.</li>
+</ol>
+<b>התשובות:</b>
+<table>
+<tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td>\(\frac16\left(\int_a^b f\right)^3\)</td><td>\(-\frac13\)</td><td>\(\frac{825\pi}8+\frac{125}3\left(4+\frac{3\sqrt2}2\right)\)</td><td>\(\frac{17}{12}\)</td><td>\(2\)</td><td>\(\frac{2\pi}{\sqrt3}\)</td></tr>
+</table>
+</div>
+
+<h2 id="toc">תוכן עניינים</h2>
+<ol class="toc">
+<li><a href="#map">מפת התרגול</a></li>
+<li><a href="#t9">מתרגול 9 לתרגול 10: תזכורות ודגשים</a></li>
+<li><a href="#tool">ארגז הכלים החדש: החלפת משתנים ויעקוביאן</a></li>
+<li><a href="#e1">תרגיל 1: אינטגרל משולש על פירמידה</a> <span class="slide">עמ' 1</span></li>
+<li><a href="#e2">תרגיל 2: מעבר לקואורדינטות פולריות</a> <span class="slide">עמ' 2</span></li>
+<li><a href="#e3">תרגיל 3: פולריות מוזזות</a> <span class="slide">עמ' 3</span></li>
+<li><a href="#e4">תרגיל 4: מסה של גוף</a> <span class="slide">עמ' 4</span></li>
+<li><a href="#e5">תרגיל 5: החלפת משתנים במרחב</a> <span class="slide">עמ' 5</span></li>
+<li><a href="#e6">תרגיל 6: שטח אליפסה ותבנית ריבועית</a> <span class="slide">עמ' 6–8</span></li>
+<li><a href="#meth">איך בוחרים שיטה</a></li>
+<li><a href="#prac">תרגול נוסף לבדיקה עצמית</a></li>
+<li><a href="#cheat">דף נוסחאות וטבלאות "לזכור"</a></li>
+<li><a href="#chk">הערות על המקור</a></li>
+</ol>
+
+<h2 id="map">1. מפת התרגול</h2>
+<table>
+<tr><th style="width:7%">עמ'</th><th style="width:36%">נושא</th><th>מה חשוב לקחת</th></tr>
+<tr><td>1</td><td>אינטגרל של \(f(x)f(y)f(z)\) על \(a\le x\le y\le z\le b\)</td><td>סימטריה: 6 סידורים, 6 תחומים שווים. מכאן גם נפח הפירמידה</td></tr>
+<tr><td>2</td><td>רבע עיגול שמרכזו \((0,1)\), בפולריות רגילות</td><td>איך מתרגמים אי-שוויונות לגבולות של \(r\) ו-\(\varphi\), והגורם \(r\)</td></tr>
+<tr><td>3</td><td>גזרה של עיגול שמרכזו \((3,2)\)</td><td>השלמה לריבוע, ואז הזזת מרכז הקואורדינטות</td></tr>
+<tr><td>4</td><td>מסה של גוף בין מישור לכדור</td><td>הטלה על מישור נוח, ואז "רצפה" ו"תקרה"</td></tr>
+<tr><td>5</td><td>נפח תחום בין שלושה זוגות מישורים</td><td>המצאת משתנים, העתקה הפוכה, יעקוביאן בכיוון הנוח</td></tr>
+<tr><td>6</td><td>שטח האליפסה \(x^2+y^2-xy=1\)</td><td>סיבוב, מתיחה, פולריות מוכללות</td></tr>
+<tr><td>7–8</td><td>תבנית ריבועית ולכסון</td><td>מאיפה מגיע הסיבוב: וקטורים עצמיים של מטריצה סימטרית</td></tr>
+</table>
+
+<h2 id="t9" class="pb">2. מתרגול 9 לתרגול 10: תזכורות ודגשים</h2>
+<p>כל תרגיל בתרגול 10 מסתיים באינטגרל חוזר, ולכן נשען על תרגול 9. זה מה שצריך להיות טרי בראש, ואיפה זה חוזר:</p>
+<table>
+<tr><th style="width:27%">מתרגול 9</th><th style="width:43%">התזכורת</th><th>איפה זה חוזר בתרגול 10</th></tr>
+<tr><td>תחום פשוט ופוביני</td><td>החיצוני בין מספרים, הפנימי בין פונקציות של החיצוני</td><td>בכולם. בתרגיל 2 במישור \((\varphi,r)\)</td></tr>
+<tr><td>שרשור אי-שוויונות (תרגיל 2)</td><td>שרשרת אחת מתארת את התחום, וממנה קוראים כל סדר</td><td>תרגיל 1: \(a\le x\le y\le z\le b\)</td></tr>
+<tr><td>אינטגרל חוזר \(n\) פעמים (תרגיל 2)</td><td>עבור \(f\equiv1\) יוצא \(\frac{x^n}{n!}\)</td><td>תרגיל 1: הגורם \(\frac1{3!}\)</td></tr>
+<tr><td>נפח: צל, רצפה, תקרה (1ה)</td><td>\(\operatorname{Vol}(D)=\int_D1\,dV\)</td><td>תרגיל 4 (עם צפיפות), תרגיל 5</td></tr>
+<tr><td>סימטריה ואי-זוגיות (1ד, 3)</td><td>צריך גם תחום סימטרי וגם פונקציה מתאימה</td><td>תרגיל 4 (זוגית ב-\(x\)). בתרגיל 2 זה <u>לא</u> חל</td></tr>
+<tr><td>החלפת סדר (1ג)</td><td>מתארים מחדש את אותו תחום</td><td>תרגיל 5: על תיבה כל סדר מותר</td></tr>
+</table>
+
+<h3>2.1 פוביני ותחום פשוט</h3>
+<div class="box def"><b>משפט פוביני (תזכורת)</b> אם \(f\) רציפה ו-\(D=\{c\le y\le d,\ a(y)\le x\le b(y)\}\), אז
+\[\int_D f\,dA=\int_c^d\left(\int_{a(y)}^{b(y)}f(x,y)\,dx\right)dy\]</div>
+<div class="box intu"><b>מה המטרה?</b> אין לנו דרך ישירה לחשב אינטגרל דו-ממדי. פוביני מפרק אותו לשני אינטגרלים רגילים מחדו"א 2. בפנימי המשתנה החיצוני "קפוא", כמו קבוע.</div>
+<div class="rem"><b>מקרה פרטי שיחזור הרבה:</b> כשכל הגבולות מספרים והפונקציה היא מכפלה, האינטגרל מתפרק למכפלה:
+\[\int_c^d\int_a^b p(x)\,q(y)\,dx\,dy=\left(\int_a^b p(x)\,dx\right)\left(\int_c^d q(y)\,dy\right)\]
+למה? \(q(y)\) קבוע מבחינת \(x\) ויוצא מהפנימי. מה שנשאר בפנים הוא מספר, והוא יוצא מהחיצוני.</div>
+
+<h3>2.2 חסמים מתוך שרשרת (המקום שהיה קשה בתרגול 9)</h3>
+<p>בתרגיל 2 של תרגול 9 החלפנו סדר במשולש. כתבנו את שני התנאים כשרשרת אחת:</p>
+\[0\le x_2\le x_1\le x\]
+<ul>
+<li><b>המשתנה החיצוני:</b> הערך הקטן ביותר והגדול ביותר שלו בכל התחום. תמיד מספרים (הקצוות של השרשרת).</li>
+<li><b>המשתנה הפנימי:</b> השכנים שלו בשרשרת, מבין המשתנים שכבר קבועים.</li>
+</ul>
+<div class="box mine"><b>אותו דבר עם שלושה משתנים, כהכנה לתרגיל 1</b> השרשרת היא
+\[a\le x\le y\le z\le b\]
+נבחר \(z\) בחוץ, אחריו \(y\), ו-\(x\) הכי בפנים.
+<br>החיצוני \(z\): בין קצות השרשרת.
+\[a\le z\le b\]
+האמצעי \(y\): \(z\) כבר קבוע, ואת \(x\) עוד לא בחרנו, ולכן מתעלמים ממנו.
+\[a\le y\le z\]
+הפנימי \(x\): השכן מימין הוא \(y\), וכבר קבוע.
+\[a\le x\le y\]
+ביחד:
+\[\int_a^b\int_a^z\int_a^y(\ldots)\,dx\,dy\,dz\]</div>
+
+<h3>2.3 נפח ואינטגרל משולש: צל, רצפה, תקרה</h3>
+<p>בתרגיל 1ה של תרגול 9 חישבנו נפח כך: הטלנו את הגוף על מישור ("צל"), ומעל כל נקודה בצל מדדנו את הגובה בין הרצפה לתקרה.</p>
+\[\int_D f\,dV=\int_{E}\left(\int_{y_1(x,z)}^{y_2(x,z)}f\,dy\right)dA\]
+<p>כאן \(E\) הוא הצל במישור \(xz\), \(y_1\) הרצפה ו-\(y_2\) התקרה. בתרגיל 4 נעשה בדיוק את זה. ההבדל היחיד: במקום \(f\equiv1\) נציב את הצפיפות.</p>
+
+<h3>2.4 סימטריה: מתי מותר</h3>
+<table>
+<tr><th>הפונקציה בקטע \([-L,L]\)</th><th>התוצאה</th><th>דוגמה</th></tr>
+<tr><td>אי-זוגית: \(g(-t)=-g(t)\)</td><td>\(\int_{-L}^Lg=0\)</td><td>\(t,\ t^3,\ \sin t\)</td></tr>
+<tr><td>זוגית: \(g(-t)=g(t)\)</td><td>\(\int_{-L}^Lg=2\int_0^Lg\)</td><td>\(1,\ t^2,\ \cos t\)</td></tr>
+</table>
+<div class="box warn"><b>דגש לתרגיל 2</b> שם הפונקציה היא \(x\), אי-זוגית. מפתה לכתוב 0, אבל התחום הוא רק החצי שבו \(x\le0\) ואינו סימטרי. לכן התשובה שלילית ולא אפס.</div>
+
+<details><summary>שאלת שליפה: בשרשרת \(a\le x\le y\le z\le b\), מה הגבולות אם \(x\) בחוץ, אחריו \(y\), ו-\(z\) בפנים?</summary>
+\[\int_a^b\int_x^b\int_y^b(\ldots)\,dz\,dy\,dx\]
+\(x\) בין הקצוות; \(y\) מהשכן הקבוע \(x\) ועד \(b\); \(z\) מהשכן הקבוע \(y\) ועד \(b\).</details>
+<details><summary>שאלת שליפה: למה הגבולות החיצוניים חייבים להיות מספרים?</summary>
+כי אחרי האינטגרל החיצוני לא נשאר אף משתנה, והתוצאה צריכה להיות מספר. אם נשאר משתנה בתשובה, אחד הגבולות נכתב לא נכון.</details>
+
+<h2 id="tool">3. ארגז הכלים החדש: החלפת משתנים ויעקוביאן <span class="ex ex3">חשיבות גבוהה</span></h2>
+<p>התרגול משתמש במשפט הזה בתרגילים 1, 2, 3, 5 ו-6 בלי לנסח אותו מחדש, ולכן ריכזתי אותו כאן מההרצאות.</p>
+<h3>3.1 מה המטרה</h3>
+<div class="box intu"><b>הרעיון</b> תחום עגול או משופע נותן גבולות מכוערים ב-\(x,y\). מחפשים משתנים חדשים שבהם אותו תחום הוא מלבן. בדרך כלל זה מפשט את הגבולות, ולפעמים גם את הפונקציה.</div>
+<h3>3.2 היעקוביאן: גורם תיקון לשטח</h3>
+<p>החלפת משתנים מותחת ומכווצת שטחים. היעקוביאן אומר פי כמה גדל שטח קטן סביב כל נקודה.</p>
+<div class="box def"><b>הגדרה</b> עבור \(g(u,v)=(x,y)\):
+\[\det Dg=\begin{vmatrix}x_u&x_v\\y_u&y_v\end{vmatrix}=x_uy_v-x_vy_u\]
+סימון מקובל נוסף, שמופיע גם בתרגול:
+\[\det Dg=\frac{\partial(x,y)}{\partial(u,v)}\]</div>
+<div class="box def"><b>משפט החלפת משתנים</b> תהי \(g:E\to D\) העתקה מהמשתנים החדשים לישנים. אז
+\[\int_D f(x,y)\,dA=\int_E f(g(u,v))\,|\det Dg(u,v)|\,dA\]
+ובמקרה \(f\equiv1\):
+\[\operatorname{Area}(D)=\int_E|\det Dg|\,dA\]
+אותו ניסוח בדיוק תקף ב-\(\mathbb R^3\), עם נפח.</div>
+<div class="cond"><b class="ct">תנאים לשימוש:</b> \(E,D\) סגורות וחסומות. \(f\) רציפה. \(g\) על, חד-חד-ערכית וגזירה ברציפות, ו-\(\det Dg\ne0\). מותר שהתנאים ייכשלו על השפה של \(E\), כי היא בעלת שטח (או נפח) אפס.</div>
+<div class="box intu"><b>השוואה לחדו"א 2</b> זו בדיוק הצבה. ב-\(x=g(t)\) כתבנו
+\[dx=g'(t)\,dt\]
+עכשיו \(|\det Dg|\) ממלא את התפקיד של \(g'(t)\). הערך המוחלט נמצא שם כי שטח לא יכול להיות שלילי.</div>
+
+<h3>3.3 קואורדינטות פולריות: למה הגורם הוא \(r\)</h3>
+\[x=r\cos\varphi,\qquad y=r\sin\varphi\]
+<p>\(r\) הוא המרחק מהראשית, ו-\(\varphi\) הזווית מהכיוון החיובי של ציר \(x\). בהרצאה הזווית סומנה \(\theta\), כאן \(\varphi\) כמו בתרגול. החישוב:</p>
+\[\det Dg=\begin{vmatrix}\cos\varphi&-r\sin\varphi\\ \sin\varphi&r\cos\varphi\end{vmatrix}\]
+\[=r\cos^2\varphi+r\sin^2\varphi=r\]
+<figure class="wide"><img src="fig1.png"><figcaption>איור 1 (שלי). משמאל שני תאים שווים במישור המשתנים החדשים. מימין אותם תאים במישור המקורי: התא הרחוק מהראשית גדול יותר, כי אורך הקשת שלו הוא \(r\,\Delta\varphi\). מכאן הגורם \(r\).</figcaption></figure>
+<div class="rem"><b>שתי זהויות שיחזרו שוב ושוב:</b>
+\[x^2+y^2=r^2\]
+\[dx\,dy=r\,dr\,d\varphi\]</div>
+
+<h3>3.4 מאיזה כיוון מחשבים את היעקוביאן</h3>
+<p>המשפט דורש את \(g\) מהחדשים לישנים. לפעמים קל יותר לגזור את ההעתקה ההפוכה, \(F\), מהישנים לחדשים. זה מותר, כי:</p>
+\[\det Dg=\frac{1}{\det DF}\]
+<div class="box mine"><b>למה?</b> \(F\) ו-\(g\) הפוכות, ולכן \(F\circ g\) היא הזהות. לפי כלל השרשרת מכפלת מטריצות הנגזרות היא מטריצת היחידה:
+\[DF\cdot Dg=I\]
+הדטרמיננטה של מכפלה היא מכפלת הדטרמיננטות:
+\[\det DF\cdot\det Dg=1\]
+את \(\det DF\) מחשבים בנקודה \((x,y)\) שמתאימה ל-\((u,v)\), ובסוף חייבים לכתוב הכול במשתנים החדשים.</div>
+<div class="box warn"><b>הטעות הכי נפוצה בנושא</b> לחשב \(\det DF\) ולהכניס אותו לאינטגרל במקום \(\frac1{\det DF}\). בדיקה מהירה: אם הגדרת חדשים כפונקציה של ישנים, למשל \(u=x+y\), צריך להפוך.</div>
+
+<h3>3.5 המתכון בחמישה צעדים</h3>
+<div class="box def">
+<ol>
+<li><b>לזהות ולצייר</b> את התחום.</li>
+<li><b>לבחור משתנים</b> שבהם השפה היא "משתנה = מספר".</li>
+<li><b>לתרגם את התחום:</b> להציב בכל אי-שוויון ולקבל גבולות חדשים.</li>
+<li><b>לחשב יעקוביאן</b> בערך מוחלט, ולבדוק שההעתקה חד-חד-ערכית ועל.</li>
+<li><b>להציב הכול</b> (פונקציה, גבולות, יעקוביאן) ולחשב לפי פוביני.</li>
+</ol></div>
+<details><summary>שאלת שליפה: \(u=2x,\ v=3y\). מה \(|\det Dg|\) שנכנס לאינטגרל במשתנים \(u,v\)?</summary>
+\(\det DF=6\), ולכן הגורם הוא \(\frac16\). הגיוני: המתיחה הגדילה את השטח פי 6, וצריך לתקן חזרה.</details>
+
+<!-- ================= EX 1 ================= -->
+<h2 id="e1" class="pb">4. תרגיל 1: אינטגרל משולש על פירמידה <span class="slide">עמ' 1</span> <span class="ex ex2">חשיבות בינונית</span></h2>
+<div class="box def"><b>השאלה</b> \(f:[a,b]\to\mathbb R\) רציפה. נגדיר
+\[U=\{(x,y,z):\ a\le x\le y\le z\le b\}\]
+\[g(x,y,z)=f(x)f(y)f(z)\]
+הוכיחו:
+\[\iiint_U f(x)f(y)f(z)\,dx\,dy\,dz=\frac16\left(\int_a^bf(t)\,dt\right)^3\]</div>
+<table class="gmt">
+<tr><td>מטרה</td><td>להפוך אינטגרל על תחום עם גבולות תלויים לאינטגרל על קובייה, שבה הכול מתפרק למכפלה.</td></tr>
+<tr><td>מחשבה</td><td>החזקה 3 בצד ימין רומזת על הקובייה \([a,b]^3\), והשישית רומזת ש-\(U\) הוא אחד מ-6 חלקים שווים.</td></tr>
+<tr><td>שיטה</td><td>לחלק את הקובייה, להראות שהאינטגרלים על כל החלקים שווים, ולחלק ב-6.</td></tr>
+</table>
+<figure class="wide"><img src="fig2.png"><figcaption>איור 2 (שלי). משמאל המקרה הדו-ממדי: האלכסון מחלק את הריבוע לשני משולשים לפי הסדר בין \(x\) ל-\(y\). מימין: \(U\) היא אחת מ-6 הפירמידות שממלאות את הקובייה.</figcaption></figure>
+
+<h4>שלב 1: מחלקים את הקובייה לפי סדר הקואורדינטות</h4>
+<p>לכל נקודה בקובייה יש סדר כלשהו בין שלוש הקואורדינטות. מספר הסידורים של 3 איברים הוא \(3!=6\), ולכן יש 6 תחומים:</p>
+\[D_1=\{a\le x\le y\le z\le b\}=U\qquad D_2=\{a\le y\le x\le z\le b\}\]
+\[D_3=\{a\le x\le z\le y\le b\}\qquad D_4=\{a\le y\le z\le x\le b\}\]
+\[D_5=\{a\le z\le x\le y\le b\}\qquad D_6=\{a\le z\le y\le x\le b\}\]
+<h4>שלב 2: מותר לחבר את ששת האינטגרלים</h4>
+<p>התחומים נפגשים רק במקום שבו שתי קואורדינטות שוות, למשל על המישור \(x=y\). למישור יש נפח אפס, ולכן אף נפח לא נספר פעמיים.</p>
+\[\iiint_{[a,b]^3}g\,dV=\sum_{i=1}^6\iiint_{D_i}g\,dV\]
+<div class="rem"><b>תזכורת, אדיטיביות:</b> אם \(D=A\cup B\) והחיתוך של \(A\) ו-\(B\) בעל נפח אפס, אז \(\int_D=\int_A+\int_B\).</div>
+
+<h4>שלב 3: כל ששת האינטגרלים שווים</h4>
+<table class="gmt">
+<tr><td>מטרה</td><td>להראות שהאינטגרל על \(D_j\) שווה לאינטגרל על \(D_i\).</td></tr>
+<tr><td>מחשבה</td><td>התחומים נבדלים רק בשמות המשתנים. "החלפת שמות" היא החלפת משתנים, ואפשר להפעיל את המשפט.</td></tr>
+<tr><td>שיטה</td><td>העתקה \(T_{i,j}:D_i\to D_j\) שמחליפה את סדר הקואורדינטות. בודקים יעקוביאן, ובודקים מה קורה ל-\(g\).</td></tr>
+</table>
+<p>הדוגמה מהתרגול, מ-\(D_1\) ל-\(D_5\):</p>
+\[T_{1,5}(x,y,z)=(y,z,x)\]
+<div class="box mine"><b>השלמה: למה התמונה היא \(D_5\)?</b> נסמן את נקודת התמונה
+\[(X,Y,Z)=(y,z,x)\]
+הנקודה המקורית ב-\(D_1\), כלומר \(x\le y\le z\). נחליף כל אות בשם החדש שלה (\(x=Z,\ y=X,\ z=Y\)):
+\[a\le Z\le X\le Y\le b\]
+זה בדיוק התנאי של \(D_5\). בדיקה במספרים: \((1,2,3)\) עוברת ל-\((2,3,1)\), ושם \(z=1\le x=2\le y=3\).</div>
+<p><b>היעקוביאן.</b> השורות הן הנגזרות של \(y\), של \(z\) ושל \(x\):</p>
+\[DT_{1,5}=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}\]
+\[|\det DT_{1,5}|=1\]
+<div class="rem"><b>תזכורת, מטריצת תמורה:</b> בכל שורה ובכל עמודה יש 1 יחיד. הדטרמיננטה שלה היא \(1\) או \(-1\), ולכן הערך המוחלט תמיד 1. משמעות: שינוי סדר הצירים לא משנה נפח.</div>
+<p><b>הפונקציה.</b> סדר הגורמים במכפלה לא משנה:</p>
+\[g(T_{1,5}(x,y,z))=f(y)f(z)f(x)=g(x,y,z)\]
+<p><b>מציבים במשפט:</b></p>
+\[\iiint_{D_j}g\,dV=\iiint_{D_i}g(T_{i,j})\,|\det DT_{i,j}|\,dV\]
+\[=\iiint_{D_i}g\cdot1\,dV=\iiint_{D_i}g\,dV\]
+<div class="box warn"><b>שימי לב: צריך שגם הפונקציה תהיה סימטרית</b> עבור \(g=x\) על \([0,1]^3\) זה לא עובד: כש-\(x\) הקטן ביותר (\(D_1\)) יוצא \(\frac1{24}\), וכש-\(x\) הגדול ביותר (\(D_6\)) יוצא \(\frac18\). תחומים חופפים לא מספיקים.</div>
+
+<h4>שלב 4: האינטגרל על כל הקובייה</h4>
+<table class="gmt">
+<tr><td>מטרה</td><td>לחשב \(\iiint_{[a,b]^3}g\) במדויק.</td></tr>
+<tr><td>מחשבה</td><td>בקובייה כל הגבולות מספרים, והפונקציה היא מכפלה. זה המקרה שבו האינטגרל מתפרק (סעיף 2.1).</td></tr>
+</table>
+\[\iiint_{[a,b]^3}f(x)f(y)f(z)\,dV=\int_a^b\int_a^b\int_a^bf(x)f(y)f(z)\,dx\,dy\,dz\]
+\[=\left(\int_a^bf(x)\,dx\right)\left(\int_a^bf(y)\,dy\right)\left(\int_a^bf(z)\,dz\right)\]
+\[=\left(\int_a^bf(t)\,dt\right)^3\]
+<p class="why">המעבר האחרון: שם משתנה האינטגרציה לא משנה, ולכן שלושת הגורמים הם אותו מספר.</p>
+<h4>שלב 5: מחברים</h4>
+\[\left(\int_a^bf\right)^3=\sum_{i=1}^6\iiint_{D_i}g\,dV=6\iiint_Ug\,dV\]
+\[\boxed{\iiint_Ug\,dV=\frac16\left(\int_a^bf(t)\,dt\right)^3}\]
+<h4>מסקנה: נפח הפירמידה</h4>
+<div class="rem"><b>תזכורת מתרגול 9:</b> נפח הוא אינטגרל של הפונקציה 1. לכן בוחרים \(f\equiv1\).</div>
+\[\int_a^b1\,dt=b-a\]
+\[\boxed{\operatorname{Vol}(U)=\frac{(b-a)^3}{6}}\]
+<p>בממד \(n\) יש \(n!\) סידורים, ולכן הגורם הוא \(\frac1{n!}\).</p>
+
+<div class="box mine"><b>דרך שנייה (שלי): ישירות מתרגול 9</b>
+אפשר גם בלי סימטריה, עם החסמים מסעיף 2.2. נגדיר פונקציה קדומה
+\[F(s)=\int_a^sf(t)\,dt,\qquad F'(s)=f(s),\qquad F(a)=0\]
+האינטגרל לחישוב:
+\[\int_a^bf(z)\int_a^zf(y)\int_a^yf(x)\,dx\,dy\,dz\]
+<b>הפנימי</b> הוא \(F(y)\), לפי ההגדרה.
+<br><b>האמצעי:</b> \(F'F\) היא הנגזרת של \(\frac{F^2}2\).
+\[\int_a^zf(y)F(y)\,dy=\left[\frac{F(y)^2}2\right]_a^z=\frac{F(z)^2}2\]
+<b>החיצוני:</b> \(F'F^2\) היא הנגזרת של \(\frac{F^3}3\).
+\[\int_a^bf(z)\frac{F(z)^2}2\,dz=\left[\frac{F(z)^3}{6}\right]_a^b=\frac{F(b)^3}6\]
+זו אותה תוצאה. שימי לב מאיפה ה-6: \(2\cdot3\), כמו ה-\(n!\) שהצטבר בתרגיל 2 של תרגול 9.</div>
+<details><summary>שאלת שליפה: איפה בהוכחה השתמשנו ברציפות של \(f\)?</summary>
+בפוביני ובמשפט החלפת משתנים, ששניהם דורשים פונקציה רציפה (או לפחות אינטגרבילית).</details>
+<details><summary>שאלת שליפה: כמה שווה \(\iiint xyz\,dV\) על \(0\le x\le y\le z\le1\)?</summary>
+\(f(t)=t\), \(\int_0^1t\,dt=\frac12\), ולכן \(\frac16\cdot\frac18=\frac1{48}\).</details>
+
+<!-- ================= EX 2 ================= -->
+<h2 id="e2" class="pb">5. תרגיל 2: מעבר לקואורדינטות פולריות <span class="slide">עמ' 2</span> <span class="ex ex3">חשיבות גבוהה</span></h2>
+<div class="box def"><b>השאלה</b> חשבו
+\[I=\iint_Dx\,dx\,dy\]
+\[D=\{y\ge1,\ x\le0,\ r\le2\sin\varphi\}\]</div>
+<table class="gmt">
+<tr><td>מטרה</td><td>לכתוב את \(D\) בעזרת \(r\) ו-\(\varphi\), ולחשב אינטגרל חוזר.</td></tr>
+<tr><td>מחשבה</td><td>אחד התנאים כבר נתון בפולריות, והשפה היא מעגל. זה סימן ברור לפולריות.</td></tr>
+<tr><td>שיטה</td><td>לזהות את הצורה, לתרגם כל תנאי, ולבנות תחום פשוט במישור \((\varphi,r)\).</td></tr>
+</table>
+<h4>שלב 1: איזו עקומה היא \(r=2\sin\varphi\)?</h4>
+<p>רוצים להופיע עם \(r^2\) ועם \(r\sin\varphi\), כי אותם יודעים לתרגם. לכן כופלים את שני האגפים ב-\(r\):</p>
+\[r^2=2r\sin\varphi\]
+<p>מציבים \(r^2=x^2+y^2\) ו-\(r\sin\varphi=y\):</p>
+\[x^2+y^2=2y\]
+<p>מעבירים אגף ומשלימים לריבוע:</p>
+\[x^2+y^2-2y+1=1\]
+\[x^2+(y-1)^2=1\]
+<p>זה מעגל שמרכזו \((0,1)\) ורדיוסו 1. התנאי \(r\le2\sin\varphi\) הוא העיגול המלא. יחד עם \(y\ge1\) (חצי עליון) ו-\(x\le0\) (חצי שמאלי) מקבלים את <b>הרבע השמאלי העליון</b>.</p>
+<div class="rem"><b>תזכורת, השלמה לריבוע:</b> מוסיפים לשני האגפים את ריבוע מחצית המקדם.
+\[y^2-2cy+c^2=(y-c)^2\]</div>
+<figure class="wide"><img src="fig3.png"><figcaption>איור 3. משמאל: קרן מהראשית נכנסת ל-\(D\) בישר \(y=1\) ויוצאת במעגל. מימין (שלי): אותו תחום במישור \((\varphi,r)\), תחום פשוט רגיל עם רצפה ותקרה.</figcaption></figure>
+<h4>שלב 2: הגבולות</h4>
+<p><b>השיטה:</b> מדמיינים קרן שיוצאת מהראשית בזווית \(\varphi\), ושואלים איפה היא נכנסת לתחום ואיפה היא יוצאת. אלה הגבולות של \(r\).</p>
+<p><b>כניסה, מהתנאי \(y\ge1\):</b></p>
+\[r\sin\varphi\ge1\]
+\[r\ge\frac1{\sin\varphi}\]
+<p class="why">מותר לחלק ב-\(\sin\varphi\) בלי להפוך סימן, כי \(y\ge1\) ולכן \(\sin\varphi>0\).</p>
+<p><b>יציאה:</b></p>
+\[r\le2\sin\varphi\]
+<p><b>הזווית, תנאי ראשון:</b> \(x\le0\) אומר \(\cos\varphi\le0\), ויחד עם \(\sin\varphi>0\) אנחנו ברביע השני, כלומר \(\varphi\ge\frac\pi2\).</p>
+<p><b>הזווית, תנאי שני:</b> צריך שהכניסה תהיה לפני היציאה.</p>
+\[\frac1{\sin\varphi}\le2\sin\varphi\]
+\[\sin^2\varphi\ge\frac12\]
+\[\sin\varphi\ge\frac{\sqrt2}2\]
+<p>ברביע השני זה מתקיים עד \(\varphi=\frac{3\pi}4\). שם יש שוויון, וזו נקודת החיתוך \((-1,1)\). סיכום:</p>
+\[\frac\pi2\le\varphi\le\frac{3\pi}4,\qquad\frac1{\sin\varphi}\le r\le2\sin\varphi\]
+<div class="rem"><b>תזכורת מתרגול 9:</b> זה תחום פשוט. \(\varphi\) בחוץ בין מספרים, \(r\) בפנים בין פונקציות של \(\varphi\). את הגבולות החיצוניים מצאנו כמו תמיד, מנקודת החיתוך של הרצפה והתקרה.</div>
+<h4>שלב 3: מציבים, ולא שוכחים את היעקוביאן</h4>
+<p>הפונקציה היא \(x=r\cos\varphi\), ואלמנט השטח הוא \(r\,dr\,d\varphi\):</p>
+\[x\,dx\,dy=r\cos\varphi\cdot r\,dr\,d\varphi=r^2\cos\varphi\,dr\,d\varphi\]
+\[I=\int_{\pi/2}^{3\pi/4}\int_{1/\sin\varphi}^{2\sin\varphi}r^2\cos\varphi\,dr\,d\varphi\]
+<div class="cond"><b class="ct">בדיקת תנאים:</b> \(x\) רציפה. בתחום \(r\ge1\), ולכן היעקוביאן \(r\) לא מתאפס. טווח הזוויות קצר מ-\(2\pi\), ולכן ההעתקה חד-חד-ערכית.</div>
+<h4>שלב 4: האינטגרל הפנימי</h4>
+<p>\(\varphi\) קבועה, ולכן \(\cos\varphi\) יוצא החוצה:</p>
+\[\cos\varphi\left[\frac{r^3}3\right]_{1/\sin\varphi}^{2\sin\varphi}=\frac13\cos\varphi\left(8\sin^3\varphi-\frac1{\sin^3\varphi}\right)\]
+<h4>שלב 5: האינטגרל החיצוני</h4>
+<table class="gmt">
+<tr><td>מחשבה</td><td>הכול תלוי ב-\(\sin\varphi\), ויש גורם \(\cos\varphi\) בחוץ. \(\cos\) היא הנגזרת של \(\sin\), ולכן ההצבה \(s=\sin\varphi\) מבקשת שיעשו אותה.</td></tr>
+<tr><td>שיטה</td><td>להחליף גם את הגבולות, וכך לא צריך לחזור ל-\(\varphi\).</td></tr>
+</table>
+\[s=\sin\varphi,\qquad ds=\cos\varphi\,d\varphi\]
+\[\varphi=\frac\pi2\Rightarrow s=1,\qquad\varphi=\frac{3\pi}4\Rightarrow s=\frac{\sqrt2}2\]
+\[I=\frac13\int_1^{\sqrt2/2}\left(8s^3-s^{-3}\right)ds\]
+<p>פונקציה קדומה:</p>
+\[\int\left(8s^3-s^{-3}\right)ds=2s^4+\frac1{2s^2}\]
+<p>בגבול העליון, \(s^2=\frac12\) ו-\(s^4=\frac14\):</p>
+\[2\cdot\frac14+\frac1{2\cdot\frac12}=\frac12+1=\frac32\]
+<p>בגבול התחתון, \(s=1\):</p>
+\[2+\frac12=\frac52\]
+\[I=\frac13\left(\frac32-\frac52\right)=\boxed{-\frac13}\]
+<div class="box warn"><b>טעויות נפוצות</b><ul>
+<li>לשכוח את ה-\(r\) של היעקוביאן ולקבל \(r\cos\varphi\) במקום \(r^2\cos\varphi\).</li>
+<li>לכתוב \(0\le r\). קרן מהראשית עוברת קודם מחוץ ל-\(D\), עד שהיא חוצה את \(y=1\).</li>
+<li>לסדר את הגבולות של \(s\) "מהקטן לגדול". אחרי הצבה הגבולות נשארים לפי הסדר של \(\varphi\), כאן מ-1 ל-\(\frac{\sqrt2}2\).</li></ul></div>
+<div class="box mine"><b>בדיקת שפיות ודרך קצרה יותר (שלי)</b> הסימן הגיוני: \(x\le0\) בכל התחום. אפשר לוודא בפולריות סביב מרכז העיגול, כמו בתרגיל 3:
+\[x=r\cos\varphi,\qquad y=1+r\sin\varphi\]
+הרבע הופך למלבן \(0\le r\le1,\ \frac\pi2\le\varphi\le\pi\), והאינטגרל מתפרק:
+\[I=\int_0^1r^2dr\cdot\int_{\pi/2}^{\pi}\cos\varphi\,d\varphi=\frac13\cdot(0-1)=-\frac13\]
+אותה תשובה בשורה אחת. זה המניע לתרגיל הבא.</div>
+<details><summary>נסי לבד: אותו אינטגרל בקואורדינטות רגילות, עם \(y\) בחוץ</summary>
+\[I=\int_1^2\int_{-\sqrt{1-(y-1)^2}}^0x\,dx\,dy=-\frac12\int_1^2\left(1-(y-1)^2\right)dy\]
+\[=-\frac12\left(1-\frac13\right)=-\frac13\]</details>
+<details><summary>שאלת שליפה: איך מתרגמים את הישר \(x=3\) לפולריות?</summary>
+\(r\cos\varphi=3\), ולכן \(r=\frac3{\cos\varphi}\).</details>
+
+<!-- ================= EX 3 ================= -->
+<h2 id="e3" class="pb">6. תרגיל 3: קואורדינטות פולריות מוזזות <span class="slide">עמ' 3</span> <span class="ex ex3">חשיבות גבוהה</span></h2>
+<div class="box def"><b>השאלה</b> חשבו
+\[I=\iint_D(x+4y)\,dx\,dy\]
+\[D=\{x^2-6x+y^2-4y\le12,\quad y\ge x-1,\quad y\ge2\}\]</div>
+<table class="gmt">
+<tr><td>מטרה</td><td>למצוא קואורדינטות שבהן \(D\) הוא מלבן.</td></tr>
+<tr><td>מחשבה</td><td>\(x^2\) ו-\(y^2\) עם אותו מקדם: עיגול. צריך לגלות איפה המרכז, ואם הישרים עוברים דרכו.</td></tr>
+<tr><td>שיטה</td><td>השלמה לריבוע, ואז פולריות סביב המרכז שנמצא.</td></tr>
+</table>
+<h4>שלב 1: השלמה לריבוע</h4>
+\[x^2-6x=(x-3)^2-9\]
+\[y^2-4y=(y-2)^2-4\]
+<p>מציבים ומעבירים את הקבועים ימינה:</p>
+\[(x-3)^2+(y-2)^2\le12+9+4\]
+\[(x-3)^2+(y-2)^2\le25\]
+<p>עיגול שמרכזו \((3,2)\) ורדיוסו 5. <b>בודקים את הישרים במרכז:</b> עבור \(y=x-1\) מקבלים \(2=3-1\), נכון. עבור \(y=2\) ברור. שניהם עוברים דרך המרכז.</p>
+<div class="box intu"><b>למה זה כל כך חשוב?</b> ישר דרך המרכז הוא, מנקודת המבט של המרכז, זווית קבועה. לכן הישרים ייתנו גבולות מספריים ל-\(\varphi\), והמעגל ייתן גבול מספרי ל-\(r\). בתרגיל 2 הראשית לא הייתה במרכז, ולכן קיבלנו גבולות תלויים.</div>
+<h4>שלב 2: הקואורדינטות והיעקוביאן</h4>
+\[x=3+r\cos\varphi,\qquad y=2+r\sin\varphi\]
+<div class="box mine"><b>השלמה: למה היעקוביאן עדיין \(r\)?</b> הקבועים 3 ו-2 נעלמים בגזירה, ולכן המטריצה זהה לזו של פולריות רגילות:
+\[\begin{vmatrix}\cos\varphi&-r\sin\varphi\\ \sin\varphi&r\cos\varphi\end{vmatrix}=r\]
+גיאומטרית: הזזה לא משנה שטחים.</div>
+<figure class="wide"><img src="fig4.png"><figcaption>איור 4. משמאל: \(D\) הוא גזרה שכל קרניה יוצאות מהמרכז. מימין (שלי): במשתנים החדשים זה מלבן.</figcaption></figure>
+<h4>שלב 3: הגבולות</h4>
+<p><b>העיגול:</b> \((x-3)^2+(y-2)^2=r^2\le25\), ולכן</p>
+\[0\le r\le5\]
+<p><b>התנאי \(y\ge2\):</b></p>
+\[2+r\sin\varphi\ge2\ \Rightarrow\ \sin\varphi\ge0\ \Rightarrow\ 0\le\varphi\le\pi\]
+<p><b>התנאי \(y\ge x-1\):</b></p>
+\[2+r\sin\varphi\ge3+r\cos\varphi-1\]
+\[\sin\varphi\ge\cos\varphi\]
+<p>בתחום \([0,\pi]\) יש שוויון רק ב-\(\varphi=\frac\pi4\). איזה צד? בודקים זווית אחת: ב-\(\frac\pi2\) מקבלים \(1\ge0\), נכון. ב-\(0\) מקבלים \(0\ge1\), לא נכון. לכן:</p>
+\[\frac\pi4\le\varphi\le\pi\]
+<h4>שלב 4: הפונקציה במשתנים החדשים</h4>
+\[x+4y=(3+r\cos\varphi)+4(2+r\sin\varphi)\]
+\[=11+r\cos\varphi+4r\sin\varphi\]
+<h4>שלב 5: החישוב</h4>
+\[I=\int_{\pi/4}^{\pi}\int_0^5\left(11+r\cos\varphi+4r\sin\varphi\right)r\,dr\,d\varphi\]
+<p>מפצלים לשלושה (לינאריות). כל אחד הוא מכפלה על מלבן, ולכן מתפרק.</p>
+<p><b>חלק ראשון:</b></p>
+\[11\int_0^5r\,dr\cdot\int_{\pi/4}^\pi d\varphi=11\cdot\frac{25}2\cdot\frac{3\pi}4=\frac{825\pi}8\]
+<p><b>חלק שני:</b></p>
+\[\int_0^5r^2\,dr\cdot\int_{\pi/4}^\pi\cos\varphi\,d\varphi=\frac{125}3\left(\sin\pi-\sin\frac\pi4\right)=-\frac{125}3\cdot\frac{\sqrt2}2\]
+<p><b>חלק שלישי:</b></p>
+\[4\int_0^5r^2\,dr\cdot\int_{\pi/4}^\pi\sin\varphi\,d\varphi=\frac{125}3\cdot4\left(-\cos\pi+\cos\frac\pi4\right)\]
+\[=\frac{125}3\left(4+2\sqrt2\right)\]
+<p>מחברים את השני והשלישי:</p>
+\[4+2\sqrt2-\frac{\sqrt2}2=4+\frac{3\sqrt2}2\]
+\[\boxed{I=\frac{825\pi}8+\frac{125}3\left(4+\frac{3\sqrt2}2\right)}\approx579.03\]
+<div class="rem"><b>בדיקה מהירה:</b> \(\frac{825\pi}8\) הוא 11 כפול שטח הגזרה, ו-11 הוא ערך הפונקציה \(x+4y\) במרכז. שאר הביטוי חיובי, וזה הגיוני: רוב הגזרה נמצא מעל המרכז, ושם \(4y\) גדול יותר.</div>
+<div class="box warn"><b>טעויות נפוצות</b><ul>
+<li>להשלים לריבוע ולשכוח להוסיף 9 ו-4 לצד ימין.</li>
+<li>להזיז את התחום אבל להשאיר בפונקציה \(x=r\cos\varphi\). גם שם צריך \(3+r\cos\varphi\).</li>
+<li>סימן: \(\int\sin\varphi\,d\varphi=-\cos\varphi\), ו-\(-\cos\pi=+1\).</li></ul></div>
+<details><summary>שאלת שליפה: מה היה קורה אם הישר היה \(y\ge3\) במקום \(y\ge2\)?</summary>
+הישר לא עובר דרך המרכז, ולכן הוא נותן \(r\ge\frac1{\sin\varphi}\): גבול תלוי, כמו בתרגיל 2.</details>
+
+<!-- ================= EX 4 ================= -->
+<h2 id="e4" class="pb">7. תרגיל 4: חישוב מסה של גוף <span class="slide">עמ' 4</span> <span class="ex ex3">חשיבות גבוהה</span></h2>
+<div class="box def"><b>השאלה</b> נתון הגוף
+\[G=\{|x|\le z,\quad0\le z\le1,\quad z\le y,\quad x^2+y^2+z^2\le4\}\]
+וצפיפות המסה היא \(f(x,y,z)=y\). חשבו את המסה.</div>
+<div class="box intu"><b>מה זו מסה כאן?</b> צפיפות היא מסה ליחידת נפח. קובייה קטנה שנפחה \(dV\) שוקלת \(y\,dV\), והאינטגרל מחבר את כולן:
+\[m=\iiint_Gy\,dV\]
+אם הצפיפות הייתה 1, היינו מקבלים נפח, כמו בתרגיל 1ה של תרגול 9.</div>
+<h4>שלב 1: על איזה מישור מטילים?</h4>
+<table class="gmt">
+<tr><td>מטרה</td><td>לבחור מי המשתנה הפנימי, כך שיהיו לו רצפה אחת ותקרה אחת.</td></tr>
+<tr><td>מחשבה</td><td>עוברים על התנאים: \(|x|\le z\) ו-\(0\le z\le1\) לא מכילים את \(y\). רק שני התנאים האחרים מכילים אותו, אחד מלמטה ואחד מלמעלה. לכן \(y\) בפנים, והצל על מישור \(xz\).</td></tr>
+<tr><td>שיטה</td><td>התנאים בלי \(y\) נותנים את הצל. התנאים עם \(y\) נותנים רצפה ותקרה.</td></tr>
+</table>
+<div class="rem"><b>תזכורת:</b> \(|x|\le z\) שקול ל-\(-z\le x\le z\).</div>
+\[D=\{(x,z):\ 0\le z\le1,\ -z\le x\le z\}\]
+<figure class="wide"><img src="fig5.png"><figcaption>איור 5. משמאל: הצל, משולש פשוט בכיוון \(x\). מימין: הגוף, כשהציר \(y\) כלפי מעלה. הקווים הסגולים הם המסלול של \(y\) מעל נקודות בצל.</figcaption></figure>
+<div class="box mine"><b>למה לא להטיל על מישור \(xy\)? (שלי)</b> אז \(z\) בפנים, והתנאים עליו הם \(z\ge|x|\) מלמטה, אבל מלמעלה שלושה בבת אחת: \(z\le1\), \(z\le y\) וגם הכדור. התקרה הייתה המינימום של שלוש פונקציות, והיינו צריכים לפצל את התחום.</div>
+<h4>שלב 2: רצפה ותקרה</h4>
+<p>רצפה: \(y\ge z\). תקרה: מבודדים את \(y\) ממשוואת הכדור.</p>
+\[y^2\le4-x^2-z^2\]
+\[z\le y\le\sqrt{4-x^2-z^2}\]
+<p class="why">לוקחים רק את השורש החיובי, כי \(y\ge z\ge0\).</p>
+<p><b>בודקים שהרצפה מתחת לתקרה</b> בכל נקודה בצל. מעלים בריבוע (שני הצדדים אי-שליליים):</p>
+\[z\le\sqrt{4-x^2-z^2}\iff x^2+2z^2\le4\]
+<p>בצל \(x^2\le z^2\le1\), ולכן:</p>
+\[x^2+2z^2\le1+2=3\lt4\]
+<div class="rem"><b>למה הבדיקה הכרחית?</b> אם התנאי היה נכשל בחלק מהמשולש, הגוף לא היה קיים מעל החלק הזה והצל היה קטן יותר. כאן כל המשולש הוא באמת הצל.</div>
+<h4>שלב 3: כותבים את האינטגרל</h4>
+\[m=\int_0^1\int_{-z}^{z}\int_z^{\sqrt{4-x^2-z^2}}y\,dy\,dx\,dz\]
+<p class="why">בדיקת הגבולות מתרגול 9: \(z\) בין מספרים, \(x\) תלוי רק ב-\(z\), ו-\(y\) תלוי ב-\(x\) וב-\(z\). תקין.</p>
+<h4>שלב 4: הפנימי, לפי \(y\)</h4>
+\[\int_z^{\sqrt{4-x^2-z^2}}y\,dy=\left[\frac{y^2}2\right]_z^{\sqrt{4-x^2-z^2}}\]
+\[=\frac12\left((4-x^2-z^2)-z^2\right)=\frac12\left(4-x^2-2z^2\right)\]
+<div class="box intu"><b>למה זה יצא נוח?</b> הצפיפות \(y\) הפכה ל-\(y^2\), והשורש נעלם. עם צפיפות 1 היה נשאר שורש, והיה כדאי לשקול קואורדינטות אחרות.</div>
+<h4>שלב 5: האמצעי, לפי \(x\)</h4>
+<p>\(z\) קבוע:</p>
+\[\frac12\int_{-z}^z(4-2z^2-x^2)\,dx=\frac12\left[(4-2z^2)x-\frac{x^3}3\right]_{-z}^{z}\]
+\[=\frac12\left(2z(4-2z^2)-\frac{2z^3}3\right)\]
+\[=4z-2z^3-\frac{z^3}3=4z-\frac73z^3\]
+<div class="rem"><b>תזכורת מתרגול 9:</b> הפונקציה זוגית ב-\(x\) והקטע סימטרי, ולכן אפשר גם לחשב פעמיים את האינטגרל מ-0 עד \(z\).</div>
+<h4>שלב 6: החיצוני, לפי \(z\)</h4>
+\[m=\int_0^1\left(4z-\frac73z^3\right)dz=\left[2z^2-\frac7{12}z^4\right]_0^1\]
+\[m=2-\frac7{12}=\boxed{\frac{17}{12}}\]
+<div class="box key"><b>הכלל החשוב מהתרגול</b> <span class="slide">עמ' 4</span> באינטגרל משולש בוחרים קודם מישור הטלה פשוט, ורק אחר כך מזהים את שני המשטחים שתוחמים את המשתנה הפנימי.</div>
+<details><summary>שאלת שליפה: איך מזהים במהירות מי יהיה המשתנה הפנימי?</summary>
+מחפשים משתנה שמופיע בדיוק בשני תנאים, אחד שחוסם אותו מלמטה ואחד מלמעלה. שאר התנאים, שאינם מכילים אותו, הם הצל.</details>
+
+<!-- ================= EX 5 ================= -->
+<h2 id="e5" class="pb">8. תרגיל 5: החלפת משתנים במרחב <span class="slide">עמ' 5</span> <span class="ex ex3">חשיבות גבוהה</span></h2>
+<div class="box def"><b>השאלה</b> \(D\) הוא התחום שנמצא בין המישורים
+\[z=x+y,\qquad z=2(x+y)\]
+\[x=z,\qquad x=z+1\]
+\[y+z=1,\qquad y+z=2\]
+כאשר \(z>0\). חשבו את נפחו.</div>
+<p>במבחן 2022 מועד ב' הופיעה שאלה מאותו סוג: למצוא החלפת משתנים שהופכת תחום נתון למלבן, ואז לחשב. ב-2024 מועד א' הופיע אינטגרל על מקבילית.</p>
+<h4>שלב 1: ממציאים את המשתנים</h4>
+<table class="gmt">
+<tr><td>מטרה</td><td>להפוך את \(D\) לתיבה.</td></tr>
+<tr><td>מחשבה</td><td>יש שלושה זוגות של משטחים. אם נכתוב כל זוג כ"אותו ביטוי שווה למספר אחד או למספר אחר", הביטוי הזה הוא המשתנה החדש.</td></tr>
+<tr><td>שיטה</td><td>בכל זוג להעביר אגפים עד שבצד אחד נשאר מספר.</td></tr>
+</table>
+<table>
+<tr><th>הזוג</th><th>אחרי העברת אגפים</th><th>המשתנה החדש</th><th>הגבולות</th></tr>
+<tr><td>\(z=x+y,\ z=2(x+y)\)</td><td>\(\frac z{x+y}=1\) או \(2\)</td><td>\(u=\frac z{x+y}\)</td><td>\(1\le u\le2\)</td></tr>
+<tr><td>\(x=z,\ x=z+1\)</td><td>\(x-z=0\) או \(1\)</td><td>\(v=x-z\)</td><td>\(0\le v\le1\)</td></tr>
+<tr><td>\(y+z=1,\ y+z=2\)</td><td>\(y+z=1\) או \(2\)</td><td>\(w=y+z\)</td><td>\(1\le w\le2\)</td></tr>
+</table>
+\[F(x,y,z)=(u,v,w)=\left(\frac z{x+y},\ x-z,\ y+z\right)\]
+\[B=\{1\le u\le2,\ 0\le v\le1,\ 1\le w\le2\}\]
+<figure class="wide"><img src="fig6.png"><figcaption>איור 6 (שלי). משמאל התיבה \(B\). מימין \(D\), גוף דק ומשופע שקשה לתאר ישירות ב-\(x,y,z\). \(F\) לוקחת מימין לשמאל, ו-\(G\) משמאל לימין.</figcaption></figure>
+<div class="box mine"><b>השלמה: מותר לחלק ב-\(x+y\)?</b> נחבר את שני המשתנים האחרים:
+\[v+w=(x-z)+(y+z)=x+y\]
+ב-\(D\) מתקיים \(v\ge0\) ו-\(w\ge1\), ולכן
+\[x+y=v+w\ge1>0\]
+המכנה חיובי, והחלוקה בו גם שומרת על כיוון אי-השוויונות: \(x+y\le z\le2(x+y)\) הופך ל-\(1\le u\le2\).</div>
+<h4>שלב 2: ההעתקה ההפוכה</h4>
+<table class="gmt">
+<tr><td>מטרה</td><td>להביע את \(x,y,z\) בעזרת \(u,v,w\). המשפט דורש העתקה מהחדשים לישנים, וגם צריך להראות שההעתקה חד-חד-ערכית ועל.</td></tr>
+<tr><td>מחשבה</td><td>כבר גילינו את הצירוף המוצלח \(v+w=x+y\), כי \(z\) מצטמצם. הוא בדיוק המכנה של \(u\).</td></tr>
+</table>
+<p>מתוך \(u=\frac z{x+y}\):</p>
+\[z=u(x+y)=u(v+w)\]
+<p>מתוך \(v=x-z\):</p>
+\[x=v+z=v+u(v+w)\]
+<p>מתוך \(w=y+z\):</p>
+\[y=w-z=w-u(v+w)\]
+\[G(u,v,w)=\bigl(v+u(v+w),\ w-u(v+w),\ u(v+w)\bigr)\]
+<div class="box mine"><b>השלמה: הבדיקה ש-\(F\) ו-\(G\) הפוכות זו לזו</b>
+<b>בכיוון \(F\circ G\).</b> מציבים את \(G\) ב-\(F\). קודם הסכום:
+\[x+y=v+u(v+w)+w-u(v+w)=v+w\]
+ואז שלושת הרכיבים:
+\[\frac z{x+y}=\frac{u(v+w)}{v+w}=u\]
+\[x-z=v,\qquad y+z=w\]
+לכן \(F\circ G=\mathrm{Id}_B\). זה גם מראה ש-\(G(B)\subseteq D\): לנקודה \(G(u,v,w)\) יש בדיוק הערכים \(u,v,w\), שנמצאים בגבולות הנכונים.
+<br><b>בכיוון \(G\circ F\).</b> הרכיב השלישי הוא \(u(v+w)=\frac z{x+y}(x+y)=z\). הראשון הוא \(v+z=x\), והשני \(w-z=y\). לכן \(G\circ F=\mathrm{Id}_D\).</div>
+<div class="rem"><b>תזכורת, מה כל כיוון נותן:</b>
+\(G\circ F=\mathrm{Id}_D\) נותן ש-\(F\) <b>חד-חד-ערכית</b>: אם \(F(p)=F(q)\), מפעילים \(G\) ומקבלים \(p=q\).
+<br>\(F\circ G=\mathrm{Id}_B\) יחד עם \(G(B)\subseteq D\) נותן ש-\(F\) <b>על</b>: לכל \(b\in B\) הנקודה \(G(b)\) היא מקור שלו.</div>
+<p>זו ההערה בסוף עמ' 5: הרכבה בכיוון אחד לא מספיקה, צריך לבדוק את שני הכיוונים.</p>
+<h4>שלב 3: היעקוביאן</h4>
+<table class="gmt">
+<tr><td>מחשבה</td><td>צריך את \(\det DG\), אבל ב-\(F\) יש שתי שורות של מספרים פשוטים. לכן גוזרים את \(F\) והופכים (סעיף 3.4).</td></tr>
+</table>
+<p>נגזרות הרכיב הראשון, \(\frac z{x+y}\): לפי \(x\) ולפי \(y\) מקבלים \(-\frac z{(x+y)^2}\), ולפי \(z\) מקבלים \(\frac1{x+y}\).</p>
+\[\det DF=\begin{vmatrix}-\frac z{(x+y)^2}&-\frac z{(x+y)^2}&\frac1{x+y}\\1&0&-1\\0&1&1\end{vmatrix}\]
+<div class="box mine"><b>השלמה: פיתוח לפי השורה הראשונה</b> שלושת המינורים:
+\[M_1=\begin{vmatrix}0&-1\\1&1\end{vmatrix}=1,\quad M_2=\begin{vmatrix}1&-1\\0&1\end{vmatrix}=1,\quad M_3=\begin{vmatrix}1&0\\0&1\end{vmatrix}=1\]
+עם הסימנים \(+,-,+\):
+\[\det DF=-\frac z{(x+y)^2}\cdot1+\frac z{(x+y)^2}\cdot1+\frac1{x+y}\cdot1=\frac1{x+y}\]</div>
+<p>עוברים למשתנים החדשים והופכים:</p>
+\[\det DF=\frac1{v+w}\]
+\[\det DG=v+w>0\]
+<p class="why">הביטוי חיובי, ולכן הערך המוחלט לא משנה דבר.</p>
+<h4>שלב 4: הנפח</h4>
+\[\operatorname{Vol}(D)=\iiint_D1\,dV=\iiint_B(v+w)\,du\,dv\,dw\]
+\[=\int_1^2\int_0^1\int_1^2(v+w)\,dw\,dv\,du\]
+<p><b>לפי \(w\):</b></p>
+\[\left[vw+\frac{w^2}2\right]_1^2=(2v+2)-\left(v+\frac12\right)=v+\frac32\]
+<p><b>לפי \(v\):</b></p>
+\[\left[\frac{v^2}2+\frac32v\right]_0^1=\frac12+\frac32=2\]
+<p><b>לפי \(u\):</b> הפונקציה לא תלויה ב-\(u\), ולכן כופלים באורך הקטע, 1.</p>
+\[\boxed{\operatorname{Vol}(D)=2}\]
+<div class="box intu"><b>מה הרווחנו?</b> לתיבה \(B\) יש נפח 1, ול-\(D\) נפח 2. היעקוביאן \(v+w\) נע בין 1 ל-3, והממוצע שלו על \(B\) הוא 2: בממוצע, \(G\) מגדילה נפחים פי 2.</div>
+<div class="box warn"><b>טעויות נפוצות</b><ul>
+<li>להציב \(\frac1{v+w}\) במקום \(v+w\).</li>
+<li>להשאיר \(x+y\) בתוך אינטגרל לפי \(u,v,w\). כל דבר חייב לעבור למשתנים החדשים.</li>
+<li>לבחור משתנים בלי לבדוק שהמכנה לא מתאפס.</li></ul></div>
+<details><summary>נסי לבד: חשבי את \(\det DG\) ישירות, בלי להפוך</summary>
+\[DG=\begin{pmatrix}v+w&1+u&u\\-(v+w)&-u&1-u\\v+w&u&u\end{pmatrix}\]
+מחסירים את השורה השלישית מהראשונה, ומוסיפים אותה לשנייה (הדטרמיננטה לא משתנה):
+\[\begin{vmatrix}0&1&0\\0&0&1\\v+w&u&u\end{vmatrix}=v+w\]</details>
+
+<!-- ================= EX 6 ================= -->
+<h2 id="e6" class="pb">9. תרגיל 6: שטח אליפסה ותבנית ריבועית <span class="slide">עמ' 6–8</span> <span class="ex ex2">חשיבות בינונית</span></h2>
+<div class="box def"><b>השאלה</b> חשבו את השטח הכלוא בתוך האליפסה
+\[x^2+y^2-xy=1\]</div>
+<table class="gmt">
+<tr><td>מטרה</td><td>להגיע מאליפסה נטויה לעיגול היחידה, כי שם פולריות נותנות מלבן.</td></tr>
+<tr><td>מחשבה</td><td>שני דברים מפריעים. האיבר \(xy\) אומר שהאליפסה מסובבת. מקדמים שונים אומרים שהיא מתוחה. מטפלים באחד בכל פעם.</td></tr>
+<tr><td>שיטה</td><td>סיבוב (מבטל את \(xy\)), אחריו מתיחה ופולריות בצעד אחד. בכל צעד כופלים ביעקוביאן.</td></tr>
+</table>
+<figure class="wide"><img src="fig7.png"><figcaption>איור 7 (שלי). כל השרשרת: אליפסה נטויה, אליפסה ישרה, עיגול היחידה, מלבן. מתחת לכל שם כתוב גורם השטח של המעבר.</figcaption></figure>
+<h3>9.1 הפתרון <span class="slide">עמ' 6</span></h3>
+<h4>שלב 1: סיבוב לאליפסה קנונית</h4>
+<p>בוחרים את המשתנים (סעיפים 9.2 ו-9.3 מסבירים איך מוצאים אותם):</p>
+\[u=\frac{x+y}{\sqrt2},\qquad v=\frac{y-x}{\sqrt2}\]
+<p>והתרגול נותן את הזהות:</p>
+\[x^2+y^2-xy=\frac12\left(\frac{x+y}{\sqrt2}\right)^2+\frac32\left(\frac{y-x}{\sqrt2}\right)^2\]
+<div class="box mine"><b>השלמה: מאיפה הזהות</b> מבודדים את \(x,y\). חיסור וחיבור של שתי ההגדרות נותנים:
+\[x=\frac{u-v}{\sqrt2},\qquad y=\frac{u+v}{\sqrt2}\]
+סכום הריבועים:
+\[x^2+y^2=\frac{(u-v)^2+(u+v)^2}2=u^2+v^2\]
+המכפלה:
+\[xy=\frac{(u-v)(u+v)}2=\frac{u^2-v^2}2\]
+מחסירים:
+\[x^2+y^2-xy=u^2+v^2-\frac{u^2-v^2}2=\frac12u^2+\frac32v^2\]</div>
+<p>לכן התחום \(S_1\) עובר לתחום \(S_2\):</p>
+\[S_1=\{x^2+y^2-xy\le1\}\]
+\[S_2=\left\{\frac{u^2}2+\frac{v^2}{2/3}\le1\right\}\]
+<div class="rem"><b>תזכורת, אליפסה קנונית:</b> \(\frac{u^2}{\alpha^2}+\frac{v^2}{\beta^2}=1\) היא אליפסה עם חצאי צירים \(\alpha,\beta\). כאן
+\[\alpha=\sqrt2,\qquad\beta=\sqrt{\frac23}\]
+המעבר מ-\(\frac32v^2\) ל-\(\frac{v^2}{2/3}\) הוא פשוט חלוקה בהופכי.</div>
+<p><b>היעקוביאן של הסיבוב:</b></p>
+\[\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\begin{vmatrix}\frac1{\sqrt2}&-\frac1{\sqrt2}\\ \frac1{\sqrt2}&\frac1{\sqrt2}\end{vmatrix}=\frac12+\frac12=1\]
+<p>סיבוב לא משנה שטח, ולכן:</p>
+\[S=\iint_{S_1}dx\,dy=\iint_{S_2}du\,dv\]
+<h4>שלב 2: קואורדינטות פולריות מוכללות</h4>
+<table class="gmt">
+<tr><td>מחשבה</td><td>פולריות רגילות על אליפסה ייתנו גבול של \(r\) שתלוי ב-\(\varphi\). אם נכפיל כל קואורדינטה בחצי הציר שלה, המשוואה תהפוך ל-\(r^2\le1\).</td></tr>
+</table>
+\[u=\sqrt2\,r\cos\varphi,\qquad v=\sqrt{\frac23}\,r\sin\varphi\]
+<p>בדיקה, מציבים במשוואת האליפסה:</p>
+\[\frac{u^2}2+\frac{v^2}{2/3}=r^2\cos^2\varphi+r^2\sin^2\varphi=r^2\]
+<p>התנאי \(\le1\) הופך ל:</p>
+\[0\le r\le1,\qquad0\le\varphi\le2\pi\]
+<p><b>היעקוביאן:</b></p>
+\[\left|\frac{\partial(u,v)}{\partial(r,\varphi)}\right|=\begin{vmatrix}\sqrt2\cos\varphi&-\sqrt2\,r\sin\varphi\\ \sqrt{\frac23}\sin\varphi&\sqrt{\frac23}\,r\cos\varphi\end{vmatrix}\]
+\[=\sqrt2\cdot\sqrt{\frac23}\;r\left(\cos^2\varphi+\sin^2\varphi\right)=\frac2{\sqrt3}\,r\]
+<p class="why">\(\sqrt2\cdot\sqrt{\frac23}=\sqrt{\frac43}=\frac2{\sqrt3}\).</p>
+<div class="rem"><b>הכלל הכללי:</b> עבור \(u=\alpha r\cos\varphi,\ v=\beta r\sin\varphi\) היעקוביאן הוא \(\alpha\beta r\). עם \(\alpha=\beta=1\) חוזרים ל-\(r\) הרגיל.</div>
+<h4>שלב 3: החישוב</h4>
+\[S=\int_0^{2\pi}\int_0^1\frac2{\sqrt3}\,r\,dr\,d\varphi=\frac2{\sqrt3}\cdot2\pi\cdot\left[\frac{r^2}2\right]_0^1\]
+\[\boxed{S=\frac{2\pi}{\sqrt3}}\]
+<div class="box mine"><b>בדיקה (שלי)</b> שטח אליפסה עם חצאי צירים \(\alpha,\beta\) הוא \(\pi\alpha\beta\):
+\[\pi\cdot\sqrt2\cdot\sqrt{\frac23}=\frac{2\pi}{\sqrt3}\approx3.63\]
+קצת יותר מעיגול היחידה, כמו שרואים באיור.</div>
+<div class="cond"><b class="ct">בדיקת תנאים:</b> ההעתקה הפולרית נכשלת ב-\(r=0\) (יעקוביאן אפס) וב-\(\varphi=0,2\pi\) (אותה נקודה פעמיים). שני המקומות הם על שפת המלבן, ולכן המשפט חל.</div>
+
+<h3>9.2 ההסבר הכללי: תבנית ריבועית <span class="slide">עמ' 7</span></h3>
+<table class="gmt">
+<tr><td>מטרה</td><td>שיטה שמוצאת את הסיבוב הנכון לכל אליפסה, בלי לנחש.</td></tr>
+<tr><td>מחשבה</td><td>האיבר \(xy\) הוא האיבר שמחוץ לאלכסון של מטריצה. להעלים אותו פירושו ללכסן.</td></tr>
+</table>
+<p><b>צעד 1: כותבים כמטריצה סימטרית.</b> שימי לב שהמקדם של \(xy\) מתחלק לשניים:</p>
+\[Q(x,y)=ax^2+2bxy+cy^2=\mathbf z^TA\mathbf z\]
+\[\mathbf z=\begin{pmatrix}x\\y\end{pmatrix},\qquad A=\begin{pmatrix}a&b\\b&c\end{pmatrix}\]
+<p><b>צעד 2: מלכסנים.</b> מטריצה סימטרית ממשית ניתנת ללכסון אורתוגונלי: יש לה וקטורים עצמיים \(p_1,p_2\) ניצבים ובאורך 1. שמים אותם בעמודות:</p>
+\[P=(p_1\ \ p_2),\qquad P^TP=I\]
+\[\Lambda=\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix},\qquad A=P\Lambda P^T\]
+<div class="rem"><b>תזכורת מאלגברה לינארית:</b> וקטור עצמי מקיים \(Ap=\lambda p\): המטריצה רק מותחת אותו. מטריצה אורתוגונלית מקיימת \(P^{-1}=P^T\), והיא סיבוב או שיקוף.</div>
+<p><b>צעד 3: משתנים חדשים.</b></p>
+\[\mathbf w=P^T\mathbf z=\begin{pmatrix}u\\v\end{pmatrix}\]
+<p class="why">כל רכיב הוא מכפלה סקלרית: \(u=p_1\cdot\mathbf z\) הוא "כמה מהנקודה נמצא בכיוון \(p_1\)". כלומר \(u,v\) הם אותה נקודה, נמדדת בצירים מסובבים.</p>
+<p><b>צעד 4: מציבים.</b> משתמשים ב-\((P^T\mathbf z)^T=\mathbf z^TP\):</p>
+\[\mathbf z^TA\mathbf z=\mathbf z^TP\Lambda P^T\mathbf z=(P^T\mathbf z)^T\Lambda(P^T\mathbf z)\]
+\[=\mathbf w^T\Lambda\mathbf w=\lambda_1u^2+\lambda_2v^2\]
+<p>האיבר המעורב נעלם. אם שני הערכים העצמיים חיוביים, זו אליפסה קנונית:</p>
+\[\lambda_1u^2+\lambda_2v^2=1\iff\frac{u^2}{1/\lambda_1}+\frac{v^2}{1/\lambda_2}=1\]
+<div class="cond"><b class="ct">תנאי:</b> שני הערכים העצמיים חיוביים. אם הסימנים שונים מקבלים היפרבולה, והשטח אינו סופי.</div>
+<div class="box mine"><b>השלמה: למה היעקוביאן תמיד 1</b> ההעתקה מהחדשים לישנים היא \(\mathbf z=P\mathbf w\), והנגזרת שלה היא \(P\). מתוך \(P^TP=I\):
+\[(\det P)^2=1\ \Rightarrow\ |\det P|=1\]</div>
+
+<h3>9.3 יישום על האליפסה שלנו <span class="slide">עמ' 8</span></h3>
+<p><b>המטריצה.</b> המקדם של \(xy\) הוא \(-1\), ולכן \(b=-\frac12\):</p>
+\[A=\begin{pmatrix}1&-\frac12\\-\frac12&1\end{pmatrix}\]
+<p><b>הערכים העצמיים:</b></p>
+\[\det(A-\lambda I)=(1-\lambda)^2-\frac14=0\]
+\[1-\lambda=\pm\frac12\]
+\[\lambda_1=\frac12,\qquad\lambda_2=\frac32\]
+<div class="box mine"><b>השלמה: הווקטורים העצמיים</b>
+עבור \(\lambda_1=\frac12\) פותרים \((A-\frac12I)p=0\):
+\[\begin{pmatrix}\frac12&-\frac12\\-\frac12&\frac12\end{pmatrix}\begin{pmatrix}s\\t\end{pmatrix}=0\ \Rightarrow\ s=t\ \Rightarrow\ \begin{pmatrix}1\\1\end{pmatrix}\]
+עבור \(\lambda_2=\frac32\):
+\[\begin{pmatrix}-\frac12&-\frac12\\-\frac12&-\frac12\end{pmatrix}\begin{pmatrix}s\\t\end{pmatrix}=0\ \Rightarrow\ s=-t\ \Rightarrow\ \begin{pmatrix}-1\\1\end{pmatrix}\]
+האורך של שניהם \(\sqrt2\), ולכן מנרמלים בחלוקה ב-\(\sqrt2\).</div>
+\[p_1=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},\qquad p_2=\frac1{\sqrt2}\begin{pmatrix}-1\\1\end{pmatrix}\]
+\[P=\frac1{\sqrt2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}\]
+<p><b>המשתנים החדשים</b>, בדיוק אלה שהשתמשנו בהם ב-9.1:</p>
+\[\mathbf w=P^T\mathbf z\ \Rightarrow\ u=\frac{x+y}{\sqrt2},\qquad v=\frac{y-x}{\sqrt2}\]
+\[\boxed{\frac{u^2}2+\frac{v^2}{2/3}=1}\]
+<div class="box intu"><b>מה רואים בציור</b> \(P\) היא סיבוב ב-45 מעלות. ציר \(u\) הוא הישר \(y=x\), ושם הציר הארוך (\(\sqrt2\)). הערך העצמי ה<b>קטן</b> נותן את הציר ה<b>ארוך</b>, כי חצי הציר הוא \(\frac1{\sqrt\lambda}\).</div>
+<div class="box mine"><b>קיצור דרך לבדיקה (שלי, לא נלמד בתרגול)</b> חצאי הצירים הם \(\frac1{\sqrt{\lambda_1}},\frac1{\sqrt{\lambda_2}}\), ומכפלת הערכים העצמיים היא \(\det A\). לכן השטח בתוך \(\mathbf z^TA\mathbf z=1\) הוא
+\[S=\frac\pi{\sqrt{\det A}}\]
+אצלנו \(\det A=1-\frac14=\frac34\), ומקבלים \(\frac{2\pi}{\sqrt3}\). במבחן כדאי להשתמש בזה כבדיקה, לא כתחליף לפתרון.</div>
+<div class="box warn"><b>טעויות נפוצות</b><ul>
+<li>לכתוב במטריצה \(-1\) מחוץ לאלכסון. המקדם של \(xy\) מתחלק בין שני המקומות.</li>
+<li>לשכוח לנרמל את הווקטורים העצמיים. אז היעקוביאן כבר לא 1.</li>
+<li>לקחת \(\lambda\) כחצי ציר. חצי הציר הוא \(\frac1{\sqrt\lambda}\).</li></ul></div>
+<details><summary>שאלת שליפה: מה המטריצה של \(3x^2+4xy+y^2\)?</summary>
+\[\begin{pmatrix}3&2\\2&1\end{pmatrix}\]</details>
+
+<!-- ================= METHOD ================= -->
+<h2 id="meth">10. איך בוחרים שיטה</h2>
+<table>
+<caption>מה רואים בשאלה, ומה עושים (ריכוז שלי)</caption>
+<tr><th style="width:36%">מה רואים</th><th style="width:36%">מה עושים</th><th>דוגמה</th></tr>
+<tr><td>גבולות פשוטים, פונקציה עם קדומה נוחה</td><td>פוביני ישיר</td><td>תרגול 9: 1א, 1ב</td></tr>
+<tr><td>אינטגרל פנימי תקוע</td><td>החלפת סדר</td><td>תרגול 9: 1ג</td></tr>
+<tr><td>תחום סימטרי ופונקציה אי-זוגית</td><td>אפס בלי חישוב</td><td>תרגול 9: 1ד</td></tr>
+<tr><td>שרשרת \(x\le y\le z\) ופונקציה סימטרית</td><td>להשלים לקובייה ולחלק ב-\(n!\)</td><td>תרגיל 1</td></tr>
+<tr><td>\(x^2+y^2\), עיגול סביב הראשית</td><td>פולריות, גורם \(r\)</td><td>תרגיל 2</td></tr>
+<tr><td>\(x^2+y^2\) עם איברים לינאריים</td><td>השלמה לריבוע, פולריות מוזזות</td><td>תרגיל 3</td></tr>
+<tr><td>גוף במרחב עם כמה תנאים</td><td>צל, רצפה, תקרה</td><td>תרגיל 4</td></tr>
+<tr><td>זוגות של משטחים "מקבילים": ביטוי \(=c_1\) או \(c_2\)</td><td>הביטוי הוא המשתנה החדש</td><td>תרגיל 5</td></tr>
+<tr><td>אליפסה ישרה</td><td>פולריות מוכללות, גורם \(\alpha\beta r\)</td><td>תרגיל 6, שלב 2</td></tr>
+<tr><td>אליפסה עם \(xy\)</td><td>לכסון, ואז פולריות מוכללות</td><td>תרגיל 6</td></tr>
+</table>
+<div class="box intu"><b>השאלה שכדאי לשאול תמיד</b> "באילו משתנים השפה של התחום היא משתנה = מספר?" התשובה לשאלה הזו היא החלפת המשתנים.</div>
+
+<h2 id="prac">11. תרגול נוסף לבדיקה עצמית</h2>
+<p>כל התרגילים כאן שלי, אחד לכל רעיון. נסי לבד לפני שאת קוראת את הפתרון.</p>
+<div class="box mine"><b>א (כמו תרגיל 2)</b> חשבי את האינטגרל של \(\sqrt{x^2+y^2}\) על העיגול \(x^2+y^2\le2x\).</div>
+<details><summary>רמז</summary>התנאי הופך ל-\(r\le2\cos\varphi\). באילו זוויות \(\cos\varphi\ge0\)?</details>
+<details><summary>פתרון</summary>
+\[\int_{-\pi/2}^{\pi/2}\int_0^{2\cos\varphi}r\cdot r\,dr\,d\varphi=\frac83\int_{-\pi/2}^{\pi/2}\cos^3\varphi\,d\varphi\]
+כותבים \(\cos^3\varphi=(1-\sin^2\varphi)\cos\varphi\) ומציבים \(s=\sin\varphi\):
+\[\frac83\int_{-1}^1(1-s^2)\,ds=\frac83\cdot\frac43=\frac{32}9\]</details>
+<div class="box mine"><b>ב (כמו תרגיל 3)</b> חשבי את האינטגרל של \(x\) על \(x^2-2x+y^2+4y\le4,\ y\ge-2\).</div>
+<details><summary>פתרון</summary>
+השלמה לריבוע:
+\[(x-1)^2+(y+2)^2\le9\]
+מרכז \((1,-2)\), רדיוס 3, והישר עובר במרכז, ולכן \(0\le\varphi\le\pi\).
+\[\int_0^\pi\int_0^3(1+r\cos\varphi)\,r\,dr\,d\varphi=\frac92\pi+9\int_0^\pi\cos\varphi\,d\varphi=\frac{9\pi}2\]</details>
+<div class="box mine"><b>ג (כמו תרגיל 4)</b> מסת הגוף \(x,y,z\ge0,\ x+y+z\le1\) עם צפיפות \(z\).</div>
+<details><summary>פתרון</summary>
+צל: \(0\le x\le1,\ 0\le y\le1-x\). רצפה 0, תקרה \(1-x-y\).
+\[\int_0^1\int_0^{1-x}\frac{(1-x-y)^2}2\,dy\,dx=\int_0^1\frac{(1-x)^3}6\,dx=\frac1{24}\]</details>
+<div class="box mine"><b>ד (כמו תרגיל 5)</b> שטח התחום ברביע הראשון בין \(xy=1,\ xy=2,\ y=x,\ y=2x\).</div>
+<details><summary>רמז</summary>\(u=xy,\ v=\frac yx\). איזה יעקוביאן קל לחשב, ומה צריך לעשות איתו?</details>
+<details><summary>פתרון</summary>
+\[\det DF=\begin{vmatrix}y&x\\-\frac y{x^2}&\frac1x\end{vmatrix}=\frac yx+\frac yx=2v\]
+הופכים, והגורם הוא \(\frac1{2v}\):
+\[\int_1^2\int_1^2\frac1{2v}\,dv\,du=\frac{\ln2}2\]</details>
+<div class="box mine"><b>ה (כמו תרגיל 6)</b> השטח בתוך \(5x^2+4xy+2y^2=1\).</div>
+<details><summary>פתרון</summary>
+\[A=\begin{pmatrix}5&2\\2&2\end{pmatrix},\qquad\det(A-\lambda I)=\lambda^2-7\lambda+6=(\lambda-1)(\lambda-6)\]
+הערכים העצמיים הם 1 ו-6, שניהם חיוביים. אחרי הסיבוב (יעקוביאן 1):
+\[u^2+6v^2=1\]
+חצאי הצירים הם \(1\) ו-\(\frac1{\sqrt6}\), ולכן
+\[S=\frac\pi{\sqrt6}\]</details>
+
+<h2 id="cheat">12. דף נוסחאות וטבלאות "לזכור"</h2>
+<table class="fsheet">
+<caption>נוסחאות</caption>
+<tr><th style="width:19%">מושג</th><th style="width:35%">נוסחה</th><th style="width:24%">מתי</th><th style="width:7%">עמ'</th><th style="width:15%">בדף הנוסחאות?*</th></tr>
+<tr><td>החלפת משתנים</td><td>\(\int_Df\,dV=\int_Ef(g)\,|\det Dg|\,dV\)</td><td>\(g\) מהחדשים לישנים</td><td>1, 5, 6</td><td>לא</td></tr>
+<tr><td>יעקוביאן הפוך</td><td>\(\det Dg=\frac1{\det DF}\)</td><td>כשהגדרת חדשים לפי ישנים</td><td>5</td><td>לא</td></tr>
+<tr><td>פולריות</td><td>\(x=r\cos\varphi,\ y=r\sin\varphi\)</td><td>עיגול סביב הראשית</td><td>2</td><td>כן</td></tr>
+<tr><td>אלמנט שטח פולרי</td><td>\(dx\,dy=r\,dr\,d\varphi\)</td><td>תמיד עם פולריות</td><td>2</td><td>לא בלדוגמה 2026</td></tr>
+<tr><td>פולריות מוזזות</td><td>\(x=x_0+r\cos\varphi,\ y=y_0+r\sin\varphi\)</td><td>עיגול סביב \((x_0,y_0)\); גורם \(r\)</td><td>3</td><td>לא</td></tr>
+<tr><td>פולריות מוכללות</td><td>\(u=\alpha r\cos\varphi,\ v=\beta r\sin\varphi\)</td><td>אליפסה; גורם \(\alpha\beta r\)</td><td>6</td><td>לא</td></tr>
+<tr><td>מסה</td><td>\(m=\int_Gf\,dV\)</td><td>\(f\) היא הצפיפות; \(f\equiv1\) נותן נפח</td><td>4</td><td>לא</td></tr>
+<tr><td>פירמידת סדר</td><td>\(\int_Uf(x)f(y)f(z)=\frac16\left(\int_a^bf\right)^3\)</td><td>\(a\le x\le y\le z\le b\)</td><td>1</td><td>לא</td></tr>
+<tr><td>תבנית ריבועית</td><td>\(\mathbf z^TA\mathbf z=\lambda_1u^2+\lambda_2v^2\)</td><td>\(A\) סימטרית, \(\mathbf w=P^T\mathbf z\)</td><td>7</td><td>לא</td></tr>
+</table>
+<p style="font-size:9.5pt;color:#a0aec0">* לפי דף הנוסחאות שבסוף המבחן לדוגמה 2026 שבריפו. הוא נותן את ההעתקות (פולריות, גליליות, כדוריות) <u>בלי</u> היעקוביאן. במבחן 2019 מועד ג' היעקוביאן כן הופיע. עדיף לזכור אותו בעל פה.</p>
+<table>
+<caption>תנאים לשימוש</caption>
+<tr><th>כלי</th><th>על הפונקציה</th><th>על התחום וההעתקה</th></tr>
+<tr><td>פוביני</td><td>רציפה</td><td>תחום פשוט, חיצוניים מספרים</td></tr>
+<tr><td>החלפת משתנים</td><td>רציפה</td><td>\(g\) על, חד-חד-ערכית, גזירה ברציפות, יעקוביאן שונה מאפס (פרט לשפה)</td></tr>
+<tr><td>פולריות</td><td>רציפה</td><td>\(r\ge0\), טווח זוויות עד \(2\pi\)</td></tr>
+<tr><td>טריק הקובייה</td><td>לא משתנה בהחלפת סדר המשתנים</td><td>שרשרת אי-שוויונות בין קצוות קבועים</td></tr>
+<tr><td>צל, רצפה, תקרה</td><td>רציפה</td><td>רצפה \(\le\) תקרה בכל הצל</td></tr>
+<tr><td>לכסון לאליפסה</td><td>תבנית ריבועית</td><td>ערכים עצמיים חיוביים, וקטורים מנורמלים</td></tr>
+</table>
+<div class="box key"><b>קריטי לזכור ביום הבחינה</b>
+<ol>
+<li>בכל החלפת משתנים: יעקוביאן, בערך מוחלט, במשתנים החדשים.</li>
+<li>הגדרת \(u,v\) לפי \(x,y\)? היעקוביאן שנכנס הוא ההופכי.</li>
+<li>עיגול לא סביב הראשית: להשלים לריבוע ולבדוק אם הישרים עוברים במרכז.</li>
+<li>באינטגרל משולש: קודם צל, אחר כך רצפה ותקרה, ולבדוק שהרצפה מתחת לתקרה.</li>
+<li>לכתוב את הנימוקים: רציפות, חד-חד-ערכיות ועל, יעקוביאן שונה מאפס.</li>
+</ol></div>
+
+<h2 id="chk">13. הערות על המקור</h2>
+<ul>
+<li>חישבתי מחדש את כל ששת התרגילים, וכל התשובות הסופיות בתרגול נכונות. לא מצאתי טעויות חישוב.</li>
+<li><b>עמ' 5:</b> התנאי \(z>0\) נובע כבר משאר התנאים. ראינו ש-\(x+y\ge1\), ולכן \(z\ge x+y\ge1\).</li>
+<li><b>עמ' 3:</b> המילים "הראשון ברביע" הן היפוך סדר של "ברביע הראשון".</li>
+</ul>
+<script>
+document.querySelectorAll('p').forEach(p=>{const t=p.textContent.trim();if(/[:.]$/.test(t)&&p.nextSibling&&p.nextSibling.nodeType===3&&p.nextSibling.data.trim().startsWith('\\['))p.classList.add('keep');});
+renderMathInElement(document.body, {delimiters: [{left: "\\[", right: "\\]", display: true}, {left: "\\(", right: "\\)", display: false}], throwOnError: false});
+</script>
+</body>
+</html>
